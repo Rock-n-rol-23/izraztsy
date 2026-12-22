@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Изразцы</title>
-<meta name="tiles-build" content="9e91f08 2026-12-22T18:14:41Z">
+<title>Узорелло — найди пару</title>
+<meta name="tiles-build" content="1cfebf7 2026-12-22T20:14:32Z">
 <meta name="robots" content="noindex">
 <meta name="description" content="Спокойный пасьянс из расписных плиток. Пробная версия: откройте и играйте, устанавливать ничего не нужно.">
 <meta name="theme-color" content="#1F4034">
@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rock-n-rol-23.github.io/izraztsy/">
-<meta property="og:title" content="Изразцы">
+<meta property="og:title" content="Узорелло — найди пару">
 <meta property="og:description" content="Спокойный пасьянс из расписных плиток. Пробная версия: откройте и играйте, устанавливать ничего не нужно.">
 <meta property="og:image" content="https://rock-n-rol-23.github.io/izraztsy/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
   --gl4: #A93A1E; --gd4: #6F2210; --gl5: #0E6B70; --gd5: #074549; --gl6: #6A2A5C; --gd6: #431839;
   --btn-face: #FBF4E3; --btn-face2: #E9DCBD; --btn-ink: #33200F; --btn-edge: #B5562B; --btn-line: #CBB78C;
   --chip: #244B3C; --chip-ink: #F6EBD3; --chip-line: #A8CAB8;
-  --badge: #F9BE2C; --badge-ink: #33200F;
+  --badge: #F9BE2C; --badge-ink: #33200F; --focus: #8FD8FF; --tip: #12281F;
   --slot: #142E25; --slot-line: #A8CAB8;
   --card: #F8F0DD; --card-ink: #2E1D12; --card-ink2: #6B4A33; --card-line: #C7652F; --card-edge: #96451F; --card-in: #DBC79D; --card-well: #EADDBF; --scrim: #06120D;
   --pri: #A93A1E; --pri-ink: #FFF4E0; --pri-edge: #6F2210;
@@ -109,12 +109,28 @@ svg { display: block; }
 .sel .t-ring, .sel .t-ring2, .ring .t-ring, .ring .t-ring2 { opacity: 1; }
 .sel .t-halo { opacity: 1; }
 .sel .ti { transform: translate(-2px, -4px) scale(1.06); }
-.hint .t-ring { stroke-dasharray: 6 5; }
-.hint .t-ring, .hint .t-ring2 { animation: pulse 720ms var(--ease-in-out) infinite alternate; }
+.hint:not(.sel) .t-ring { stroke-dasharray: 6 5; }
+.hint:not(.sel) .t-ring, .hint:not(.sel) .t-ring2 { animation: pulse 720ms var(--ease-in-out) 3 alternate both; }
 .blk .t-ring, .blk .t-ring2 { animation: blk 900ms linear; }
 .shake .ti { animation: shake 380ms var(--ease-in-out); }
 .gone .ti { animation: gone 280ms var(--ease-in) forwards; }
-.fly .ti { transition-duration: 280ms; }
+.new .t-halo { animation: glow 900ms linear; }
+.tile, .btn, .slot, .stage text { outline: none; }
+.tile:focus-visible .t-ring, .tile:focus-visible .t-ring2 { opacity: 1; animation: none; }
+.tile:focus-visible .t-ring { stroke: var(--focus); }
+.btn:focus-visible .b-face, .btn:focus-visible .hit, .btn:focus-visible .slot, .slot:focus-visible { stroke: var(--focus); stroke-width: 3; stroke-dasharray: none; }
+.card-g .btn:focus-visible .b-face { stroke: var(--gl1); stroke-width: 3.5; }
+.hit { fill: transparent; stroke: none; }
+.tip rect { fill: var(--tip); stroke: var(--sel); stroke-width: 1.5; }
+.tip text { fill: var(--g-ink); }
+.tip.enter { animation: tip-in 160ms linear both; }
+.tipped .day, .tip-over .hd { display: none; }
+.day .tile, .dayi .tile { pointer-events: none; }
+.edge0 { fill: var(--t-side2); } .edge1 { fill: var(--t-cut); }
+.how-i { color: var(--card-ink); }
+.wk-e { fill: none; stroke: var(--card-ink2); } .wk-w { fill: var(--pri); } .wk-i { color: var(--pri-ink); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.fly .ti { transition: transform 340ms cubic-bezier(.45, 0, .35, 1); }
 .tile.free, .slot.open, .btn[data-act], text[data-act] { cursor: pointer; }
 @media (hover: hover) {
   .tile.free:not(.sel):hover .ti { transform: translate(-1px, -2px); }
@@ -143,8 +159,7 @@ svg { display: block; }
 .bdg-t { fill: var(--badge-ink); }
 .slot { fill: var(--slot); fill-opacity: .82; stroke: var(--slot-line); }
 .slot-i { color: var(--g-ink2); }
-.slot.hint { stroke: var(--sel); stroke-width: 2.5; stroke-dasharray: 6 5; animation: pulse 720ms var(--ease-in-out) infinite alternate; }
-.slot.idle { stroke: var(--sel); animation: slot-idle 1400ms var(--ease-in-out) infinite alternate; }
+.slot.hint { stroke: var(--sel); stroke-width: 2.5; stroke-dasharray: 6 5; animation: pulse 720ms var(--ease-in-out) 3 alternate both; }
 .still .ti, .still .t-halo, .still .t-gloss, .still .t-dim, .still .t-ring, .still .t-ring2 { transition: none; }
 .in .ti { animation: deal-in 300ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
 .tile.gone { pointer-events: none; }
@@ -162,7 +177,8 @@ svg { display: block; }
 @keyframes bu-ring { from { transform: scale(.45); opacity: .95; } to { transform: scale(1.35); opacity: 0; } }
 @keyframes bu-sp { from { transform: translateY(10px) scale(.4); opacity: 1; } to { transform: translateY(-12px) scale(1.15); opacity: 0; } }
 @keyframes deal-in { from { transform: translateY(-10px) scale(.94); opacity: 0; } }
-@keyframes slot-idle { from { opacity: 1; } to { opacity: .45; } }
+@keyframes glow { 0% { opacity: 0; } 25% { opacity: .95; } 60% { opacity: .95; } 100% { opacity: 0; } }
+@keyframes tip-in { from { opacity: 0; } }
 @keyframes scrim-in { from { opacity: 0; } }
 @keyframes card-in { from { transform: translateY(18px) scale(.96); opacity: 0; } }
 .scrim { fill: var(--scrim); opacity: .66; }
@@ -186,13 +202,15 @@ svg { display: block; }
   .shake .ti, .in .ti, .scrim.enter, .card-g.enter { animation: none; }
   .blk .t-ring, .blk .t-ring2 { animation-duration: 900ms; }
   .burst { display: none; }
-  .slot.hint, .slot.idle { animation: none; }
+  .slot.hint, .tip.enter { animation: none; }
+  .new .t-halo, .new .t-ring, .new .t-ring2 { animation: none; opacity: 1; }
 }
 </style>
 </head>
 <body>
-<svg id="stage" class="stage" role="application" aria-label="Изразцы"></svg>
+<svg id="stage" class="stage" role="application" aria-label="Узорелло — найди пару"></svg>
 <div id="safe"></div>
+<div id="live" class="sr" aria-live="polite"></div>
 <script>
 const PURE = (() => {
   const hashStr = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return h >>> 0; };
@@ -381,34 +399,34 @@ function fit(W, H, shapes = SHAPES, phone = true) {
     return {...best, x: (W - best.w * best.s) / 2, y: (H - best.h * best.s) / 2};
   };
   const SILHOUETTES = [
-    {name: 'Грядка',
+    {name: 'Грядка', en: 'Garden',
       base: [
         ['..............', '..............', '..............', '..#.#.#.#.#...', '..............', '..#.#.#.#.#...', '..............', '..............', '..............', '..............'],
         ['..............', '..............', '..............', '..............', '.....#.#......', '..............', '..............', '..............', '..............', '..............'],
       ],
     },
-    {name: 'Ступени',
+    {name: 'Ступени', en: 'Steps',
       base: [
         ['..............', '..............', '.#.#.#.#.#.#..', '..............', '.#.#.#.#.#.#..', '..............', '.#.#.#.#.#.#..', '..............', '..............', '..............'],
         ['..............', '..............', '..............', '.....#.#......', '..............', '.....#.#......', '..............', '..............', '..............', '..............'],
         ['..............', '..............', '..............', '..............', '.....#.#......', '..............', '..............', '..............', '..............', '..............'],
       ],
     },
-    {name: 'Ромб',
+    {name: 'Ромб', en: 'Diamond',
       base: [
         ['..............', '..#.#.#.#.#...', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '..#.#.#.#.#...', '..............', '..............'],
         ['..............', '..............', '..............', '..#.#.#.#.#...', '..............', '..#.#.#.#.#...', '..............', '..............', '..............', '..............'],
         ['..............', '..............', '..............', '..............', '.....#.#......', '..............', '..............', '..............', '..............', '..............'],
       ],
     },
-    {name: 'Башни',
+    {name: 'Башни', en: 'Towers',
       base: [
         ['..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '..............'],
         ['..............', '.#.#.....#.#..', '..............', '.#.#.....#.#..', '..............', '.#.#.....#.#..', '..............', '.#.#.....#.#..', '..............', '..............'],
         ['..............', '..............', '..............', '..#.......#...', '..............', '..#.......#...', '..............', '..............', '..............', '..............'],
       ],
     },
-    {name: 'Крепость',
+    {name: 'Крепость', en: 'Fortress',
       base: [
         ['#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............'],
         ['..............', '.#.#.....#.#..', '......#.......', '.#.#.....#.#..', '......#.......', '.#.#.....#.#..', '......#.......', '.#.#.....#.#..', '..............', '..............'],
@@ -420,7 +438,7 @@ function fit(W, H, shapes = SHAPES, phone = true) {
         ['..............', '..............', '..............', '..............', '..............', '..............', '.....#.#......', '..............', '.....#.#......', '..............', '..............', '..............', '..............', '..............', '..............', '..............'],
       ],
     },
-    {name: 'Курган',
+    {name: 'Курган', en: 'Mound',
       base: [
         ['#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............'],
         ['..............', '..#.#.#.#.#...', '..............', '..#.#.#.#.#...', '..............', '..#.#.#.#.#...', '..............', '..#.#.#.#.#...', '..............', '..............'],
@@ -444,17 +462,96 @@ function fit(W, H, shapes = SHAPES, phone = true) {
     return d;
   };
   const TXT = {
-    ru: {deal: 'Расклад {n}', dealShort: '№ {n}', undo: 'Отмена', hint: 'Подсказка', shuffle: 'Перемешать', restart: 'Заново', shelf: 'Полка', more: 'Ещё место',
-      rules: 'Правила', settings: 'Настройки', stuck: 'Ходов нет', stuckUndo: 'Отменить ход',
-      dead: 'Этот путь ведёт в тупик. Вернуться на {n} {moves}?', back: 'Вернуться', goOn: 'Играть дальше', done: 'Расклад разобран', clean: 'Без полки и перемешивания', next: 'Дальше',
-      how: 'Как играть', how1: 'Разберите весь расклад: нажимайте две одинаковые плитки, и пара уйдёт.', how2: 'Тёмные плитки закрыты: сверху лежит другая или они зажаты с двух сторон.', how3: 'Нет пары? Выберите плитку и нажмите на пустое место полки.', play: 'Играть',
-      soundOn: 'Звук: включён', soundOff: 'Звук: выключен', pairMeet: 'Пара уходит: вместе', pairSpark: 'Пара уходит: с искрами', again: 'Начать расклад заново', sure: 'Точно? Ходы пропадут', close: 'Готово', trial: 'Пробная версия'},
-    en: {deal: 'Deal {n}', dealShort: 'No. {n}', undo: 'Undo', hint: 'Hint', shuffle: 'Shuffle', restart: 'Restart', shelf: 'Shelf', more: 'Extra slot',
-      rules: 'Rules', settings: 'Settings', stuck: 'No moves left', stuckUndo: 'Undo move',
-      dead: 'This path is a dead end. Go back {n} {moves}?', back: 'Go back', goOn: 'Keep playing', done: 'Deal cleared', clean: 'No shelf, no shuffles', next: 'Next',
-      how: 'How to play', how1: 'Clear the whole deal: tap two matching tiles to remove the pair.', how2: 'Dark tiles are blocked: another tile lies on top, or both sides are taken.', how3: 'No pair? Select a tile, then tap an empty shelf slot.', play: 'Play',
-      soundOn: 'Sound: on', soundOff: 'Sound: off', pairMeet: 'Pairs leave: together', pairSpark: 'Pairs leave: with sparks', again: 'Restart this deal', sure: 'Sure? Moves will be lost', close: 'Done', trial: 'Test version'},
+    ru: {deal: '№{n} · {name}', dealShort: '№{n}', undo: 'Отмена', hint: 'Подсказка', shuffle: 'Перемешать', restart: 'Заново', shelf: 'Полка', more: 'Ещё место',
+      rules: 'Правила', settings: 'Настройки', panno: 'Моё панно', stuck: 'Ходов нет', stuckUndo: 'Отменить ход', stuckWhy: 'Полка занята, а среди светлых плиток нет одинаковых.',
+      dead: 'Этот путь ведёт в тупик. Вернуться на {n} {moves}?', deadEnd: 'Этот путь ведёт в тупик. Перемешайте поле или начните заново.', backN: 'Вернуться на {n} {moves}', deadMore: 'Двух мест на полке уже не хватит. Третье место поможет пройти дальше.', back: 'Вернуться', goOn: 'Играть дальше',
+      done: 'Расклад разобран', clean: 'Без полки и перемешивания', shelfWin: 'Вы освободили полку и собрали все пары.', next: 'Дальше',
+      how: 'Как играть', how1T: 'Как выиграть', how1: 'Собирайте пары одинаковых светлых плиток. Когда поле и полка опустеют, вы выиграли. Время и число ходов не ограничены.',
+      how2T: 'Почему плитка тёмная', how2: 'Проверьте, нет ли плитки сверху. Затем посмотрите налево и направо. Достаточно освободить одну из этих сторон.',
+      how3T: 'Как пользоваться полкой', how3: 'Выберите светлую плитку и нажмите на пустое место полки. Когда найдёте такую же, нажмите на обе. Пара уйдёт, а место освободится.',
+      how4T: 'Полка и победа', how4: 'Полка помогает открыть закрытые плитки. За победу с полкой вы тоже получите узор дня.',
+      how5T: 'Третье место полки', how5: 'Ещё одно место до конца расклада. Бесплатно. Само расширение полки не влияет на отметку «Без полки и перемешивания».',
+      how6T: 'Перемешивание', how6: 'Изменится расположение рисунков на поле. Плитки на полке останутся. Ход можно отменить.',
+      how7T: 'Плитка под плиткой', how7: 'Если верхняя плитка накрывает такую же, лучше снять верхнюю сейчас.',
+      tryIt: 'Попробовать на примере', toGame: 'Вернуться в игру', sample: 'Пример', page: '{n} из {of}', pageBack: 'Предыдущая страница', pageNext: 'Следующая страница',
+      first: 'Нажмите на две одинаковые светлые плитки. Для победы очистите поле и полку.', top: 'Сначала уберите плитки сверху', side: 'Освободите левый или правый край',
+      other: 'Теперь выбрана другая плитка. Найдите такую же.', shelfAny: 'Отложите светлую плитку, чтобы освободить место', put: 'Полка помогает открыть закрытые плитки.', putDay: 'За победу с полкой вы тоже получите узор дня.',
+      moreDo: 'Открыть место', notNow: 'Не сейчас',
+      noStore: 'Прогресс сохранится только до закрытия страницы', saveNo: 'Пока не получается. Игра попробует снова после следующего хода.', saveErr: 'Не получилось сохранить ход. Нажмите сюда, чтобы повторить.', otherTab: 'Партия продолжена в другой вкладке. Показан последний ход.',
+      bad: 'Не получилось открыть сохранённую партию. Её копия цела.', retry: 'Попробовать ещё раз', fresh: 'Начать новую партию',
+      giftLine: 'Нажмите, чтобы забрать', gotToday: 'Сегодняшний узор уже на месте', full: 'Панно собрано', dayDone: 'Расклад дня разобран', week: 'Последние семь дней',
+      openDay: 'Открыть расклад дня', contDay: 'Продолжить расклад дня', againDay: 'Повторить расклад дня', gift: 'Забрать узор', seePanno: 'Посмотреть панно', edgeOff: 'Украсить край стола', edgeOn: 'Вернуть прежний край', edgeTip: 'Панно собрано. Теперь им можно украсить край стола.',
+      pannoNote: 'Панно хранится только в этом браузере. После очистки его данных панно не вернуть.', pannoBad: 'Запись панно повреждена. Показано всё, что удалось прочитать.', saveErrP: 'Не получилось сохранить панно. Нажмите сюда, чтобы повторить.', slotFirst: 'Сначала выберите светлую плитку', dayNoDeal: 'Расклад дня не открылся. Обычная игра на месте.',
+      soundOn: 'Звук: включён', soundOff: 'Звук: выключен', pairMeet: 'Пара уходит: вместе', pairSpark: 'Пара уходит: с искрами', again: 'Начать расклад заново', sure: 'Точно? Ходы пропадут', close: 'Готово', game: 'Узорелло — найди пару', trial: 'Пробная версия',
+      copyLog: 'Скопировать журнал', copied: 'Журнал скопирован', board: 'Поле', slotFree: 'Свободное место полки', slotPut: 'Отложить выбранную плитку сюда'},
+    en: {deal: 'No. {n} · {name}', dealShort: 'No. {n}', undo: 'Undo', hint: 'Hint', shuffle: 'Shuffle', restart: 'Restart', shelf: 'Shelf', more: 'Extra slot',
+      rules: 'Rules', settings: 'Settings', panno: 'My panel', stuck: 'No moves left', stuckUndo: 'Undo move', stuckWhy: 'The shelf is full and no light tiles match.',
+      dead: 'This path is a dead end. Go back {n} {moves}?', deadEnd: 'This path is a dead end. Shuffle the board or start over.', backN: 'Go back {n} {moves}', deadMore: 'Two shelf slots are no longer enough. The third slot will help you go on.', back: 'Go back', goOn: 'Keep playing',
+      done: 'Deal cleared', clean: 'No shelf, no shuffles', shelfWin: 'You emptied the shelf and matched every pair.', next: 'Next',
+      how: 'How to play', how1T: 'How to win', how1: 'Match pairs of identical light tiles. You win when the board and the shelf are empty. There is no timer and no move limit.',
+      how2T: 'Why a tile is dark', how2: 'Check for a tile on top. Then look left and right. Freeing one of those sides is enough.',
+      how3T: 'How to use the shelf', how3: 'Select a light tile and tap an empty shelf slot. When you find its match, tap both. The pair leaves and the slot is free again.',
+      how4T: 'The shelf and winning', how4: 'The shelf helps you open blocked tiles. You still earn the tile of the day if you use the shelf.',
+      how5T: 'The third shelf slot', how5: 'One more slot until the end of this deal. It is free. Opening it does not affect the “No shelf, no shuffles” mark.',
+      how6T: 'Shuffling', how6: 'The pictures on the board will change places. Tiles on the shelf stay. You can undo it.',
+      how7T: 'A tile under a tile', how7: 'If the top tile covers a matching one, it is better to remove the top one now.',
+      tryIt: 'Try it on an example', toGame: 'Back to the game', sample: 'Example', page: '{n} of {of}', pageBack: 'Previous page', pageNext: 'Next page',
+      first: 'Tap two matching light tiles. To win, clear the board and the shelf.', top: 'Remove the tiles on top first', side: 'Free the left or the right side',
+      other: 'Another tile is selected now. Find its match.', shelfAny: 'Put a light tile on the shelf to make room', put: 'The shelf helps you open blocked tiles.', putDay: 'You still earn the tile of the day if you use the shelf.',
+      moreDo: 'Open the slot', notNow: 'Not now',
+      noStore: 'Progress will last only until you close this page', saveNo: 'Still not saved. The game will try again after your next move.', saveErr: 'The move was not saved. Tap here to try again.', otherTab: 'This game continued in another tab. Showing the latest move.',
+      bad: 'The saved game could not be opened. Its copy is safe.', retry: 'Try again', fresh: 'Start a new game',
+      giftLine: 'Tap to collect', gotToday: 'Today’s tile is already in place', full: 'Panel complete', dayDone: 'Daily deal cleared', week: 'Last seven days',
+      openDay: 'Open the daily deal', contDay: 'Continue the daily deal', againDay: 'Replay the daily deal', gift: 'Collect the tile', seePanno: 'See the panel', edgeOff: 'Decorate the table edge', edgeOn: 'Plain table edge', edgeTip: 'Panel complete. You can decorate the table edge with its pattern.',
+      pannoNote: 'The panel is stored only in this browser. Clearing its data removes the panel for good.', pannoBad: 'The panel record is damaged. This is everything we could read.', saveErrP: 'The panel was not saved. Tap here to try again.', slotFirst: 'Select a light tile first', dayNoDeal: 'The daily deal did not open. Your regular game is safe.',
+      soundOn: 'Sound: on', soundOff: 'Sound: off', pairMeet: 'Pairs leave: together', pairSpark: 'Pairs leave: with sparks', again: 'Restart this deal', sure: 'Sure? Moves will be lost', close: 'Done', game: 'Uzorello: Tile Pairs', trial: 'Test version',
+      copyLog: 'Copy the log', copied: 'Log copied', board: 'Board', slotFree: 'Empty shelf slot', slotPut: 'Put the selected tile here'},
   };
+  const WORDS = {
+    ru: [['ромашка', 'ромашку', 'ромашкой', 'две ромашки', 'f'], ['ключ', 'ключ', 'ключом', 'два ключа', 'm'], ['тюльпан', 'тюльпан', 'тюльпаном', 'два тюльпана', 'm'], ['птица', 'птицу', 'птицей', 'двух птиц', 'f'],
+      ['рыба', 'рыбу', 'рыбой', 'двух рыб', 'f'], ['солнце', 'солнце', 'солнцем', 'два солнца', 'n'], ['звезда', 'звезду', 'звездой', 'две звезды', 'f'], ['ромб', 'ромб', 'ромбом', 'два ромба', 'm'],
+      ['сердце', 'сердце', 'сердцем', 'два сердца', 'n'], ['лист', 'лист', 'листом', 'два листа', 'm'], ['вишни', 'вишни', 'вишнями', 'две плитки с вишнями', 'p'], ['корона', 'корону', 'короной', 'две короны', 'f'],
+      ['завиток', 'завиток', 'завитком', 'два завитка', 'm'], ['шашки', 'шашки', 'шашками', 'две плитки с шашками', 'p'], ['дом', 'дом', 'домом', 'два дома', 'm'], ['волны', 'волны', 'волнами', 'две плитки с волнами', 'p'],
+      ['подкова', 'подкову', 'подковой', 'две подковы', 'f'], ['ель', 'ель', 'елью', 'две ели', 'f'], ['кувшин', 'кувшин', 'кувшином', 'два кувшина', 'm'], ['месяц', 'месяц', 'месяцем', 'два месяца', 'm'],
+      ['колокол', 'колокол', 'колоколом', 'два колокола', 'm'], ['груша', 'грушу', 'грушей', 'две груши', 'f'], ['ладья', 'ладью', 'ладьёй', 'две ладьи', 'f'], ['бабочка', 'бабочку', 'бабочкой', 'двух бабочек', 'f']],
+    en: [['daisy', 'daisies'], ['key', 'keys'], ['tulip', 'tulips'], ['bird', 'birds'], ['fish', 'fish'], ['sun', 'suns'], ['star', 'stars'], ['diamond', 'diamonds'], ['heart', 'hearts'], ['leaf', 'leaves'], ['cherry tile', 'cherry tiles'], ['crown', 'crowns'],
+      ['swirl', 'swirls'], ['checkered tile', 'checkered tiles'], ['house', 'houses'], ['wave tile', 'wave tiles'], ['horseshoe', 'horseshoes'], ['fir tree', 'fir trees'], ['jug', 'jugs'], ['crescent', 'crescents'], ['bell', 'bells'], ['pear', 'pears'], ['boat', 'boats'], ['butterfly', 'butterflies']],
+  };
+  const SAY = (() => {
+    const up = v => v[0].toUpperCase() + v.slice(1), low = v => v[0].toLowerCase() + v.slice(1);
+    const R = WORDS.ru, E = WORDS.en, g = (a, m, f, n, p) => ({m, f, n, p})[R[a][4]];
+    const place = (a, at) => {
+      const v = {t: 'верхн', b: 'нижн', m: ''}[at[0]], h = {l: 'лев', r: 'прав', m: ''}[at[1]];
+      return [v && v + g(a, 'ий', 'юю', 'ее', 'ие'), h && h + g(a, 'ый', 'ую', 'ое', 'ые'), !v && !h && 'средн' + g(a, 'ий', 'юю', 'ее', 'ие')].filter(Boolean).join(' ') + ' ' + R[a][1];
+    };
+    const spot = at => ({t: 'top ', b: 'bottom ', m: ''})[at[0]] + ({l: 'left ', r: 'right ', m: at[0] === 'm' ? 'middle ' : ''})[at[1]];
+    const pairsRu = n => plural(n, ['пара', 'пары', 'пар']);
+    return {
+      ru: {
+        left: ({n}) => (plural(n, ['a', 'b', 'c']) === 'a' ? 'Осталась ' : 'Осталось ') + n + ' ' + pairsRu(n), toDeal: ({n}) => 'К раскладу №' + n, have: ({n}) => 'Собрано ' + n + ' из 7', ratio: ({n}) => n + ' из 7',
+        shelf: ({a, at, b}) => 'Отложите ' + place(a, at) + ' на полку. ' + (b == null ? 'Откроется новая пара.' : g(b, 'Откроется второй ', 'Откроется вторая ', 'Откроется второе ', 'Откроются вторые ') + R[b][0] + '.'),
+        take: ({a}) => 'Теперь снимите ' + R[a][3], back: ({a}) => 'Нажмите на ' + R[a][1] + ' на полке и ' + g(a, 'такой же', 'такую же', 'такое же', 'такие же') + ' на поле',
+        cover: ({a}) => 'Посмотрите, что под ' + g(a, 'верхним ', 'верхней ', 'верхним ', 'верхними ') + R[a][2] + '. Если ' + g(a, 'он накрывает такой же', 'она накрывает такую же', 'оно накрывает такое же', 'они накрывают такие же') + ', лучше снять ' + g(a, 'верхний', 'верхнюю', 'верхнее', 'верхние') + ' сейчас.',
+        hintPair: ({a}) => 'Снимите ' + R[a][3], hintShelf: ({a, at}) => 'Отложите ' + place(a, at) + ' на полку', path: ({text}) => 'Путь к победе: ' + low(text), maybe: ({text}) => 'Возможный ход: ' + low(text),
+        firstAward: ({b}) => 'Первый узор на месте. Завтра в раскладе появится ' + R[b][0] + '.', dayWin: ({a, n}) => up(R[a][0]) + ' на месте · ' + n + ' из 7', tomorrow: ({b}) => 'Завтра — ' + R[b][0],
+        gap: ({a, b}) => up(R[a][0]) + ' уже на месте. Сегодня можно добавить ' + R[b][1] + '.', dayTile: ({a}) => 'Узор дня · ' + up(R[a][0]), dayDeal: ({a}) => 'Расклад дня · ' + up(R[a][0]), giftTile: ({a}) => 'Первый узор · ' + up(R[a][0]),
+        opened: ({list}) => 'Открылись плитки: ' + list.map(a => R[a][0]).join(', '), name: ({a}) => up(R[a][0]),
+        tile: ({a, st}) => up(R[a][0]) + ', ' + {free: 'светлая', top: 'тёмная, сверху лежит плитка', side: 'тёмная, заняты оба края', shelf: 'на полке'}[st], day: ({date, win, clean}) => date.slice(8) + '.' + date.slice(5, 7) + ': ' + (clean ? 'победа без полки и перемешивания' : win ? 'победа' : 'пропуск'),
+      },
+      en: {
+        left: ({n}) => n + (n === 1 ? ' pair left' : ' pairs left'), toDeal: ({n}) => 'Back to No. ' + n, have: ({n}) => n + ' of 7 collected', ratio: ({n}) => n + ' of 7',
+        shelf: ({a, at, b}) => 'Put the ' + spot(at) + E[a][0] + ' on the shelf. ' + (b == null ? 'A new pair will open.' : 'A second ' + E[b][0] + ' will open.'),
+        take: ({a}) => 'Now remove the two ' + E[a][1], back: ({a}) => 'Tap the ' + E[a][0] + ' on the shelf and the matching one on the board',
+        cover: ({a}) => 'See what is under the top ' + E[a][0] + '. If it covers a matching one, it is better to remove the top one now.',
+        hintPair: ({a}) => 'Remove the two ' + E[a][1], hintShelf: ({a, at}) => 'Put the ' + spot(at) + E[a][0] + ' on the shelf', path: ({text}) => 'Path to a win: ' + low(text), maybe: ({text}) => 'Possible move: ' + low(text),
+        firstAward: ({b}) => 'Your first tile is in place. Tomorrow’s deal brings the ' + E[b][0] + '.', dayWin: ({a, n}) => up(E[a][0]) + ' in place · ' + n + ' of 7', tomorrow: ({b}) => 'Tomorrow: ' + E[b][0],
+        gap: ({a, b}) => 'The ' + E[a][0] + ' is in place. Today you can add the ' + E[b][0] + '.', dayTile: ({a}) => 'Tile of the day · ' + up(E[a][0]), dayDeal: ({a}) => 'Daily deal · ' + up(E[a][0]), giftTile: ({a}) => 'First tile · ' + up(E[a][0]),
+        opened: ({list}) => 'Now open: ' + list.map(a => E[a][0]).join(', '), name: ({a}) => up(E[a][0]),
+        tile: ({a, st}) => up(E[a][0]) + ', ' + {free: 'light', top: 'dark, a tile lies on top', side: 'dark, both sides are taken', shelf: 'on the shelf'}[st], day: ({date, win, clean}) => date + ': ' + (clean ? 'won without shelf or shuffles' : win ? 'won' : 'no game'),
+      },
+    };
+  })();
+  const say = (lang, key, v = {}) => SAY[lang][key](v);
   const plural = (n, [one, few, many]) => { const a = Math.abs(n) % 100, b = a % 10; return a > 10 && a < 20 ? many : b === 1 ? one : b >= 2 && b <= 4 ? few : many; };
   const solve = (s, nodes) => {
     const n = s.tiles.length, face = s.tiles.map(t => t.face), none = new Array(n).fill(false);
@@ -532,12 +629,34 @@ function fit(W, H, shapes = SHAPES, phone = true) {
   };
   const judge = (s, nodes) => ({...s, alive: solve(s, nodes).status});
   const hint = (s, nodes) => {
-    const r = solve(s, nodes);
-    if (r.status === 'solved' && r.moves.length) return {move: r.moves[0], sure: true};
+    const first = (st, kind, lim) => { const r = solve(st, lim); return r.status === 'solved' && r.moves.length ? {move: r.moves[0], kind} : null; };
     const p = pairs(s);
-    return p.length ? {move: {t: 'pair', a: p[0][0], b: p[0][1]}, sure: false} : null;
+    return (!s.shelved && !s.shuffles && p.length ? first({...s, cap: 0}, 'mark', nodes * 7) : null) || first(s, 'path', nodes) || (p.length ? {move: {t: 'pair', a: p[0][0], b: p[0][1]}, kind: 'maybe'} : null);
   };
   const retreat = s => { let k = 0; for (let p = s.prev; p; p = p.prev) { k++; if (p.alive === 'solved') return k; } return 0; };
+  const leftPairs = s => (s.gone.filter(g => !g).length + s.shelf.length) / 2;
+  const why = (s, id) => (!has(s, id) || s.gone[id] || open(s, id) ? null : tops(s.tiles, s.gone, id).length ? 'top' : 'side');
+  const fresh = (a, b) => b.tiles.map((t, i) => i).filter(i => !b.gone[i] && !a.gone[i] && free(b.tiles, b.gone, i) && !free(a.tiles, a.gone, i));
+  const shelfPairs = s => pairs(s).filter(([a, b]) => s.shelf.includes(a) || s.shelf.includes(b));
+  const shelfPlan = (s, nodes) => {
+    if (s.shelf.length >= s.cap || pairs(s).length) return null;
+    const list = [];
+    for (let a = 0; a < s.tiles.length; a++) { const q = shelve(s, a); if (q !== s) list.push({a, q, pair: pairs(q)[0] || null}); }
+    for (const {a, q, pair: p} of list) if (p && solve(q, nodes).status === 'solved') { const nw = p.filter(i => !open(s, i)); return {a, pair: p, open: nw.length === 1 ? nw[0] : null, sure: true}; }
+    const r = solve(s, nodes);
+    if (r.status === 'dead' || !list.length) return null;
+    return r.status === 'solved' ? {a: r.moves[0].a, pair: null, open: null, sure: true} : {a: (list.find(c => c.pair) || list[0]).a, pair: null, open: null, sure: false};
+  };
+  const coverTwin = (s, face) => {
+    const o = opened(s).filter(i => s.tiles[i].face === face);
+    if (o.length < 3) return null;
+    const i = o.find(i => !s.shelf.includes(i) && s.tiles.some((t, j) => !s.gone[j] && t.face === face && t.z === s.tiles[i].z - 1 && over(t, s.tiles[i])));
+    return i === undefined ? null : i;
+  };
+  const where = (s, id) => {
+    const on = s.tiles.filter((t, i) => !s.gone[i]), part = (k, [a, m, b]) => { const v = on.map(t => t[k]), lo = Math.min(...v), hi = Math.max(...v), q = hi > lo ? (s.tiles[id][k] - lo) / (hi - lo) : .5; return q < 1 / 3 ? a : q > 2 / 3 ? b : m; };
+    return part('y', ['t', 'm', 'b']) + part('x', ['l', 'm', 'r']);
+  };
   const moves = s => {
     const out = [];
     for (let p = s; p.prev; p = p.prev) {
@@ -562,8 +681,92 @@ function fit(W, H, shapes = SHAPES, phone = true) {
     const state = run(start(dealLevel(o.lvl, o.form), o.cap === 3 ? 3 : 2), o.moves);
     return state ? {lvl: o.lvl, state} : null;
   };
+  const GEN = 1, FACES = 24, DAY_SIL = 1;
+  const mainDeck = (n, pilot = false) => 'level:' + n + (n === 4 && pilot ? ':pilot' : '');
+  const dealMain = (n, form, pilot = false) => {
+    const L = level(n), f = form === 'tall' && SHAPE_POS[L.sil].tall ? 'tall' : 'base', d = deal(SHAPE_POS[L.sil][f], L.kinds, hashStr(mainDeck(n, pilot)), f);
+    if (!d) throw new Error('уровень ' + n + ': расклад не раздаётся');
+    return d;
+  };
+  const isDate = d => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d) && (new Date(d + 'T00:00:00Z').toJSON() || '').slice(0, 10) === d;
+  const packGame = (c, s) => {
+    let root = s; while (root.prev) root = root.prev;
+    return {v: 2, gen: GEN, mode: c.mode, id: c.id, deck: c.deck, sil: c.sil, ...(c.mode === 'day' ? {date: c.date, m: c.m} : {lvl: c.lvl}),
+      form: s.form, faces: root.tiles.map(t => t.face), moves: moves(s), cap: s.cap, ms: Math.round(c.ms || 0)};
+  };
+  const restoreGame = o => {
+    if (!o || typeof o !== 'object' || o.v !== 2 || !Number.isSafeInteger(o.gen) || o.gen < 1) return null;
+    if (typeof o.id !== 'string' || !o.id || o.id.length > 64 || typeof o.deck !== 'string' || !o.deck || (o.cap !== 2 && o.cap !== 3)) return null;
+    if (o.mode === 'main' ? !Number.isSafeInteger(o.lvl) || o.lvl < 1 : o.mode !== 'day' || !isDate(o.date) || !Number.isInteger(o.m) || o.m < 0 || o.m >= FACES) return null;
+    const pos = SHAPE_POS[o.sil] && (o.form === 'base' || o.form === 'tall') ? SHAPE_POS[o.sil][o.form] : null, f = o.faces;
+    if (!pos || !Array.isArray(f) || f.length !== pos.length || !f.every(v => Number.isInteger(v) && v >= 0 && v < FACES)) return null;
+    const n = new Map(); for (const v of f) n.set(v, (n.get(v) || 0) + 1);
+    if ([...n.values()].some(v => v % 2)) return null;
+    const state = run(start({form: o.form, tiles: pos.map((p, id) => ({id, x: p.x, y: p.y, z: p.z, face: f[id]}))}, o.cap), o.moves);
+    return state ? {c: {mode: o.mode, id: o.id, deck: o.deck, sil: o.sil, ...(o.mode === 'day' ? {date: o.date, m: o.m} : {lvl: o.lvl}), ms: o.ms > 0 ? o.ms : 0}, state} : null;
+  };
+  const migrate = (o, id) => {
+    const back = unpack(o);
+    if (!back) return null;
+    const rec = packGame({mode: 'main', id, deck: mainDeck(back.lvl), sil: level(back.lvl).sil, lvl: back.lvl}, back.state), again = restoreGame(JSON.parse(JSON.stringify(rec)));
+    const key = s => JSON.stringify([s.form, s.cap, s.shelf, s.gone, s.shelved, s.shuffles, s.tiles, moves(s)]);
+    return again && key(again.state) === key(back.state) ? rec : null;
+  };
+  const ORDER = [17, 18, 19, 20, 21, 22, 23];
+  const dayNo = date => Math.round(Date.parse(date + 'T00:00:00Z') / 864e5);
+  const shiftDay = (date, k) => new Date((dayNo(date) + k) * 864e5).toJSON().slice(0, 10);
+  const dayBase = deck => {
+    const d = deal(SHAPE_POS[DAY_SIL].base, 6, hashStr(deck), 'base'), end = d && run(start(d), d.solution.map(([a, b]) => ({t: 'pair', a, b})));
+    return end && cleared(end) ? d : null;
+  };
+  const scheme = d => { const seen = new Map(); return d.tiles.map(t => { if (!seen.has(t.face)) seen.set(t.face, seen.size); return seen.get(t.face); }).join(); };
+  const ease = d => {
+    const memo = new Map();
+    const f = s => {
+      if (cleared(s)) return 1;
+      const k = s.gone.map(g => +g).join('');
+      if (!memo.has(k)) { const p = pairs(s); memo.set(k, p.length ? p.reduce((v, [a, b]) => v + f(pair(s, a, b)), 0) / p.length : 0); }
+      return memo.get(k);
+    };
+    return f(start(d));
+  };
+  const dayDeal = (date, m, make = dayBase) => {
+    const names = x => Array.from({length: 10}, (_, i) => 'day:' + GEN + ':' + x + (i ? ':' + i : '')), was = names(shiftDay(date, -1)).map(make).filter(Boolean).map(scheme);
+    const list = names(date).map(deck => ({deck, d: make(deck)})).filter(c => c.d && !was.includes(scheme(c.d)));
+    const {deck, d} = list.find(c => ease(c.d) >= .5) || list[0] || (deck => ({deck, d: make(deck)}))('day:' + GEN + ':spare' + (dayNo(date) % 2 ? ':1' : ''));
+    if (!d) return null;
+    const old = hashStr(deck + ':m') % 6;
+    return {deck, deal: {...d, tiles: d.tiles.map(t => (t.face === old ? {...t, face: m} : t))}};
+  };
+  const newPanno = () => ({v: 1, got: [], days: {}, wins: {}, edge: 0});
+  const readPanno = o => {
+    if (!o || typeof o !== 'object' || o.v !== 1 || !Array.isArray(o.got) || o.got.length > ORDER.length || !o.got.every((g, i) => g && g.m === ORDER[i] && isDate(g.date))) return null;
+    const obj = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
+    return {v: 1, got: o.got.map(g => ({m: g.m, date: g.date})), days: Object.fromEntries(Object.entries(obj(o.days)).filter(([d, r]) => isDate(d) && r).map(([d, r]) => [d, {c: +!!r.c}])),
+      wins: Object.fromEntries(Object.entries(obj(o.wins)).filter(([, r]) => r && isDate(r.date)).map(([id, r]) => [id, {date: r.date, m: ORDER.includes(r.m) ? r.m : null, n: r.n > 0 ? +r.n : 0, c: +!!r.c}])), edge: +!!o.edge};
+  };
+  const mendPanno = o => {
+    if (!o || typeof o !== 'object' || !Array.isArray(o.got)) return null;
+    const got = [];
+    for (const g of o.got) { if (!g || g.m !== ORDER[got.length]) break; got.push({m: g.m, date: isDate(g.date) ? g.date : got.length ? got[got.length - 1].date : '2026-01-01'}); }
+    return readPanno({...o, v: 1, got});
+  };
+  const last = (o, n) => Object.fromEntries(Object.entries(o).slice(-n));
+  const award = (p, w) => {
+    if (p.wins[w.id]) return {p, ...p.wins[w.id], again: true};
+    const next = p.got.length < ORDER.length ? ORDER[p.got.length] : null, fits = w.mode === 'day' ? p.got.length > 0 && w.m === next : !p.got.length;
+    const m = next != null && fits && !p.got.some(g => g.date === w.date) ? next : null, got = m == null ? p.got : [...p.got, {m, date: w.date}];
+    const res = {date: w.date, m, n: got.length, c: +!!w.clean};
+    if (w.mode !== 'day' && m == null) return {p, ...res, again: false};
+    const days = w.mode === 'gift' ? p.days : Object.fromEntries(Object.entries({...p.days, [w.date]: {c: Math.max(+!!w.clean, (p.days[w.date] || {c: 0}).c)}}).sort(([a], [b]) => (a < b ? -1 : 1)));
+    return {p: {...p, got, days: last(days, 60), wins: last({...p.wins, [w.id]: res}, 30)}, ...res, again: false};
+  };
+  const dayStatus = (p, today, progress = false) => (!p.got.length ? (progress ? 'gift' : 'none') : p.got.some(g => g.date === today) ? 'got' : p.got.length < ORDER.length ? 'open' : 'full');
+  const dayMotif = (p, today) => (p.got.length < ORDER.length ? ORDER[p.got.length] : ORDER[(dayNo(today) % 7 + 7) % 7]);
+  const week = (p, today) => Array.from({length: 7}, (_, i) => { const date = shiftDay(today, i - 6), r = p.days[date]; return {date, win: !!r, clean: !!(r && r.c)}; });
   return {hashStr, rng, GRID, LIMIT, parse, bounds, check, free, blockers, deal, start, open, canPair, pair, shelve, undo, widen, pairs, cleared, stuck, run, reshuffle,
-    solve, judge, hint, retreat,
+    solve, judge, hint, retreat, leftPairs, why, fresh, shelfPairs, shelfPlan, coverTwin, where,
+    GEN, FACES, mainDeck, dealMain, isDate, packGame, restoreGame, migrate, ORDER, shiftDay, dayDeal, ease, scheme, newPanno, readPanno, mendPanno, award, dayStatus, dayMotif, week, WORDS, SAY, say,
     TILE, BOXES: SHAPES, supported, fitShape, fit, clamp, lerp, tileH, pickForm, virtual,
     SILHOUETTES, level, hasTall, dealLevel, TXT, plural, moves, pack, unpack};
 })();
@@ -575,11 +778,14 @@ const qs = new URLSearchParams(location.search);
 const root = document.documentElement, stage = document.getElementById('stage');
 const LANG = qs.get('lang') === 'en' ? 'en' : 'ru';
 root.lang = LANG;
+document.title = P.TXT[LANG].game; stage.setAttribute('aria-label', P.TXT[LANG].game);
 function t(key, vars = {}) {
   const v = {...vars};
   if (v.n != null && v.moves == null) v.moves = LANG === 'ru' ? P.plural(v.n, ['ход', 'хода', 'ходов']) : v.n === 1 ? 'move' : 'moves';
   return P.TXT[LANG][key].replace(/\{(\w+)\}/g, (_, k) => (v[k] == null ? '' : v[k]));
 }
+const say = (key, vars) => P.say(LANG, key, vars);
+const silName = sil => { const q = P.SILHOUETTES[sil]; return LANG === 'ru' ? q.name : q.en; };
 const ICONS = {
   rules: '<circle class="ic" cx="12" cy="12" r="9"/><path class="ic" d="M9.200 9.400a2.900 2.900 0 115 2c-.9.900-2.100 1.400-2.100 3M12.100 17.500v.2"/>',
   gear: '<circle class="ic" cx="12" cy="12" r="5.800"/><circle class="ic" cx="12" cy="12" r="1.800"/>' + Array.from({ length: 8 }, (_, i) => `<path class="ic" stroke-width="2.600" d="M12 2.300v2.200" transform="rotate(${i * 45} 12 12)"/>`).join(''),
@@ -587,7 +793,9 @@ const ICONS = {
   hint: '<path class="ic" d="M9.200 17.500h5.600M10 20.800h4M12 3.200a6.300 6.300 0 00-4 11.200c.8.700 1.200 1.600 1.200 3.100h5.600c0-1.500.4-2.400 1.200-3.100a6.300 6.300 0 00-4-11.200z"/>',
   shuffle: '<path class="ic" d="M3 7.500h3.200c1.900 0 3.300.9 4.400 2.600l2.800 4.300c1.100 1.700 2.500 2.600 4.400 2.600H21M18.200 14.200L21 17l-2.800 2.800M3 16.500h3.200c1.300 0 2.400-.4 3.300-1.300M14.500 8.800c.9-.9 2-1.300 3.300-1.300H21M18.200 4.700L21 7.500l-2.800 2.800"/>',
   spark: '<path class="icf" d="M12 2.500l2.300 7.200 7.200 2.300-7.200 2.300-2.300 7.200-2.300-7.200L2.500 12l7.200-2.300z"/>',
-  plus: '<path class="ic" d="M12 5.500v13M5.500 12h13"/>'
+  plus: '<path class="ic" d="M12 5.500v13M5.500 12h13"/>',
+  exit: '<path class="ic" d="M11 5.500L4.500 12l6.500 6.500M5 12h15"/>', prev: '<path class="ic" d="M14.500 5.500L8 12l6.500 6.500"/>', next: '<path class="ic" d="M9.500 5.500L16 12l-6.500 6.500"/>',
+  panno: '<rect class="ic" x="4" y="3.500" width="6.400" height="7.600" rx="1"/><rect class="ic" x="13.600" y="3.500" width="6.400" height="7.600" rx="1"/><rect class="ic" x="4" y="13.600" width="6.400" height="7.600" rx="1"/><rect class="ic" x="13.600" y="13.600" width="6.400" height="7.600" rx="1"/>'
 };
 const rot = (n, inner, cx = 24, cy = 24, a0 = 0) => Array.from({ length: n }, (_, i) => `<g transform="rotate(${a0 + i * 360 / n} ${cx} ${cy})">${inner}</g>`).join('');
 const ln = (d, w = 2.6, c = '') => `<path class="ms ${c}" stroke-width="${w}" d="${d}"/>`;
@@ -633,9 +841,9 @@ stage.innerHTML = '<defs>'
   + '<radialGradient id="gh"><stop class="gh0" offset=".62"/><stop class="gh1" offset="1"/></radialGradient>'
   + MOTIFS.map((m, i) => `<symbol id="m-${i}" viewBox="0 0 48 62"><g fill="currentColor">${m.s}</g></symbol>`).join('')
   + Object.entries(ICONS).map(([k, v]) => `<symbol id="i-${k}" viewBox="0 0 24 24">${v}</symbol>`).join('')
-  + '</defs><g id="g-bg"></g><g id="g-safe"><g id="g-frame"></g><g id="g-board"></g><g id="g-shelf"></g><g id="g-fx"></g><g id="g-card"></g></g>';
+  + '</defs><g id="g-bg"></g><g id="g-safe"><g id="g-frame"></g><g id="g-tip"></g><g id="g-board"></g><g id="g-shelf"></g><g id="g-fx"></g><g id="g-card"></g></g>';
 const $ = id => document.getElementById(id);
-const $bg = $('g-bg'), $safe = $('g-safe'), $frame = $('g-frame'), $board = $('g-board'), $shelf = $('g-shelf'), $fx = $('g-fx'), $card = $('g-card');
+const $bg = $('g-bg'), $safe = $('g-safe'), $frame = $('g-frame'), $tip = $('g-tip'), $board = $('g-board'), $shelf = $('g-shelf'), $fx = $('g-fx'), $card = $('g-card');
 const GEO = { r: .11, th: .13, slab: .42, inset: .04, line: .034, dx: .043, dy: .13 };
 const dpr = () => window.devicePixelRatio || 1;
 const snap = v => { const d = dpr(); return Math.round(v * d) / d; };
@@ -679,11 +887,11 @@ function rowFit(list, w, is, fs, br) {
   for (const b of list) { const len = tw(b.label, fs); if (len > room(b)) f = Math.min(f, Math.max(14, Math.floor(fs * room(b) / len * 10) / 10)); }
   return { fs: f, tl: list.map(b => tw(b.label, f) > room(b) ? Math.floor(room(b)) : 0) };
 }
-function headFit(text, fs, room) {
-  const len = tw(text, fs, 700);
+function headFit(text, fs, room, w = 700) {
+  const len = tw(text, fs, w);
   if (len <= room) return { fs, tl: 0 };
   const f = Math.max(14, Math.floor(fs * room / len * 10) / 10);
-  return { fs: f, tl: tw(text, f, 700) > room ? Math.floor(room) : 0 };
+  return { fs: f, tl: tw(text, f, w) > room ? Math.floor(Math.max(1, room)) : 0 };
 }
 function bgSVG(W, H, uid, c, cx, cy, rx, ry) {
   const h = c / 2;
@@ -694,13 +902,22 @@ function bgSVG(W, H, uid, c, cx, cy, rx, ry) {
     + `<radialGradient id="v${uid}" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="${r1(Math.hypot(W, H) * .56)}"><stop class="vig0" offset=".5"/><stop class="vig1" offset="1"/></radialGradient></defs>`
     + `<rect class="bg" width="${W}" height="${H}"/><rect fill="url(#l${uid})" width="${W}" height="${H}"/><rect fill="url(#p${uid})" width="${W}" height="${H}"/><rect fill="url(#v${uid})" width="${W}" height="${H}"/>`;
 }
+function edgeSVG(W, H) {
+  const b = Math.round(clamp(Math.min(W, H) * .014, 5, 16)), c = b * 1.7, g = [2, 4, 1, 1, 2, 6, 5];
+  let s = `<path class="edge0" fill-rule="evenodd" d="M0 0H${W}V${H}H0zM${b} ${b}V${H - b}H${W - b}V${b}z"/><path class="edge1" fill-rule="evenodd" d="M${b} ${b}H${W - b}V${H - b}H${b}zM${b + 1} ${b + 1}V${H - b - 1}H${W - b - 1}V${b + 1}z"/>`, i = 0;
+  const gem = (x, y) => { const r = r1(b * .34); s += `<path class="edge1" d="M${r1(x)} ${r1(y - r - 1)}L${r1(x + r + 1)} ${r1(y)}L${r1(x)} ${r1(y + r + 1)}L${r1(x - r - 1)} ${r1(y)}z"/><path style="fill:var(--gl${g[i++ % 7]})" d="M${r1(x)} ${r1(y - r)}L${r1(x + r)} ${r1(y)}L${r1(x)} ${r1(y + r)}L${r1(x - r)} ${r1(y)}z"/>`; };
+  const nx = Math.max(1, Math.round((W - b) / c)), ny = Math.max(1, Math.round((H - b) / c));
+  for (let k = 0; k <= nx; k++) for (const y of [b / 2, H - b / 2]) gem(b / 2 + (W - b) * k / nx, y);
+  for (let k = 1; k < ny; k++) for (const x of [b / 2, W - b / 2]) gem(x, b / 2 + (H - b) * k / ny);
+  return s;
+}
 const icon = (name, x, y, s, cls) => `<use href="#i-${name}" class="${cls}" x="${r1(x)}" y="${r1(y)}" width="${s}" height="${s}"/>`;
 function badge(cx, cy, v, r = 12) {
   let s = `<circle class="bdg" cx="${cx}" cy="${cy}" r="${r}" stroke-width="2"/>`;
   s += `<text class="bdg-t w7" x="${cx}" y="${r1(cy + r * .42)}" font-size="${r1(r * 1.25)}" text-anchor="middle">${v}</text>`;
   return s;
 }
-const head = o => `<g class="btn ${o.cls || ''}" role="button" data-act="${o.act}">`;
+const head = o => `<g class="btn ${o.cls || ''}" role="button" tabindex="0" aria-label="${o.aria || o.label}" data-act="${o.act}">`;
 function btn(x, y, w, h, o) {
   const r = Math.min(o.r || 12, h / 2), is = o.is || 24, fs = o.fs || 15, edge = o.cls === 'chip' || o.cls === 'sec' ? 0 : 3;
   let s = head(o);
@@ -723,6 +940,7 @@ function rbtn(cx, cy, r, o) {
 }
 function shelfSVG(n, G) {
   let s = G.lab ? `<text class="tx2 w6" x="${G.sx}" y="${G.sy - Math.max(9, Math.round(G.lfs * .55))}" font-size="${G.lfs}">${t('shelf')}</text>` : '';
+  if (G.side) s += `<text class="tx2 w6" x="${r1(G.sx - 8)}" y="${r1(G.sy + G.SH / 2 + 5)}" font-size="14" text-anchor="end">${t('shelf')}</text>`;
   G.slots.forEach((p, i) => {
     s += `<rect class="slot ${n <= i ? 'open' : ''}" data-cell="${i}" x="${p.x}" y="${p.y}" width="${G.SW}" height="${G.SH}" rx="${G.sr}" stroke-width="1.500"/>`;
   });
@@ -730,7 +948,7 @@ function shelfSVG(n, G) {
 }
 const slotOff = G => ({ x: (G.SW - G.TS - GEO.th * G.TS) / 2, y: (G.SH - TH(G.TS) - GEO.th * G.TS) / 2 });
 const shelfT = (T, sw, sh) => Math.max(40, Math.min(T, Math.floor((sw - 4) / 1.13), Math.floor((sh - 4) / 1.43)));
-const slot3 = (x, y, G) => `<g class="btn" role="button" data-act="more"><title>${t('more')}</title><rect class="slot" x="${x}" y="${y}" width="${G.SW}" height="${G.SH}" rx="${G.sr}" stroke-width="1.500" stroke-dasharray="3 5"/>${icon('plus', x + G.SW / 2 - G.pi / 2, y + G.SH / 2 - G.pi / 2, G.pi, 'slot-i')}</g>${G.lab ? `<text class="tx2 w6" data-act="more" x="${x + G.SW / 2}" y="${G.sy - Math.max(9, Math.round(G.lfs * .55))}" font-size="${G.lfs}" text-anchor="middle">${t('more')}</text>` : ''}`;
+const slot3 = (x, y, G) => `<g class="btn" role="button" tabindex="0" aria-label="${t('more')}" data-act="more"><title>${t('more')}</title><rect class="slot" x="${x}" y="${y}" width="${G.SW}" height="${G.SH}" rx="${G.sr}" stroke-width="1.500" stroke-dasharray="3 5"/>${icon('plus', x + G.SW / 2 - G.pi / 2, y + G.SH / 2 - G.pi / 2, G.pi, 'slot-i')}</g>${G.lab ? `<text class="tx2 w6" data-act="more" x="${x + G.SW / 2}" y="${G.sy - Math.max(9, Math.round(G.lfs * .55))}" font-size="${G.lfs}" text-anchor="middle">${t('more')}</text>` : ''}`;
 const slotRow = (cap, x, y, step) => Array.from({ length: cap }, (_, i) => ({ x: x + i * step, y }));
 function boardBox(pos, T, F) {
   const dx = GEO.dx * T, dy = GEO.dy * T, th = GEO.th * T, H = TH(T);
@@ -743,25 +961,59 @@ const helpBtns = () => [
   { act: 'hint', icon: 'hint', label: t('hint') },
   { act: 'shuffle', icon: 'shuffle', label: t('shuffle') }
 ];
+const HD = '<g class="hd">';
 const MENU = [['rules', 'rules', 'rules'], ['gear', 'settings', 'settings']];
+const leftSVG = (C, x, y, fs, room) => { const f = headFit(C.left, fs, room, 600); return `<text class="tx2 w6 left" data-fs="${fs}" data-room="${r1(room)}" x="${r1(x)}" y="${r1(y)}" font-size="${f.fs}"${f.tl ? ` textLength="${f.tl}" lengthAdjust="spacingAndGlyphs"` : ''}>${C.left}</text>`; };
+const titleSVG = (text, x, y, fs, room) => { const f = headFit(text, fs, room); return `<text class="tx w7" x="${r1(x)}" y="${r1(y)}" font-size="${f.fs}"${f.tl ? ` textLength="${f.tl}" lengthAdjust="spacingAndGlyphs"` : ''}>${text}</text>`; };
+function dayIcon(cx, cy, k, D, low) {
+  const T = Math.round((low ? 19 : 23) * k), fs = Math.round(14 * k), h = TH(T) + .13 * T, y = r1(cy - (h + fs + 1) / 2 + (low ? 2.5 : 0)), w = Math.round(48 * k), q = low ? 44 : Math.round(46 * k);
+  return `<g class="btn dayi" role="button" tabindex="0" aria-label="${D.aria}" data-act="panno"><title>${D.aria}</title><rect class="hit" x="${r1(cx - w / 2)}" y="${r1(cy - q / 2)}" width="${w}" height="${q}" rx="8"/>`
+    + tileSVG(T, D.m, 'free', `transform="translate(${r1(cx - T * 1.13 / 2)} ${y})"`) + (D.wait ? `<circle class="bdg" cx="${r1(cx + T * .62)}" cy="${r1(y + 4.5)}" r="${r1(4.5 * k)}" stroke-width="1.5"/>` : '')
+    + `<text class="tx w6" x="${r1(cx)}" y="${r1(y + h + fs * .92)}" font-size="${fs}" text-anchor="middle">${D.ratio}</text></g>`;
+}
+function dayRow(x, y, w, h, k, D, rows) {
+  const v = px => Math.round(px * k), fs = v(15), T = Math.min(v(28), Math.floor((h - 10) / 1.43)), col = rows > 2, two = D.two && !col, pf = v(14);
+  const pw = two ? Math.ceil(tw(t('panno'), pf)) + v(24) : 0, bw = w - (two ? pw + v(8) : 0), tx = x + v(9) + T * 1.13 + v(9), go = D.wait ? v(18) : 0, room = x + bw - v(8) - go - tx;
+  let f = fs; while (f > 14 && tw(D.l1, f, 700) > room) f--;
+  let a = [D.l1];
+  if (tw(D.l1, f, 700) > room) { f = fs; const q = D.l1.split(' · '); while (f > 14 && q.some(p => p.split(' ').some(o => tw(o, f, 700) > room))) f--; a = q.flatMap(p => wrap(p, f, room, 700)); }
+  const b = wrap(D.l2, 14 * Math.max(1, k * .95), room), lines = [...a.map(s => [s, f, 'w7']), ...(a.length + b.length <= rows ? b.map(s => [s, Math.max(14, Math.min(f, v(13.6))), 'w6']) : [])], lh = Math.round(f * 1.22), y0 = y + h / 2 - (lines.length - 1) * lh / 2;
+  let s = `<g class="day"><g class="btn chip" role="button" tabindex="0" aria-label="${D.aria}" data-act="${D.act}"><g class="b-in"><rect class="b-face" x="${x}" y="${y}" width="${bw}" height="${h}" rx="${v(12)}" stroke-width="1.2"/>`
+    + tileSVG(T, D.m, 'free', `transform="translate(${r1(x + v(9))} ${r1(y + (h - TH(T) - .13 * T) / 2)})"`)
+    + lines.map(([q, z, c], i) => { const m = headFit(q, z, room, c === 'w7' ? 700 : 600); return `<text class="b-tx ${c}" x="${r1(tx)}" y="${r1(y0 + i * lh + z * .35)}" font-size="${m.fs}"${m.tl ? ` textLength="${m.tl}" lengthAdjust="spacingAndGlyphs"` : ''}>${q}</text>`; }).join('') + (go ? icon('next', x + bw - v(6) - go, y + h / 2 - go / 2, go) : '') + '</g></g>';
+  if (two) s += btn(x + bw + v(8), y, pw, h, { cls: 'chip', lay: 't', label: t('panno'), fs: pf, r: v(12), act: 'panno' });
+  return s + '</g>';
+}
 function portrait(F, W, H, C) {
   const T = F.T, bb = boardBox(C.pos, T, F), z = F.zone;
   const k = F.k, v = px => Math.round(px * k);
   const top = F.nav.h, y0 = H - F.tools.h, low = F.tools.h < 200, TS = low ? 40 : shelfT(T, v(56), v(70)), sg = v(8);
-  const G = { T, H: TH(T), TS, bb, dx: bb.dx, dy: bb.dy, ox: z.x + (z.w - bb.w) / 2 - bb.x0, oy: z.y + (z.h - bb.h) / 2 - bb.y0,
-    SW: TS + v(10), SH: TH(TS) + v(10), sr: v(8), lfs: v(14), lab: !low, pi: v(22), pb: v(12) };
+  const rh = v(50), row = z.h - bb.h >= rh + v(10), by = row ? Math.max(z.y + (z.h - bb.h) / 2, z.y + rh + v(10)) : z.y + (z.h - bb.h) / 2;
+  const G = { T, H: TH(T), TS, bb, dx: bb.dx, dy: bb.dy, ox: z.x + (z.w - bb.w) / 2 - bb.x0, oy: by - bb.y0,
+    SW: TS + v(10), SH: TH(TS) + v(10), sr: v(8), lfs: v(14), lab: !low, side: low, pi: v(22), pb: v(12) };
+  const sw = Math.min(W - 20, v(480)), sx = Math.round((W - sw) / 2);
+  G.strip = { x: sx, y: z.y, w: sw, h: Math.floor(by - z.y - v(6)), k }; G.over = { x: 6, y: 4, w: W - 12, h: Math.floor(by - 10), k, all: true };
   const hr = low ? 24 : v(28), hfs = v(15), lt = low ? 8 : v(14) + Math.max(9, Math.round(v(14) * .55)) + 2, hg = low ? 8 : v(16);
   const used = lt + G.SH + hg + 2 * hr + 3 + hfs + 4 + Math.round(hfs * .3), air = clamp(Math.floor((F.tools.h - used) / 2), 0, v(14));
   G.sx = (W - 3 * G.SW - 2 * sg) / 2; G.sy = y0 + air + lt;
   G.slots = slotRow(C.cap, G.sx, G.sy, G.SW + sg);
-  G.bg = { c: v(75), cx: W / 2, cy: z.y + z.h / 2, rx: bb.w * .84, ry: bb.h * .8 };
-  const cy = low ? 26 : r1(top * .54), tfs = low || W < 375 ? 20 : v(22);
-  const gaps = MENU.length - 1, long = t('deal', { n: C.lvl }), left = x => W - 2 * v(16) - x - v(12) - v(44), title = left(tw(long, tfs, 700)) >= gaps * v(52) ? long : t('dealShort', { n: C.lvl });
-  const hf = headFit(title, tfs, Math.max(1, left(0) - gaps * v(52))), tlen = hf.tl || tw(title, hf.fs, 700);
-  let s = `<text class="tx w7" x="${v(16)}" y="${r1(cy + tfs * .36)}" font-size="${hf.fs}"${hf.tl ? ` textLength="${hf.tl}" lengthAdjust="spacingAndGlyphs"` : ''}>${title}</text>`;
-  const ms = clamp(Math.floor(left(tlen) / gaps), v(52), v(60));
-  MENU.forEach(([ic, key, act], i) => { s += rbtn(W - v(38) - (gaps - i) * ms, cy, v(22), { cls: 'chip', icon: ic, label: t(key), is: v(24), act }); });
+  G.bg = { c: v(75), cx: W / 2, cy: by + bb.h / 2, rx: bb.w * .84, ry: bb.h * .8 };
+  const cy = low ? 26 : r1(top * .54), tfs = low || W < 375 ? 19 : v(21), cfs = v(14), icons = [...(C.day && (!row || C.day.idle) ? ['day'] : []), ...MENU], gaps = icons.length - 1;
+  const need = Math.max(tw(C.short, tfs, 700), tw(C.left, cfs)), right = W - v(16) - v(44) - v(12);
+  let s = '', x = v(16);
+  if (C.exit) {
+    const w = q => Math.ceil(tw(q, cfs)) + v(46), room = right - gaps * v(52) - v(12) - v(10) - need, label = [C.exit.long, C.exit.short].find(q => w(q) <= room), ew = label ? w(label) : v(44);
+    s += label ? btn(v(12), r1(cy - v(22)), ew, v(44), { cls: 'chip', lay: 'h', icon: 'exit', is: v(20), fs: cfs, r: v(12), label, aria: C.exit.long, act: 'exit' }) : rbtn(v(34), cy, v(22), { cls: 'chip', icon: 'exit', label: C.exit.long, is: v(24), act: 'exit' });
+    x = v(12) + ew + v(10);
+  }
+  const least = right - gaps * v(52) - x, name = tw(C.long, tfs, 700) <= least ? C.long : C.short, y1 = r1(cy + (low ? 1 : 0) - (tfs * .72 + v(8) + cfs * .72) / 2 + tfs * .72);
+  const ms = clamp(Math.floor((right - x - Math.max(tw(name, tfs, 700), tw(C.left, cfs))) / gaps), v(52), v(60)), hroom = right - gaps * ms - x;
+  s += titleSVG(name, x, y1, tfs, hroom) + leftSVG(C, x, y1 + v(8) + cfs * .72, cfs, hroom);
+  s = HD + s; icons.forEach((q, i) => { const cx = W - v(38) - (gaps - i) * ms; s += q === 'day' ? dayIcon(cx, cy, low ? 1 : Math.min(k, top / 54), C.day, low) : rbtn(cx, cy, v(22), { cls: 'chip', icon: q[0], label: t(q[1]), is: v(24), act: q[2] }); });
+  s += '</g>';
+  if (C.day && row && !C.day.idle) s += dayRow(sx, z.y + Math.min(v(6), Math.floor((G.strip.h - rh) / 2)), sw, rh, k, C.day, 2);
   s += shelfSVG(C.shelf, G) + (C.cap < 3 ? slot3(G.sx + 2 * (G.SW + sg), G.sy, G) : '');
+  if (low && C.cap < 3) t('more').split(' ').forEach((q, i) => { s += `<text class="tx2 w6" data-act="more" x="${r1(W - G.sx + 8)}" y="${r1(G.sy + G.SH / 2 + 5 + (i ? 9 : -9))}" font-size="14">${q}</text>`; });
   const hb = helpBtns(), hw = hb.map(b => tw(b.label, hfs)), hy = G.sy + G.SH + hg + hr;
   const fits = d => W / 2 - d - hw[0] / 2 >= 8 && W / 2 + d + hw[2] / 2 <= W - 8 && d >= (hw[0] + hw[1]) / 2 + 12 && d >= (hw[1] + hw[2]) / 2 + 12;
   let step = v(112);
@@ -776,7 +1028,6 @@ function wide(F, W, H, C) {
   const G = { T, H: TH(T), bb, dx: bb.dx, dy: bb.dy, ox: z.x + (z.w - bb.w) / 2 - bb.x0, oy: z.y + (z.h - bb.h) / 2 - bb.y0 };
   const u = (px, d) => Math.max(px, Math.round(d * k));
   G.bg = { c: u(75, 96), cx: z.x + z.w / 2, cy: H / 2, rx: bb.w * .8, ry: bb.h * .84 };
-  const long = t('deal', { n: C.lvl });
   let s = '';
   if (F.labels) {
     const cw = Math.min(u(156, 212), Math.floor(Math.min(F.nav.w, F.tools.w)) - 16), lx = Math.round(F.nav.x + (F.nav.w - cw) / 2), rx = Math.round(F.tools.x + Math.min((F.tools.w - cw) / 2, F.tools.w - cw - 12));
@@ -790,27 +1041,35 @@ function wide(F, W, H, C) {
     const y = Math.round((H - need()) / 2);
     Object.assign(G, { TS: shelfT(T, tw3, sh), SW: tw3, SH: sh, sr: sz(8, 12), lfs, lab: lab > 0, sx: rx, sy: y + lab });
     G.slots = slotRow(C.cap, rx, G.sy, tw3 + tg);
-    const hf0 = headFit(long, tfs, cw);
-    s += `<text class="tx w7" x="${lx}" y="${r1(y + tfs * .9)}" font-size="${hf0.fs}"${hf0.tl ? ` textLength="${hf0.tl}" lengthAdjust="spacingAndGlyphs"` : ''}>${long}</text>`;
-    const menu = MENU.map(([ic, key, act]) => ({ ic, act, label: t(key) })), mf = rowFit(menu, cw, is, fs, br);
-    menu.forEach((m, i) => { s += btn(lx, y + tfs + sz(12, 18) + i * mh, cw, mh - 6, { cls: 'chip', lay: 'h', icon: m.ic, label: m.label, is, fs: mf.fs, tl: mf.tl[i], r, act: m.act }); });
+    const cfs = Math.max(14, sz(14, 16)), my = y + tfs + cfs + sz(16, 24), D = C.day, dh = Math.max(74, sz(80, 102)), menu = MENU.map(([ic, key, act]) => ({ ic, act, label: t(key) }));
+    if (C.exit) menu.unshift({ ic: 'exit', act: 'exit', label: C.exit.long });
+    if (D) menu.push({ ic: 'panno', act: 'panno', label: t('panno') });
+    const low = my + menu.length * mh + dh > H - 8;
+    if (D && low) Object.assign(menu[menu.length - 1], { label: D.ratio, aria: D.aria, dot: D.wait });
+    s += titleSVG(tw(C.long, tfs, 700) * 14 / tfs <= cw ? C.long : C.short, lx, y + tfs * .9, tfs, cw) + leftSVG(C, lx, y + tfs + cfs + 4, cfs, cw);
+    const mf = rowFit(menu, cw, is, fs, br);
+    s += HD; menu.forEach((m, i) => { const yy = my + i * mh; s += btn(lx, yy, cw, mh - 6, { cls: 'chip', lay: 'h', icon: m.ic, label: m.label, aria: m.aria, is, fs: mf.fs, tl: mf.tl[i], r, act: m.act }) + (m.dot ? `<circle class="bdg" cx="${lx + cw - 16}" cy="${yy + (mh - 6) / 2}" r="5" stroke-width="1.5"/>` : ''); }); s += '</g>';
+    const ty = my + menu.length * mh + 4, kk = Math.max(1, fs / 15);
+    if (D && !low && !D.idle) s += dayRow(lx, ty, cw, dh, kk, D, 4);
+    G.strip = { x: lx, y: ty, w: cw, h: H - 8 - ty, k: kk }; G.over = { x: lx, y: my, w: cw, h: H - 8 - my, k: kk, all: true };
     const ey = G.sy + sh + g1, hb = [{ cls: 'chip dash', icon: 'plus', label: t('more'), act: 'more' }, ...helpBtns()], hf = rowFit(hb, cw, is, fs, br);
     s += shelfSVG(C.shelf, G);
     hb.forEach((b, i) => { if (i || C.cap < 3) s += btn(rx, i ? ey + bh + hg + (i - 1) * (bh + bg) : ey, cw, bh, { ...b, lay: 'h', gap: i > 1 ? bg : i ? hg : g1, is, fs: hf.fs, tl: hf.tl[i], br, r }); });
   } else {
-    const q = Math.max(1, Math.min(k / .74, F.tools.w / 180, F.nav.w / 60, (H - 16) / 246)), v = px => Math.round(px * q);
+    const q = Math.max(1, Math.min(k / .74, F.tools.w / 180, F.nav.w / 60, (H - 16) / 264)), v = px => Math.round(px * q);
     const cw = Math.round(F.tools.w - v(16)), rx = Math.round(F.tools.x + Math.min((F.tools.w - cw) / 2, F.tools.w - cw - 12)), cxm = Math.round(F.nav.x + F.nav.w / 2);
     const sw = v(50), sh = v(62), sg = Math.min(v(8), Math.floor((cw - 3 * sw) / 2)), tfs = v(20), bh = v(44), bg = v(6);
-    const need = tfs + v(10) + sh + v(10) + 3 * bh + 2 * bg, y = Math.round((H - need) / 2);
-    Object.assign(G, { TS: shelfT(T, sw, sh), SW: sw, SH: sh, sr: v(8), lfs: 14, lab: false, pi: v(22), pb: v(12), sx: rx, sy: y + tfs + v(10) });
+    const need = tfs + v(18) + v(10) + sh + v(10) + 3 * bh + 2 * bg, y = Math.round((H - need) / 2);
+    Object.assign(G, { TS: shelfT(T, sw, sh), SW: sw, SH: sh, sr: v(8), lfs: 14, lab: false, pi: v(22), pb: v(12), sx: rx, sy: y + tfs + v(28) });
     G.slots = slotRow(C.cap, rx, G.sy, sw + sg);
-    const hf0 = headFit(long, tfs, cw);
-    s += `<text class="tx w7" x="${rx}" y="${r1(y + tfs * .8)}" font-size="${hf0.fs}"${hf0.tl ? ` textLength="${hf0.tl}" lengthAdjust="spacingAndGlyphs"` : ''}>${long}</text>`;
-    const ms = Math.min(v(64), Math.floor((H - 16 - v(44)) / 3));
-    MENU.forEach(([ic, key, act], i) => { s += rbtn(cxm, Math.round(H / 2 + (i - (MENU.length - 1) / 2) * ms), v(22), { cls: 'chip', icon: ic, label: t(key), is: v(24), act }); });
+    s += titleSVG(tw(C.long, tfs, 700) <= cw ? C.long : C.short, rx, y + tfs * .8, tfs, cw) + leftSVG(C, rx, y + tfs + v(13), v(14), cw);
+    const icons = [...(C.exit ? ['exit'] : C.day ? ['day'] : []), ...MENU], ms = Math.min(v(64), Math.floor((H - 16 - v(44)) / 3));
+    icons.forEach((q, i) => { const yy = Math.round(H / 2 + (i - (icons.length - 1) / 2) * ms); s += q === 'day' ? dayIcon(cxm, yy, v(100) / 100, C.day) : rbtn(cxm, yy, v(22), q === 'exit' ? { cls: 'chip', icon: 'exit', label: C.exit.long, is: v(24), act: 'exit' } : { cls: 'chip', icon: q[0], label: t(q[1]), is: v(24), act: q[2] }); });
     s += shelfSVG(C.shelf, G) + (C.cap < 3 ? slot3(rx + 2 * (sw + sg), G.sy, G) : '');
     const hb = helpBtns(), hf = rowFit(hb, cw, v(24), v(15), 12);
-    hb.forEach((b, i) => { s += btn(rx, G.sy + sh + v(10) + i * (bh + bg), cw, bh, { ...b, lay: 'h', gap: i ? bg : v(10), is: v(24), fs: hf.fs, tl: hf.tl[i], r: v(12) }); });
+    hb.forEach((b, i) => { if (i === 1) s += HD; s += btn(rx, G.sy + sh + v(10) + i * (bh + bg), cw, bh, { ...b, lay: 'h', gap: i ? bg : v(10), is: v(24), fs: hf.fs, tl: hf.tl[i], r: v(12) }); }); s += '</g>';
+    const ty = G.sy + sh + v(10) + bh + bg, free = z.h - bb.h; G.strip = G.over = { x: rx, y: ty, w: cw, h: 2 * bh + bg + 3, k: q, all: true };
+    if (free >= v(44)) { const by = Math.max(z.y + free / 2, z.y + v(44)), w = Math.min(z.w - 8, v(560)); G.oy = by - bb.y0; G.bg.cy = by + bb.h / 2; G.strip = { x: z.x + (z.w - w) / 2, y: z.y, w, h: Math.floor(by - z.y - v(6)), k: q }; }
   }
   return { s, G };
 }
@@ -839,87 +1098,166 @@ function wrap(text, fs, room, weight = 600) {
   if (line) out.push(line);
   return out;
 }
+function even(text, fs, room, weight = 600) {
+  const n = wrap(text, fs, room, weight).length;
+  let lo = room / 2, hi = room;
+  if (n > 1) while (hi - lo > 2) { const m = (lo + hi) / 2, l = wrap(text, fs, m, weight); if (l.length <= n && l.every(a => tw(a, fs, weight) <= m)) hi = m; else lo = m; }
+  return wrap(text, fs, hi, weight);
+}
 function cardBox(cx, cy, cw, ch, scr, title, enter) {
   return `<rect class="scrim${enter ? ' enter' : ''}" x="${scr.x}" y="${scr.y}" width="${scr.w}" height="${scr.h}"/><g class="card-g${enter ? ' enter' : ''}" role="dialog" aria-label="${title}">`
     + `<rect class="card-edge" x="${cx}" y="${cy + 5}" width="${cw}" height="${ch}" rx="16"/><rect class="card" x="${cx}" y="${cy}" width="${cw}" height="${ch}" rx="16" stroke-width="3"/>`
     + `<rect class="card-in" x="${cx + 8}" y="${cy + 8}" width="${Math.max(0, cw - 16)}" height="${ch - 16}" rx="10" stroke-width="1"/>`;
 }
 const cardTitle = (text, x, y, fs, room) => { const f = headFit(text, fs, room); return `<text class="card-tx w7" x="${x}" y="${y}" font-size="${f.fs}" text-anchor="middle"${f.tl ? ` textLength="${f.tl}" lengthAdjust="spacingAndGlyphs"` : ''}>${text}</text>`; };
+function tipSVG(text, act, enter) {
+  const one = text.split('. ')[0], short = one === text ? text : one + '.';
+  const fit = (q, R, whole) => { for (let f = Math.round(16 * R.k); f >= 14; f--) { const l = even(q, f, R.w - 24), lh = Math.round(f * 1.25), h = l.length * lh + 14; if (h <= R.h && l.every(a => tw(a, f) <= R.w - 20)) return { l, f, lh, h: whole ? R.h : Math.max(h, Math.min(R.h, Math.round(40 * R.k))), R }; } return null; };
+  const L = fit(text, G.strip, G.strip === G.over) || fit(text, G.over, true) || fit(short, G.strip, G.strip === G.over) || fit(short, G.over, true) || { l: even(short, 14, G.over.w - 14), f: 14, lh: 16, h: G.over.h, R: G.over }, R = L.R;
+  const w = R.w > 300 && !R.all ? Math.min(R.w, Math.ceil(Math.max(...L.l.map(a => tw(a, L.f)))) + 40) : R.w, x = r1(R.x + (R.w - w) / 2), y = R.y + (R === G.strip && L.h < R.h ? Math.min(Math.round(6 * R.k), Math.floor((R.h - L.h) / 2)) : 0), y0 = y + L.h / 2 - (L.l.length - 1) * L.lh / 2;
+  return `<g class="tip${enter ? ' enter' : ''}${R.all ? ' over' : ''}" data-tip="${act || ''}"><rect x="${x}" y="${r1(y)}" width="${w}" height="${r1(L.h)}" rx="${Math.min(12, r1(L.h / 3))}"/>`
+    + L.l.map((q, i) => `<text class="w6" x="${r1(x + w / 2)}" y="${r1(y0 + i * L.lh + L.f * .35)}" font-size="${L.f}" text-anchor="middle">${q}</text>`).join('') + '</g>';
+}
+const LEVELS = [
+  { over: 54, top: 34, tfs: 27, fs: 17, lh: 24, gap: 16, bh: 54, bg: 10, pad: 24, T: 50, seal: 62, rows: 2 },
+  { over: 0, top: 26, tfs: 25, fs: 16, lh: 22, gap: 13, bh: 50, bg: 9, pad: 20, T: 44, seal: 50, rows: 2 },
+  { over: 0, top: 18, tfs: 22, fs: 15, lh: 19, gap: 9, bh: 46, bg: 8, pad: 14, T: 36, seal: 34, rows: 1 },
+  { over: 0, top: 12, tfs: 20, fs: 14, lh: 17, gap: 6, bh: 44, bg: 6, pad: 11, T: 30, seal: 26, rows: 1 },
+  { over: 0, top: 10, tfs: 19, fs: 14, lh: 16, gap: 3, bh: 44, bg: 6, pad: 10, T: 25, seal: 24, rows: 1 },
+];
+function sheet(w, h, scr, enter, q) {
+  const low = h < 430, cw = Math.max(0, Math.min(low ? 536 : 340, w - 32)), cx = r1((w - cw) / 2), side = low || cw < 300 ? 20 : 24, room = cw - 2 * side, cols = low ? Math.max(1, Math.min(3, q.acts.length)) : 1, mid = w / 2;
+  const text = (str, fs, lh, cls) => { const l = str.split('\n').flatMap(a => even(a, fs, room)); return { h: l.length * lh, draw: y => l.map((a, i) => `<text class="${cls}" x="${mid}" y="${r1(y + i * lh + lh * .5 + fs * .35)}" font-size="${fs}" text-anchor="middle">${a}</text>`).join('') }; };
+  const kinds = {
+    text: (b, L) => text(b.s, L.fs, L.lh, 'card-tx w6'),
+    big: (b, L) => text(b.s, L.fs + 2, L.lh + 3, 'card-tx w6'),
+    note: (b, L) => text(b.s, 14, L.lh > 20 ? 18 : 17, 'card-tx2'),
+    panno: (b, L) => {
+      const rows = low ? 1 : L.rows, per = rows === 2 ? 4 : 7, g = rows === 2 ? 10 : 6, T = Math.min(low ? L.T : rows === 2 ? L.T + 4 : 60, Math.floor((room - (per - 1) * g) / per / 1.13)), tw1 = T * 1.13, th1 = TH(T) + .13 * T;
+      return { h: rows * th1 + (rows - 1) * g, draw: y => Array.from({ length: 7 }, (_, i) => {
+        const r = rows === 2 && i > 3 ? 1 : 0, n = rows === 2 ? (r ? 3 : 4) : 7, k = r ? i - 4 : i, x = mid - (n * tw1 + (n - 1) * g) / 2 + k * (tw1 + g), yy = y + r * (th1 + g), m = b.got[i];
+        return m == null ? `<rect class="slot" x="${r1(x + 1)}" y="${r1(yy + 1)}" width="${r1(tw1 - 2)}" height="${r1(th1 - 2)}" rx="${r1(T * .13)}" stroke-width="1.2" stroke-dasharray="3 5"/>` : tileSVG(T, m, 'free' + (b.fresh === m ? ' ring' : ''), `role="img" aria-label="${say('name', { a: m })}" transform="translate(${r1(x)} ${r1(yy)})"`);
+      }).join('') };
+    },
+    seal: (b, L) => ({ h: L.seal, draw: y => {
+      const r = Math.min(21, L.seal * .36), big = L.seal >= 50, fs = big ? 17 : 15, max = room - 2 * r - 34, l = wrap(b.s, fs, max, 700), f = big && l.length < 3 ? { ls: l, fs, tl: 0 } : (e => ({ ls: [b.s], fs: e.fs, tl: e.tl }))(headFit(b.s, fs, max)), wide = Math.max(...f.ls.map(a => tw(a, f.fs, 700))), x0 = mid - (2 * r + 11 + Math.min(wide, max)) / 2;
+      return `<rect class="card-well" x="${cx + side}" y="${r1(y)}" width="${room}" height="${L.seal}" rx="${big ? 12 : 8}"/><circle class="card-seal" cx="${r1(x0 + r)}" cy="${r1(y + L.seal / 2)}" r="${r1(r)}"/>${icon('spark', x0 + r - r * .62, y + L.seal / 2 - r * .62, r1(r * 1.24), 'card-seal-i')}`
+        + f.ls.map((a, i) => `<text class="card-tx w7" x="${r1(x0 + 2 * r + 11)}" y="${r1(y + L.seal / 2 + f.fs * .36 + (i - (f.ls.length - 1) / 2) * 21)}" font-size="${f.fs}"${f.tl ? ` textLength="${f.tl}" lengthAdjust="spacingAndGlyphs"` : ''}>${a}</text>`).join('');
+    } }),
+    week: (b, L) => { const r = L.gap > 8 ? 11 : 9, st = Math.min(46, room / 7); const up = L.lh; return { h: up + 18 + 2 * r + 4, draw: y0 => { const y = y0 + up; return `<text class="card-tx w6" x="${mid}" y="${r1(y0 + 12)}" font-size="${L.fs}" text-anchor="middle">${b.s}</text>` + b.list.map((d, i) => {
+      const x = mid + (i - 3) * st, c = y + 20 + r;
+      return `<g role="img" aria-label="${say('day', d)}"><text class="card-tx2" x="${r1(x)}" y="${r1(y + 12)}" font-size="14" text-anchor="middle">${+d.date.slice(8)}</text><circle class="${d.win ? 'wk-w' : 'wk-e'}" cx="${r1(x)}" cy="${r1(c)}" r="${r}" stroke-width="1.4"/>${d.clean ? icon('spark', x - r * .62, c - r * .62, r1(r * 1.24), 'wk-i') : ''}</g>`;
+    }).join(''); } }; },
+  };
+  const bot = L => Math.ceil(q.acts.length / cols) * (L.bh + L.bg) - L.bg;
+  const made = LEVELS.map(L => {
+    const over = L.over && q.top && !low ? L.over : 0, blocks = q.blocks.filter(Boolean).map(b => kinds[b.k](b, L)), head = q.title ? L.tfs : 0;
+    return { L, over, blocks, head, ch: Math.round((over ? 46 : L.top) + head + blocks.reduce((a, b, i) => a + b.h + (i || head ? L.gap : 0), 0) + L.gap * 1.3 + bot(L) + L.pad) };
+  });
+  const { L, over, blocks, head, ch } = made.find(m => m.over + m.ch + 5 <= h - 16) || made[made.length - 1], cy = Math.round((h - ch - 5 + over) / 2);
+  let s = cardBox(cx, cy, cw, ch, scr, q.title || q.blocks.filter(Boolean)[0].s, enter), y = cy + (over ? 46 : L.top);
+  if (over) q.top.forEach((m, i, a) => { const T = 54; s += tileSVG(T, m, 'free', `transform="translate(${r1(mid - T / 2 - 3 + (i - (a.length - 1) / 2) * (T + 14))} ${cy - 46 + (a.length > 1 && i === 1 ? -8 : 0)})"`); });
+  if (head) { s += cardTitle(q.title, mid, r1(y + L.tfs * .8), L.tfs, cw - 32); y += head; }
+  blocks.forEach((b, i) => { if (i || head) y += L.gap; s += b.draw(y); y += b.h; });
+  y += L.gap * 1.3;
+  const span = room - (cols - 1) * 10, need = q.acts.map(a => tw(a.label, L.fs + 1) + 24), sum = need.reduce((a, b) => a + b, 0), one = need.every(w => w <= span / cols);
+  const bws = q.acts.map((a, i) => Math.floor(cols === 1 || one ? span / cols : span * need[i] / sum)), fs = Math.min(...q.acts.map((a, i) => headFit(a.label, L.fs + 1, bws[i] - (cols > 1 ? 16 : 24)).fs));
+  q.acts.forEach((a, i) => { const x = cx + side + (cols > 1 ? bws.slice(0, i).reduce((a, b) => a + b + 10, 0) : 0), bw = bws[i]; s += btn(x, Math.round(y + Math.floor(i / cols) * (L.bh + L.bg)), bw, L.bh, { cls: a.cls || (i ? 'sec' : 'pri'), lay: 't', label: a.label, fs, tl: headFit(a.label, fs, bw - (cols > 1 ? 16 : 24)).tl, r: 14, act: a.act }); });
+  return s + '</g>';
+}
 function howPic(i, x, y, T) {
-  const H = TH(T), at = (dx, dy) => `transform="translate(${r1(x + dx)} ${r1(y + dy)})"`;
+  const H = TH(T), W1 = T * 1.13, at = (dx, dy) => `transform="translate(${r1(x + dx)} ${r1(y + dy)})"`;
+  const slot = (dx, dash) => `<rect class="slot" x="${r1(x + dx)}" y="${r1(y - 2)}" width="${r1(W1 + 4)}" height="${r1(H + T * .13 + 4)}" rx="6" stroke-width="1.2"${dash ? ' stroke-dasharray="3 5"' : ''}/>`;
   if (i === 0) return tileSVG(T, 2, 'free ring', at(0, 0)) + tileSVG(T, 2, 'free ring', at(T + 8, 0));
   if (i === 1) return tileSVG(T, 9, 'lock', at(0, 0)) + tileSVG(T, 0, 'free', at(T * .7, 0));
-  const slot = dx => `<rect class="slot" x="${r1(x + dx)}" y="${r1(y - 2)}" width="${r1(T * 1.13 + 4)}" height="${r1(H + T * .13 + 4)}" rx="6" stroke-width="1.2"/>`;
-  return slot(-2) + slot(T * 1.13 + 6) + tileSVG(T, 21, 'free', at(0, 0));
+  if (i === 2) return slot(-2) + slot(W1 + 6) + tileSVG(T, 1, 'free', at(0, 0));
+  if (i === 3) return slot(-2) + tileSVG(T, 1, 'free ring', at(0, 0)) + tileSVG(T, 1, 'free ring', at(W1 + 8, 0));
+  if (i === 4) return slot(-2) + slot(W1 + 6, true) + icon('plus', x + W1 * 1.5 + 8 - T * .3, y + H / 2 - T * .3, r1(T * .6), 'slot-i');
+  if (i === 5) return `<circle class="card-well" cx="${r1(x + W1)}" cy="${r1(y + H / 2)}" r="${r1(T * .72)}"/>` + icon('shuffle', x + W1 - T * .45, y + H / 2 - T * .45, r1(T * .9), 'how-i');
+  return tileSVG(T, 6, 'lock', at(T * .45, 0)) + tileSVG(T, 6, 'free ring', at(T * .28, -T * .16));
 }
+let howPage = 0;
 function howSVG(w, h, scr, enter) {
-  const cw = Math.max(0, Math.min(h < 430 ? 560 : 400, w - 32)), cx = r1((w - cw) / 2);
-  const kinds = [
-    { T: 40, fs: 18, lh: 24, gap: 20, top: 56, tfs: 27, head: 26, bh: 56, foot: 26, pad: 26 },
-    { T: 34, fs: 16, lh: 21, gap: 14, top: 46, tfs: 25, head: 20, bh: 50, foot: 20, pad: 20 },
-    { T: 30, fs: 15, lh: 19, gap: 9, top: 38, tfs: 22, head: 14, bh: 44, foot: 14, pad: 16 },
-    { T: 26, fs: 14, lh: 17, gap: 6, top: 34, tfs: 20, head: 10, bh: 44, foot: 10, pad: 14 },
+  const low = h < 430, cw = Math.max(0, Math.min(low ? 560 : w > 700 ? 520 : 400, w - 32)), cx = r1((w - cw) / 2), side = low || cw < 300 ? 18 : 24, room = cw - 2 * side, n = 7;
+  const made = [
+    { T: 34, fs: 17, lh: 22, gap: 18, top: 28, tfs: 27, bh: 54, pad: 24 },
+    { T: 30, fs: 16, lh: 20, gap: 13, top: 22, tfs: 25, bh: 50, pad: 20 },
+    { T: 25, fs: 15, lh: 18, gap: 10, top: 14, tfs: 21, bh: 46, pad: 13 },
+    { T: 20, fs: 14, lh: 17, gap: 7, top: 14, tfs: 19, bh: 44, pad: 10 },
   ].map(L => {
-    const pw = Math.ceil(L.T * 2.26 + 14), ph = TH(L.T) + L.T * .13 + 4, room = cw - 48 - pw - 14, rows = [1, 2, 3].map(i => wrap(t('how' + i), L.fs, room)), hs = rows.map(r => Math.max(ph, r.length * L.lh));
-    return { ...L, pw, ph, rows, hs, ch: Math.round(L.top + L.head + hs.reduce((a, b) => a + b, 0) + 2 * L.gap + L.foot + L.bh + L.pad) };
+    const pw = Math.ceil(L.T * 2.26 + 10), ph = TH(L.T) + L.T * .13 + 4, tr = room - pw - 12, foot = low ? L.bh : 44 + 8 + 2 * L.bh + 8, avail = h - 21 - L.top - L.tfs - L.gap * 2 - foot - L.pad;
+    const items = Array.from({ length: n }, (_, i) => { const rows = wrap(t('how' + (i + 1)), L.fs, tr); return { i, rows, h: Math.max(ph, L.lh + 2 + rows.length * L.lh) }; }), pages = [[]];
+    let used = 0;
+    for (const it of items) { const q = pages[pages.length - 1], add = it.h + (q.length ? L.gap : 0); if (q.length && used + add > avail) { pages.push([it]); used = it.h; } else { q.push(it); used += add; } }
+    const body = Math.max(...pages.map(q => q.reduce((a, it) => a + it.h, 0) + (q.length - 1) * L.gap));
+    return { ...L, pw, ph, foot, pages, body, ok: body <= avail, ch: Math.round(L.top + L.tfs + L.gap * 2 + body + foot + L.pad) };
   });
-  const L = kinds.find(k => k.ch + 5 <= h - 16) || kinds[kinds.length - 1], cy = Math.round((h - L.ch - 5) / 2);
-  let s = cardBox(cx, cy, cw, L.ch, scr, t('how'), enter) + cardTitle(t('how'), w / 2, cy + L.top, L.tfs, cw - 32), y = cy + L.top + L.head;
-  L.rows.forEach((r, i) => {
-    s += howPic(i, cx + 24, y + (L.hs[i] - L.ph) / 2 + 2, L.T);
-    const y0 = y + (L.hs[i] - r.length * L.lh) / 2 + L.fs;
-    r.forEach((ln, k) => { s += `<text class="card-tx w6" x="${r1(cx + 24 + L.pw + 14)}" y="${r1(y0 + k * L.lh)}" font-size="${L.fs}">${ln}</text>`; });
-    y += L.hs[i] + L.gap;
-  });
-  return s + btn(cx + 24, Math.round(y - L.gap + L.foot), cw - 48, L.bh, { cls: 'pri', lay: 't', label: t('play'), fs: 18, r: 14, act: 'close' }) + '</g>';
+  const L = made.find(m => m.ok && m.pages.length <= 2) || made[3], cy = Math.round((h - L.ch - 5) / 2), last = L.pages.length - 1;
+  howPage = clamp(howPage, 0, last);
+  let s = cardBox(cx, cy, cw, L.ch, scr, t('how'), enter) + cardTitle(t('how'), w / 2, r1(cy + L.top + L.tfs * .8), L.tfs, cw - 32), y = cy + L.top + L.tfs + L.gap;
+  for (const it of L.pages[howPage]) {
+    s += howPic(it.i, cx + side + 3, y + (it.h - L.ph) / 2 + 2, L.T);
+    const y0 = y + (it.h - (it.rows.length + 1) * L.lh - 2) / 2, x = r1(cx + side + L.pw + 12), hf = headFit(t('how' + (it.i + 1) + 'T'), L.fs, room - L.pw - 12);
+    s += `<text class="card-tx w7" x="${x}" y="${r1(y0 + L.lh * .5 + L.fs * .35)}" font-size="${hf.fs}"${hf.tl ? ` textLength="${hf.tl}" lengthAdjust="spacingAndGlyphs"` : ''}>${t('how' + (it.i + 1) + 'T')}</text>`;
+    it.rows.forEach((ln, k) => { s += `<text class="card-tx2 w6" x="${x}" y="${r1(y0 + 2 + (k + 1.5) * L.lh + L.fs * .35)}" font-size="${L.fs}">${ln}</text>`; });
+    y += it.h + L.gap;
+  }
+  const fy = cy + L.ch - L.pad - L.foot, pager = (x, cw1) => (last ? pbtn(x, fy, 'prev', howPage > 0) + `<text class="card-tx w6" x="${r1(x + cw1 / 2)}" y="${fy + 27}" font-size="15" text-anchor="middle">${t('page', { n: howPage + 1, of: last + 1 })}</text>` + pbtn(x + cw1 - 44, fy, 'next', howPage < last) : '');
+  const two = [[t('toGame'), 'close', 'pri'], [t('tryIt'), 'try', 'sec']], x0 = cx + side;
+  if (low) {
+    const pg = last ? 146 : 0, bw = Math.floor((room - pg - (pg ? 10 : 0) - 8) / 2), fs = Math.min(...two.map(([a]) => headFit(a, 16, bw - 16).fs));
+    s += pager(x0, 146); two.forEach(([a, act, cls], i) => { s += btn(x0 + (pg ? pg + 10 : 0) + i * (bw + 8), fy, bw, L.bh, { cls, lay: 't', label: a, fs, tl: headFit(a, fs, bw - 16).tl, r: 14, act }); });
+  } else {
+    s += pager(w / 2 - 90, 180); const fs = Math.min(...two.map(([a]) => headFit(a, 18, room - 24).fs));
+    two.forEach(([a, act, cls], i) => { s += btn(x0, fy + 52 + i * (L.bh + 8), room, L.bh, { cls, lay: 't', label: a, fs, tl: headFit(a, fs, room - 24).tl, r: 14, act }); });
+  }
+  return s + '</g>';
 }
+const pbtn = (x, y, dir, on) => (on ? head({ act: dir === 'prev' ? 'pgPrev' : 'pgNext', label: t(dir === 'prev' ? 'pageBack' : 'pageNext'), cls: 'sec' }) : '<g class="btn sec dim">') + `<g class="b-in"><rect class="b-face" x="${x}" y="${y}" width="44" height="44" rx="12" stroke-width="1.2"/>${icon(dir, x + 10, y + 10, 24, 'how-i')}</g></g>`;
 const BUILD = (document.querySelector('meta[name="tiles-build"]') || { content: '' }).content.split(' ')[0];
 function settingsSVG(w, h, scr, enter) {
   const two = h < 430, cw = Math.max(0, Math.min(two ? 536 : 340, w - 32)), cx = r1((w - cw) / 2), bg = 10, cols = two ? 2 : 1, bw = Math.floor((cw - 48 - (cols - 1) * bg) / cols), bh = two ? 48 : 54;
-  const list = [[SND.on() ? 'soundOn' : 'soundOff', 'sound', 'sec'], [look === 'meet' ? 'pairMeet' : 'pairSpark', 'look', 'sec'], [sure ? 'sure' : 'again', 'restart', 'sec'], ['close', 'close', 'pri']];
+  const list = [[t(SND.on() ? 'soundOn' : 'soundOff'), 'sound', 'sec'], LOG.on ? [t(copied ? 'copied' : 'copyLog'), 'copyLog', 'sec'] : [t(look === 'meet' ? 'pairMeet' : 'pairSpark'), 'look', 'sec'], [t(sure ? 'sure' : 'again'), 'restart', 'sec'], [t('close'), 'close', 'pri']];
   const top = two ? 44 : 56, hd = two ? 20 : 24, rows = Math.ceil(list.length / cols), ch = top + hd + rows * bh + (rows - 1) * bg + 28 + 20, cy = Math.round((h - ch - 5) / 2);
-  const fs = Math.min(...list.map(([key]) => headFit(t(key), 18, bw - 24).fs));
+  const fs = Math.min(...list.map(([q]) => headFit(q, 18, bw - 24).fs));
   let s = cardBox(cx, cy, cw, ch, scr, t('settings'), enter) + cardTitle(t('settings'), w / 2, cy + top, two ? 24 : 27, cw - 32);
-  list.forEach(([key, act, cls], i) => { s += btn(cx + 24 + (i % cols) * (bw + bg), cy + top + hd + Math.floor(i / cols) * (bh + bg), bw, bh, { cls, lay: 't', label: t(key), fs, tl: headFit(t(key), fs, bw - 24).tl, r: 14, act }); });
-  return s + `<text class="card-tx2" x="${w / 2}" y="${cy + ch - 21}" font-size="14" text-anchor="middle">${t('trial')}${BUILD ? ' ' + BUILD : ''}</text></g>`;
+  list.forEach(([label, act, cls], i) => { s += btn(cx + 24 + (i % cols) * (bw + bg), cy + top + hd + Math.floor(i / cols) * (bh + bg), bw, bh, { cls, lay: 't', label, fs, tl: headFit(label, fs, bw - 24).tl, r: 14, act }); });
+  return s + `<text class="card-tx2" x="${w / 2}" y="${cy + ch - 21}" font-size="14" text-anchor="middle">${[t('trial') + (BUILD ? ' ' + BUILD : ''), towers() && towers().toUpperCase()].filter(Boolean).join(' · ')}</text></g>`;
 }
-function cardSVG(w, h, scr, kind, st, n, enter) {
-  const done = kind === 'done', clean = done && st.shelved === 0 && st.shuffles === 0;
-  const cw = Math.max(0, Math.min(327, w - 32)), cx = r1((w - cw) / 2), bw = Math.max(0, cw - 48), T = 54;
-  const acts = done ? [['next', 'next']] : kind === 'dead' ? [['back', 'back'], ['goOn', 'goon']] : [...(st.prev ? [['stuckUndo', 'undo']] : []), ...(st.cap < 3 && st.shelf.length >= st.cap ? [['more', 'more'], ['shuffle', 'shuffle']] : [['shuffle', 'shuffle'], ['restart', 'restart']])];
-  const body = kind === 'dead' ? t('dead', { n: P.retreat(st) }) : '', title = done ? t('done') : kind === 'stuck' ? t('stuck') : body;
-  const roomy = { over: done ? 56 : 0, t: done ? 84 : 58, tfs: 27, sub: 26, sfs: 16, wg: 22, wh: 80, seal: 21, bg: 24, bh: done ? 58 : 52, bgap: 10, bfs: 18, pad: 26, top: 46, xfs: 19, lh: 27 };
-  const tight = { over: 0, t: done ? 46 : 42, tfs: 24, sub: 22, sfs: 14, wg: 14, wh: 52, seal: 17, bg: done ? 14 : 18, bh: done ? 48 : 44, bgap: 8, bfs: 17, pad: 16, top: 34, xfs: 16, lh: 22 };
-  const lines = L => (body ? body.replace(/([.?!]) /g, '$1\n').split('\n').flatMap(p => wrap(p, L.xfs, bw)) : []);
-  const text = L => (done ? L.t + L.sub + (clean ? L.wg + L.wh : 0) : kind === 'stuck' ? L.t : L.top + (lines(L).length - 1) * L.lh);
-  const high = L => text(L) + L.bg + acts.length * L.bh + (acts.length - 1) * L.bgap + L.pad;
-  const L = roomy.over + high(roomy) + 5 <= h - 16 ? roomy : tight, ch = high(L), cy = Math.round((h - ch - 5 + L.over) / 2);
-  let s = cardBox(cx, cy, cw, ch, scr, title, enter);
-  if (L.over) [3, 0, 22].forEach((m, i) => { s += tileSVG(T, m, 'free', `transform="translate(${r1(w / 2 - T / 2 - 3 + (i - 1) * (T + 14))} ${cy - 46 + (i === 1 ? -10 : 0)})"`); });
-  if (body) lines(L).forEach((ln, i) => { s += `<text class="card-tx w6" x="${w / 2}" y="${cy + L.top + i * L.lh}" font-size="${L.xfs}" text-anchor="middle">${ln}</text>`; });
-  else {
-    const hf = headFit(title, L.tfs, cw - 32);
-    s += `<text class="card-tx w7" x="${w / 2}" y="${cy + L.t}" font-size="${hf.fs}" text-anchor="middle"${hf.tl ? ` textLength="${hf.tl}" lengthAdjust="spacingAndGlyphs"` : ''}>${title}</text>`;
+let thirdOf = null;
+function third(st) { if (st.cap > 2) return false; if (!thirdOf || thirdOf.st !== st) thirdOf = { st, ok: !!P.solve(P.widen(st), 20000).moves }; return thirdOf.ok; }
+function cardSpec(kind, st, res) {
+  const A = (key, act, cls) => ({ label: t(key), act, cls }), T1 = s => ({ k: 'text', s }), got = panno.got.map(g => g.m), clean = st.shelved === 0 && st.shuffles === 0;
+  if (kind === 'stuck') return { title: t('stuck'), blocks: [T1(t('stuckWhy'))], acts: [...(st.prev ? [A('stuckUndo', 'undo')] : []), ...(st.cap < 3 ? [A('more', 'moreDo')] : []), A('shuffle', 'shuffleDo'), ...(st.cap > 2 ? [A('restart', 'restart')] : [])].map(a => (a.act === 'restart' && sure ? { ...a, label: t('sure') } : a)) };
+  if (kind === 'dead' && third(st)) { const n = P.retreat(st); return { blocks: [{ k: 'big', s: t('deadMore').replace(/([.?!]) /g, '$1\n') }], acts: [A('moreDo', 'moreDo'), ...(n ? [{ label: t('backN', { n }), act: 'back' }] : []), A('goOn', 'goon')] }; }
+  if (kind === 'dead') { const n = P.retreat(st); return { blocks: [{ k: 'big', s: (n ? t('dead', { n }) : t('deadEnd')).replace(/([.?!]) /g, '$1\n') }], acts: n ? [A('back', 'back'), A('goOn', 'goon')] : [A('shuffle', 'shuffleDo'), { label: t(sure ? 'sure' : 'restart'), act: 'restart' }, A('goOn', 'goon')] }; }
+  if (kind === 'askMore') return { title: t('more'), blocks: [T1(t('how5'))], acts: [A('moreDo', 'moreDo'), A('notNow', 'close')] };
+  if (kind === 'askShuffle') return { title: t('shuffle'), blocks: [T1(t('how6'))], acts: [A('shuffle', 'shuffleDo'), A('notNow', 'close')] };
+  if (kind === 'bad') return { blocks: [{ k: 'big', s: t('bad').replace(/([.?!]) /g, '$1\n') }], acts: [A('retry', 'retry'), A('fresh', 'fresh'), ...(held.mode === 'day' ? [{ label: say('toDeal', { n: lvl }), act: 'exit' }] : [])] };
+  if (kind === 'panno') {
+    const d = today(), s = P.dayStatus(panno, d, progress()), n = got.length, full = n === P.ORDER.length, done = !!panno.days[d], next = P.dayMotif(panno, d), open = mode === 'main' && dayOpen();
+    const line = s === 'gift' ? say('giftTile', { a: P.ORDER[0] }) : s === 'open' ? say('gap', { a: got[n - 1], b: next }) : s === 'got' ? t('gotToday') + '.' + (full ? '' : ' ' + say('tomorrow', { b: next }) + '.') : full ? t(done ? 'dayDone' : 'full') + '.' : '';
+    const play = s === 'gift' ? A('gift', 'claim') : mode !== 'main' || s === 'none' || (s === 'got' && !(done && n > 1)) ? null : open ? A('contDay', 'day') : A(done ? 'againDay' : 'openDay', 'day');
+    const after = game && P.cleared(game) ? (mode === 'main' ? A('next', 'next') : { label: mode === 'day' ? say('toDeal', { n: lvl }) : t('toGame'), act: 'exit' }) : A('toGame', 'close');
+    return { title: t('panno'), blocks: [T1(say('have', { n })), { k: 'panno', got }, line && !full && T1(line), full && { k: 'week', s: t('week'), list: P.week(panno, d) }, { k: 'note', s: t(LS.ok() ? 'pannoNote' : 'noStore') }],
+      acts: [play && !done ? play : after, play && (done ? play : after), full && { label: t(panno.edge ? 'edgeOn' : 'edgeOff'), act: 'edge' }].filter(Boolean) };
   }
-  if (done) s += `<text class="card-tx2" x="${w / 2}" y="${cy + L.t + L.sub}" font-size="${L.sfs}" text-anchor="middle">${t('deal', { n })}</text>`;
-  if (clean) {
-    const y = cy + L.t + L.sub + L.wg, sx = cx + 24 + 13 + L.seal;
-    s += `<rect class="card-well" x="${cx + 24}" y="${y}" width="${bw}" height="${L.wh}" rx="12"/>`;
-    s += `<circle class="card-seal" cx="${sx}" cy="${y + L.wh / 2}" r="${L.seal}"/>${icon('spark', sx - L.seal * .62, y + L.wh / 2 - L.seal * .62, r1(L.seal * 1.24), 'card-seal-i')}`;
-    const tx = sx + L.seal + 11, ls = wrap(t('clean'), 17, cx + cw - 24 - 8 - tx, 700);
-    ls.forEach((ln, i) => { s += `<text class="card-tx w7" x="${tx}" y="${r1(y + L.wh / 2 + 17 * .36 + (i - (ls.length - 1) / 2) * 21)}" font-size="17">${ln}</text>`; });
+  const lost = saveBad() || !LS.ok() ? { k: 'note', s: t('noStore') } : null, seal = clean ? { k: 'seal', s: t('clean') } : null;
+  const retry = saveBad() ? [A('retry', 'resave')] : [];
+  if (mode === 'train') return { top: [3, 0, 16], title: t('done'), blocks: [T1(t('shelfWin'))], acts: [A('toGame', 'exit')] };
+  if (mode === 'day') {
+    const m = res && res.m, n = res ? res.n : got.length, more = n < P.ORDER.length ? { k: 'text', s: say('tomorrow', { b: P.ORDER[n] }) } : m != null ? T1(t('edgeTip')) : null;
+    return { top: m == null ? [cur.m] : null, title: m == null ? t('dayDone') : say('dayWin', { a: m, n }), blocks: [m == null ? (P.dayStatus(panno, today()) === 'got' ? T1(t('gotToday') + '.') : null) : { k: 'panno', got, fresh: m }, m == null ? null : more, seal, lost], acts: [{ label: say('toDeal', { n: lvl }), act: 'exit' }, A('seePanno', 'panno'), ...retry] };
   }
-  let y = cy + text(L) + L.bg;
-  acts.forEach(([key, a], i) => {
-    const label = t(a === 'restart' && sure ? 'sure' : key), f = headFit(label, L.bfs, bw - 24);
-    s += btn(cx + 24, y, bw, L.bh, { cls: i ? 'sec' : 'pri', lay: 't', label, fs: f.fs, tl: f.tl, r: 14, act: a });
-    y += L.bh + L.bgap;
-  });
-  return s + '</g>';
+  const first = res && res.m != null;
+  if (first) return { title: t('done'), blocks: [shelfWin && T1(t('shelfWin')), { k: 'panno', got, fresh: res.m }, T1(say('firstAward', { b: P.ORDER[1] })), lvl > 1 && seal, lost], acts: [A('next', 'next'), ...retry] };
+  return { top: [3, 0, 16], title: t('done'), blocks: [T1(t('deal', { n: lvl, name: silName(cur.sil) }) + (shelfWin ? '\n' + t('shelfWin') : '')), seal, lost], acts: [A('next', 'next'), ...retry] };
 }
 let phone = matchMedia('(pointer: coarse)').matches;
 let form = 'base';
 let lvl = 1;
+let mode = 'main';
+let cur = null;
 let view = null;
 let G = null;
 let shelfTile = 40;
@@ -930,11 +1268,26 @@ let game = null;
 let sel = null;
 let card = null;
 let sure = 0;
-const menuCard = () => card === 'rules' || card === 'settings';
+const menuCard = () => ['rules', 'settings', 'panno', 'askMore', 'askShuffle'].includes(card);
 let skipDead = false;
 let limit = 3000;
-let hintT = 0, hintSlot = false;
-let idleT = 0, idle = false;
+let tip = null;
+let tipOn = '';
+let last = null;
+let idleT = 0;
+let coverT = 0;
+let idleSeen = false;
+let nope = false;
+let shelfWin = false;
+let result = null;
+let held = null;
+const fails = {};
+const saveBad = () => !!(fails.game || fails.panno);
+let hushed = false;
+let warned = false;
+let kb = false;
+let foc = null;
+let lastAct = 0, copied = false, shownDay = '';
 let gen = 0;
 const NS = 'http://www.w3.org/2000/svg';
 const els = new Map();
@@ -945,15 +1298,65 @@ let leaving = 0;
 let hold = null;
 let shown = [];
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-const KEEP = new Set(['gone', 'shake', 'blk', 'fly', 'in', 'hint']);
+const KEEP = new Set(['gone', 'shake', 'blk', 'fly', 'in', 'hint', 'new']);
 const LS = (() => {
   const mem = {};
+  let ok = true;
+  try { localStorage.setItem('tiles-probe', '1'); localStorage.removeItem('tiles-probe'); } catch (e) { ok = false; }
   return {
-    get(k) { if (k in mem) return mem[k]; let v = null; try { v = localStorage.getItem(k); } catch (e) {} return mem[k] = v; },
-    set(k, v) { mem[k] = String(v); try { localStorage.setItem(k, mem[k]); } catch (e) {} },
+    ok: () => ok,
+    get(k) { if (k in mem) return mem[k]; try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { v = String(v); try { localStorage.setItem(k, v); delete mem[k]; return true; } catch (e) { mem[k] = v; return false; } },
   };
 })();
-const SAVE_KEY = 'tiles-save';
+const parse = raw => { try { return JSON.parse(raw); } catch (e) { return null; } };
+const pad2 = n => String(n).padStart(2, '0');
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); };
+const newId = () => 'p' + Array.from(crypto.getRandomValues(new Uint8Array(8)), v => v.toString(16).padStart(2, '0')).join('');
+const learn = Object.assign({}, parse(LS.get('tiles-learn')));
+let inTrain = null;
+const knew = k => !!(inTrain || learn)[k];
+function meld() { const o = parse(LS.get('tiles-learn')); if (o && typeof o === 'object') for (const k in o) if (!(k in learn) || (k === 'level' && o[k] > learn[k]) || k === 'won') learn[k] = o[k]; }
+function learnt(k, v = 1) {
+  if (inTrain) { inTrain[k] = v; return; }
+  if (learn[k] === v) return;
+  meld(); learn[k] = v; LS.set('tiles-learn', JSON.stringify(learn));
+}
+const towers = () => LS.get('tiles-towers') || '';
+if (/^[ab]$/.test(qs.get('towers') || '')) LS.set('tiles-towers', qs.get('towers'));
+if (/^(on|off)$/.test(qs.get('panno') || '')) LS.set('tiles-panno-mode', qs.get('panno'));
+const pannoOn = LS.get('tiles-panno-mode') !== 'off';
+let pannoTold = false;
+function loadPanno() {
+  const raw = LS.get('tiles-panno'), o = parse(raw), good = P.readPanno(o);
+  if (good || raw == null) return good || P.newPanno();
+  LS.set('tiles-bad-panno', raw); pannoTold = true;
+  const p = P.mendPanno(o) || P.newPanno();
+  LS.set('tiles-panno', JSON.stringify(p));
+  return p;
+}
+let panno = loadPanno();
+const LOG = (() => {
+  let pend = [], timer = 0;
+  const on = qs.has('log');
+  function flush() {
+    clearTimeout(timer); timer = 0;
+    if (!pend.length) return;
+    const was = parse(LS.get('tiles-log')), list = [...(Array.isArray(was) ? was : []), ...pend].slice(-400);
+    pend = []; LS.set('tiles-log', JSON.stringify(list));
+  }
+  addEventListener('pagehide', flush);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
+  return {
+    on, flush,
+    add(e, x = {}) {
+      if (mode === 'train') return;
+      if (!LS.get('tiles-uid')) LS.set('tiles-uid', newId());
+      pend.push({ e, id: newId(), u: LS.get('tiles-uid'), d: today(), t: Date.now(), v: BUILD || 'dev', g: towers() + (pannoOn ? '+panno' : ''), mode, n: cur ? (mode === 'day' ? cur.date : cur.lvl) : null, form: game ? game.form : null, run: cur ? cur.id : null, ...x });
+      if (!timer) timer = setTimeout(flush, 1500);
+    },
+  };
+})();
 const SND = (() => {
   let ac = null, out = null, hiss = null, touched = false, on = LS.get('tiles-sound') !== 'off';
   function wake(user) {
@@ -994,8 +1397,91 @@ const SND = (() => {
   };
 })();
 let look = LS.get('tiles-look') === 'spark' ? 'spark' : 'meet';
-const save = () => { if (game) LS.set(SAVE_KEY, JSON.stringify(P.pack(lvl, game))); };
-const frameCtx = () => ({ lvl, pos: game ? game.tiles : [], shelf: game ? game.shelf.length : 0, cap: game ? game.cap : 2 });
+const KEY = { main: 'tiles-main', day: 'tiles-day' }, OLD_KEY = 'tiles-save', known = {};
+function save() {
+  if (!game || held || !KEY[mode]) return;
+  const key = KEY[mode], was = parse(LS.get(key)), rev = Math.max(known[key] || 0, was && was.rev > 0 ? was.rev : 0) + 1;
+  known[key] = rev;
+  if (game.prev && last) pannoTold = false;
+  if (game.prev) warned = true;
+  if (P.cleared(game)) credit(); else if (fails.panno) savePanno();
+  wrote(LS.set(key, JSON.stringify({ ...P.packGame(cur, game), rev })), 'game');
+}
+const savePanno = () => wrote(LS.set('tiles-panno', JSON.stringify(panno)), 'panno');
+function wrote(ok, what) {
+  const bad = !ok && LS.ok(), was = saveBad();
+  if (bad && !fails[what]) LOG.add('save_error', { at: what === 'game' ? 'ход' : 'панно' });
+  fails[what] = bad;
+  if (!saveBad()) hushed = false;
+  if (was || bad) drawTip();
+}
+function credit() {
+  if (!cur || mode === 'train' || (result && result.id === cur.id)) return;
+  meld();
+  const clean = game.shelved === 0 && game.shuffles === 0, fresh = learn.won !== cur.id;
+  let r = null;
+  if (pannoOn) {
+    panno = loadPanno();
+    r = P.award(panno, { id: cur.id, mode, m: cur.m, date: today(), clean });
+    if (r.p !== panno) { panno = r.p; savePanno(); if (r.m != null) LOG.add('piece_awarded', { m: r.m, k: r.n }); }
+  }
+  result = { m: null, n: panno.got.length, ...r, id: cur.id, fresh };
+  if (fresh) learnt('won', cur.id);
+  if (fresh && !(r && r.again)) { LOG.add('board_win', { clean, ms: Math.round(cur.ms || 0) }); }
+}
+function load(which) {
+  const key = KEY[which], raw = LS.get(key);
+  if (raw == null) {
+    const old = which === 'main' ? LS.get(OLD_KEY) : null;
+    if (old == null) return null;
+    const rec = P.migrate(parse(old), 'v1-' + P.hashStr(old)), b = rec && P.restoreGame(rec);
+    if (!b) return { bad: true, raw: old };
+    if (b.c.lvl > 1) for (const k of ['first', 'idle', 'other', 'top', 'side']) learnt(k);
+    if (b.c.lvl >= 4 && !towers()) LS.set('tiles-towers', 'a');
+    return b;
+  }
+  const o = parse(raw), b = P.restoreGame(o);
+  if (o && o.rev > 0) known[key] = o.rev;
+  return b && b.c.mode === which ? b : { bad: true, raw };
+}
+function stale() {
+  const key = KEY[mode], o = key && !held && game ? parse(LS.get(key)) : null;
+  if (!o || !(o.rev > (known[key] || 0))) return false;
+  const b = P.restoreGame(o);
+  if (!b || b.c.mode !== mode) return false;
+  known[key] = o.rev; panno = loadPanno();
+  begin(b.c, judgedAll(b.state), { quiet: true, keep: true });
+  if (!card) setTip({ k: 'tab', text: t('otherTab') });
+  return true;
+}
+function dayGame() {
+  const b = load('day');
+  if (!b || b.bad || P.cleared(b.state)) return null;
+  return b.c.date === today() || (b.state.prev && P.dayStatus(panno, today()) === 'open' && b.c.m === P.dayMotif(panno, today())) ? b : null;
+}
+const dayOpen = () => { const b = dayGame(); return !!(b && b.state.prev); };
+function owed() {
+  const b = pannoOn ? load('day') : null;
+  if (!b || b.bad || !P.cleared(b.state) || panno.wins[b.c.id]) return;
+  const r = P.award(panno, { id: b.c.id, mode: 'day', m: b.c.m, date: today(), clean: b.state.shelved === 0 && b.state.shuffles === 0 });
+  if (r.p !== panno) { panno = r.p; savePanno(); }
+}
+const progress = () => lvl > 1;
+function dayInfo() {
+  const d = shownDay = today(), st = mode === 'main' && pannoOn && !held ? P.dayStatus(panno, d, progress()) : 'none';
+  if (st === 'none') return null;
+  const n = panno.got.length, next = P.dayMotif(panno, d), have = say('have', { n }), done = !!panno.days[d], full = n === P.ORDER.length;
+  const q = st === 'gift' ? { m: P.ORDER[0], l1: say('giftTile', { a: P.ORDER[0] }), l2: t('giftLine'), act: 'claim', wait: true }
+    : st === 'open' ? { m: next, l1: say('dayTile', { a: next }), l2: have, act: 'day', two: true, wait: true }
+    : st === 'got' ? { idle: true, m: panno.got.find(g => g.date === d).m, l1: t('gotToday'), l2: full ? t('full') : have, act: 'panno' }
+    : { m: next, l1: done ? t('dayDone') : say('dayDeal', { a: next }), l2: t('full'), act: done ? 'panno' : 'day', two: !done, wait: !done, idle: done };
+  if ((st === 'open' || (st === 'full' && !done)) && learn.dayShown !== d) { learnt('dayShown', d); LOG.add('daily_shown', { m: q.m }); }
+  return { ...q, ratio: say('ratio', { n }), aria: q.l1 + '. ' + q.l2 };
+}
+const frameCtx = () => ({
+  ...(mode === 'day' ? { long: say('name', { a: cur.m }), short: say('name', { a: cur.m }) } : mode === 'train' ? { long: t('sample'), short: t('sample') } : { long: t('deal', { n: lvl, name: silName(cur ? cur.sil : 0) }), short: t('dealShort', { n: lvl }) }),
+  exit: mode === 'main' ? null : mode === 'day' || trainBack === 'main' ? { long: mode === 'day' ? say('toDeal', { n: lvl }) : t('toGame'), short: t('dealShort', { n: lvl }) } : { long: t('toGame'), short: t('back') },
+  left: say('left', { n: game ? P.leftPairs(game) : 0 }), day: dayInfo(), pos: game ? game.tiles : [], shelf: game ? game.shelf.length : 0, cap: game ? game.cap : 2 });
 const slotRect = i => ({ x: G.slots[i].x, y: G.slots[i].y, w: G.SW, h: G.SH });
 const quiet = fn => { stage.classList.add('still'); fn(); void stage.getBoundingClientRect(); stage.classList.remove('still'); };
 function sync() {
@@ -1016,6 +1502,14 @@ function sync() {
     if (slot >= 0) { if (el.parentNode !== $shelf) $shelf.appendChild(el); } else want.push(id);
     state.push([el, tileCls(t.face) + (slot >= 0 || busy.has(id) || P.open(game, id) ? ' free' : ' lock') + (id === sel ? ' sel' : '')]);
   }
+  if (foc == null || game.gone[foc] && !game.shelf.includes(foc)) foc = game.tiles.findIndex((t, i) => P.open(game, i));
+  for (const [id, el] of els) {
+    const st = game.shelf.includes(id) ? 'shelf' : P.why(game, id) || 'free', key = st + (id === sel) + (id === foc);
+    if (el.dataset.a === key + game.tiles[id].face) continue;
+    el.dataset.a = key + game.tiles[id].face;
+    el.setAttribute('role', 'button'); el.setAttribute('tabindex', id === foc ? 0 : -1); el.setAttribute('aria-pressed', id === sel); el.setAttribute('aria-label', say('tile', { a: game.tiles[id].face, st }));
+  }
+  const held0 = document.activeElement;
   drawOrder(game, want, id => +lift.has(id) + +(id === sel));
   let node = $board.firstChild, moved = false;
   for (const id of want) {
@@ -1030,47 +1524,132 @@ function sync() {
     const keep = [...el.classList].filter(c => KEEP.has(c)).join(' '), all = keep ? cls + ' ' + keep : cls;
     if (el.getAttribute('class') !== all) el.setAttribute('class', all);
   }
+  if (held0 && held0 !== document.activeElement && held0.isConnected && stage.contains(held0)) held0.focus({ preventScroll: true });
+  else if (kb && !card && held0 && held0.classList && held0.classList.contains('tile') && !held0.isConnected) focusTile(foc);
   marks();
 }
 function marks() {
   if (!game) return;
-  const k = game.shelf.length;
-  $frame.querySelectorAll('rect.slot[data-cell]').forEach(r => {
-    const i = +r.dataset.cell;
-    r.classList.toggle('open', i >= k); r.classList.toggle('hint', hintSlot && i === k); r.classList.toggle('idle', idle && !hintSlot && i === k);
+  const k = game.shelf.length, n = P.leftPairs(game), text = say('left', { n }), slot = !!(tip && tip.slot);
+  $frame.querySelectorAll('text.left').forEach(e => {
+    if (e.textContent === text) return;
+    const f = headFit(text, +e.dataset.fs, +e.dataset.room, 600);
+    e.textContent = text; e.setAttribute('font-size', f.fs);
+    if (f.tl) { e.setAttribute('textLength', f.tl); e.setAttribute('lengthAdjust', 'spacingAndGlyphs'); } else e.removeAttribute('textLength');
   });
-  $frame.querySelectorAll('g.btn[data-act="undo"]').forEach(b => b.classList.toggle('dim', !game.prev));
+  $frame.querySelectorAll('rect.slot[data-cell]').forEach(r => {
+    const i = +r.dataset.cell, open = i >= k;
+    r.classList.toggle('open', open); r.classList.toggle('hint', slot && i === k);
+    if (open) { r.setAttribute('role', 'button'); r.setAttribute('tabindex', 0); r.setAttribute('aria-label', t(sel != null && !game.shelf.includes(sel) ? 'slotPut' : 'slotFree')); r.removeAttribute('aria-hidden'); }
+    else { r.setAttribute('tabindex', -1); r.setAttribute('aria-hidden', true); }
+  });
+  $frame.querySelectorAll('g.btn[data-act="undo"]').forEach(b => { b.classList.toggle('dim', !game.prev); b.setAttribute('aria-disabled', !game.prev); });
 }
 const judged = s => (s.alive == null ? P.judge(s, limit) : s);
 const judgedAll = s => { const line = []; for (let p = s; p; p = p.prev) line.push(p); return line.reduceRight((prev, p) => judged({ ...p, prev }), null); };
-function clearHint() {
-  clearTimeout(hintT); hintT = 0;
-  for (const el of els.values()) el.classList.remove('hint');
-  if (hintSlot) { hintSlot = false; marks(); }
+const live = $('live');
+function baseTip() {
+  if (saveBad() && !hushed) return { k: 'save', text: t(fails.game ? 'saveErr' : 'saveErrP'), act: 'resave' };
+  if (pannoTold) return { k: 'pannoBad', text: t('pannoBad'), act: 'told' };
+  if (!LS.ok() && !warned && mode !== 'train') return { k: 'store', text: t('noStore') };
+  return mode === 'main' && !knew('first') && game && !P.cleared(game) && !held ? { k: 'first', text: t('first') } : null;
 }
+function drawTip(redraw) {
+  if (!G || !game) return;
+  const b = tip && tip.text ? tip : baseTip(), text = b ? b.text : '';
+  if (redraw || text !== tipOn) $tip.innerHTML = b ? tipSVG(text, b.act, !redraw) : '';
+  if (text && text !== tipOn) live.textContent = text;
+  tipOn = text;
+  stage.classList.toggle('tipped', !!b || (!!last && stage.classList.contains('tipped')));
+  stage.classList.toggle('tip-over', !!$tip.querySelector('.over'));
+  const ids = tip && tip.ids ? tip.ids : [];
+  for (const [id, el] of els) el.classList.toggle('hint', ids.includes(id));
+  marks();
+}
+function setTip(q) { tip = q; drawTip(); }
+function clearTip(id) { if (!tip) drawTip(); else if (!(id != null && tip.ids && tip.ids.includes(id))) setTip(null); }
+const face = id => game.tiles[id].face;
+const spoke = () => { if (!tipOn) live.textContent = say('left', { n: P.leftPairs(game) }); };
 function showHint() {
-  clearHint();
+  clearTip();
   if (!game || card) return;
-  const h = P.hint(game, limit), ids = h ? (h.move.t === 'pair' ? [h.move.a, h.move.b] : [h.move.a]) : [];
-  for (const id of ids) { const el = els.get(id); if (el) el.classList.add('hint'); }
-  hintSlot = h ? h.move.t === 'shelf' : !P.stuck(game) && !P.cleared(game);
-  if (hintSlot) marks();
-  if (ids.length || hintSlot) hintT = setTimeout(clearHint, 2000);
+  if (!P.pairs(game).length) return lesson(true);
+  const h = P.hint(game, limit), m = h.move, text = m.t === 'pair' ? say('hintPair', { a: face(m.a) }) : say('hintShelf', { a: face(m.a), at: P.where(game, m.a) });
+  setTip({ k: 'hint', ids: m.t === 'pair' ? [m.a, m.b] : [m.a], slot: m.t === 'shelf', text: h.kind === 'mark' ? text : say(h.kind, { text }) });
+  LOG.add('hint_used', { kind: h.kind, move: m.t });
+}
+function lesson(asked) {
+  if (!game || card || busy.size || leaving || fly || P.cleared(game) || P.stuck(game) || P.pairs(game).length || (tip && tip.k === 'shelf')) return;
+  const p = P.shelfPlan(game, limit), a = p ? p.a : game.tiles.findIndex((q, i) => P.open(game, i) && !game.shelf.includes(i));
+  if (asked) LOG.add('hint_used', { kind: p && p.sure ? 'path' : 'maybe', move: 'shelf' });
+  if (!p && !asked) return;
+  const text = p && p.pair ? say('shelf', { a: face(p.a), at: P.where(game, p.a), b: p.open == null ? null : face(p.open) }) : t('shelfAny');
+  setTip({ k: 'shelf', ids: [a], slot: true, text: asked ? say(p && p.sure ? 'path' : 'maybe', { text }) : text });
+}
+function showPair() {
+  if (!game || card || busy.size || leaving || fly || (tip && tip.text)) return;
+  const list = P.pairs(game).filter(p => sel == null || p.includes(sel)), h = sel == null ? P.hint(game, limit) : null;
+  if (!list.length) return;
+  const p = h && h.move.t === 'pair' ? [h.move.a, h.move.b] : list[0];
+  idleSeen = true;
+  setTip({ k: 'idle', ids: p.filter(i => i !== sel), text: '' });
+}
+function think() {
+  clearTimeout(idleT);
+  if (!game || card || held || P.cleared(game) || P.stuck(game)) return;
+  if (P.pairs(game).length) { if (!knew('idle')) idleT = setTimeout(showPair, 5000); return; }
+  if (game.alive !== 'dead') idleT = setTimeout(lesson, knew('back') ? 8000 : 2000);
+}
+function follow() {
+  const m = last;
+  last = null;
+  if (!m) return;
+  const open = m.open.filter(i => !game.gone[i] && P.open(game, i));
+  for (const id of open) { const el = els.get(id); if (!el) continue; el.classList.remove('new'); void el.getBoundingClientRect(); el.classList.add('new'); setTimeout(() => el.classList.remove('new'), 950); }
+  if (tip && tip.text) return;
+  const safe = p => judged(P.pair(game, p[0], p[1])).alive !== 'dead';
+  const got = m.t === 'shelf' && !knew('back') ? P.pairs(game).find(p => p.some(i => open.includes(i)) && safe(p)) : null;
+  if (got) return setTip({ k: 'take', ids: got, text: say('take', { a: face(got[0]) }) });
+  const own = P.shelfPairs(game).find(safe);
+  if (own && !knew('back') && (inTrain || learn).backAt !== own.join() + cur.id) {
+    learnt('backAt', own.join() + cur.id);
+    return setTip({ k: 'back', ids: own, text: say('back', { a: face(own[0]) }) });
+  }
+  if (m.t === 'shelf' && mode !== 'train' && !knew('put')) { learnt('put'); return setTip({ k: 'put', text: t('put') + (mode === 'day' && P.dayStatus(panno, today()) === 'open' && cur.m === P.dayMotif(panno, today()) ? ' ' + t('putDay') : '') }); }
+  if (calm.matches && open.length) setTip({ k: 'open', text: say('opened', { list: open.map(face) }) });
+}
+function handFocus(id) {
+  if (!kb || card) return;
+  const q = game.tiles[id]; let best = null, least = Infinity;
+  game.tiles.forEach((o, i) => { if (!P.open(game, i)) return; const d = Math.hypot(o.x - q.x, o.y - q.y) + (game.shelf.includes(i) ? 6 : 0); if (d < least) { least = d; best = i; } });
+  if (best != null) { foc = best; sync(); focusTile(best); }
+}
+function tick() {
+  const now = Date.now();
+  if (cur && lastAct) cur.ms = (cur.ms || 0) + Math.min(now - lastAct, 30000);
+  lastAct = now;
 }
 function poke() {
-  clearTimeout(idleT);
-  if (idle) { idle = false; marks(); }
-  idleT = setTimeout(() => {
-    if (!game || card || busy.size || leaving || fly || game.alive === 'dead' || P.cleared(game) || P.stuck(game) || P.pairs(game).length) return;
-    idle = true; marks();
-  }, 8000);
+  tick();
+  think();
 }
-function closeCard() { if (card) { card = null; $card.innerHTML = ''; } }
+function closeCard() {
+  if (!card) return;
+  const f = $card.contains(document.activeElement);
+  card = null; $card.innerHTML = '';
+  for (const g of [$frame, $board, $shelf, $tip]) g.removeAttribute('aria-hidden');
+  if (f && kb) focusTile(foc);
+}
 function drawCard(enter) {
   const k = clamp(view.k || 1, 1, 1.5), q = scrimRect(), w = vw.w / k, h = vw.h / k, scr = { x: q.x / k, y: q.y / k, w: q.w / k, h: q.h / k };
-  $card.innerHTML = `<g transform="scale(${k})">${card === 'rules' ? howSVG(w, h, scr, enter) : card === 'settings' ? settingsSVG(w, h, scr, enter) : cardSVG(w, h, scr, card, game, lvl, enter)}</g>`;
+  const f = $card.contains(document.activeElement) ? document.activeElement.dataset.act : null;
+  $card.innerHTML = `<g transform="scale(${k})">${card === 'rules' ? howSVG(w, h, scr, enter) : card === 'settings' ? settingsSVG(w, h, scr, enter) : sheet(w, h, scr, enter, cardSpec(card, game, result))}</g>`;
+  for (const g of [$frame, $board, $shelf, $tip]) g.setAttribute('aria-hidden', true);
+  const b = f ? $card.querySelector(`[data-act="${f}"]`) || $card.querySelector('.btn.pri') : kb && enter ? $card.querySelector('.btn.pri') : null;
+  if (b) b.focus({ preventScroll: true });
 }
-function openCard(kind) { clearHint(); card = kind; sure = 0; drawCard(true); }
+let cardAt = 0;
+function openCard(kind) { cardAt = Date.now(); clearTimeout(idleT); tip = null; drawTip(); card = kind; sure = 0; copied = false; drawCard(true); live.textContent = $card.querySelector('.card-g').getAttribute('aria-label') + '. ' + [...$card.querySelectorAll('.card-g > text.w6')].map(e => e.textContent).join(' '); }
 function burst(el, T) {
   const m = /translate\(([-\d.]+) ([-\d.]+)\)/.exec(el.getAttribute('transform'));
   if (!m || calm.matches) return;
@@ -1082,11 +1661,24 @@ function burst(el, T) {
 const scrimRect = () => { const s = vw.s; return { x: r1(-(inset.l + vw.x) / s) - 1, y: r1(-(inset.t + vw.y) / s) - 1, w: r1(full.w / s) + 2, h: r1(full.h / s) + 2 }; };
 function settle() {
   if (!game || card || busy.size || leaving || fly) return;
-  const kind = P.cleared(game) ? 'done' : P.stuck(game) ? 'stuck' : game.alive === 'dead' && !skipDead && P.retreat(game) > 0 ? 'dead' : null;
-  if (!kind) return;
-  if (kind === 'done') SND.done();
-  openCard(kind);
+  if (held) return openCard('bad');
+  if (P.cleared(game)) return win();
+  if (P.pairs(game).length) nope = false; else if (!nope) { nope = true; LOG.add('no_pair', { dead: P.stuck(game) || game.alive === 'dead' }); }
+  const kind = P.stuck(game) ? 'stuck' : game.alive === 'dead' && !skipDead ? 'dead' : null;
+  if (kind) { last = null; return openCard(kind); }
+  follow(); if (!(tip && tip.text)) drawTip(); think();
 }
+function win() {
+  last = null;
+  const had = result && result.id === cur.id;
+  credit();
+  shelfWin = mode === 'main' && game.shelved > 0 && (!knew('shelfWin') || learn.shelfWin === cur.id);
+  if (shelfWin) learnt('shelfWin', cur.id);
+  if (mode === 'train' ? !had : result.fresh) { SND.done(); if (result) result.fresh = false; }
+  relayoutFrame();
+  openCard('done');
+}
+function relayoutFrame() { if (view) quiet(() => paint(vw.w, vw.h)); }
 function select(id) {
   const old = sel;
   sel = id;
@@ -1094,19 +1686,34 @@ function select(id) {
   if (old != null && old !== id) { const g = gen; setTimeout(() => { if (g === gen && sel !== old && lift.delete(old)) sync(); }, 240); }
   if (id != null) lift.add(id);
   sync();
+  clearTimeout(coverT);
+  if (id != null && !knew('cover')) coverT = setTimeout(() => {
+    const up = sel === id && !card && !(tip && tip.text) ? P.coverTwin(game, face(id)) : null;
+    if (up != null) { learnt('cover'); setTip({ k: 'cover', ids: [up], text: say('cover', { a: face(id) }) }); }
+  }, 700);
 }
 function nudge(id) {
   const kick = (el, c) => { if (!el) return; el.classList.remove(c); void el.getBoundingClientRect(); el.classList.add(c); };
   SND.no();
   wake(id); kick(els.get(id), 'shake');
   for (const b of P.blockers(game.tiles, game.gone, id)) { wake(b); kick(els.get(b), 'blk'); }
+  const w = P.why(game, id);
+  LOG.add('blocked_tap', { why: w });
+  if (!knew(w)) { learnt(w); setTip({ k: w, text: t(w) }); }
+}
+function paired(was, a, b) {
+  const back = was.shelf.includes(a) || was.shelf.includes(b);
+  last = { t: 'pair', back, open: P.fresh(was, game) };
+  if (idleSeen) learnt('idle');
+  learnt('first'); if (back) learnt('back');
+  LOG.add('pair_removed', { shelf: back, left: P.leftPairs(game), k: P.moves(game).length });
 }
 function meetAway(a, b, next) {
   const T = G.T, box = (p, s) => ({ x: p.x + s * 1.13 / 2, y: p.y + (TH(s) + .13 * s) / 2, s });
   const at = [a, b].map(id => { const k = shown.indexOf(id), i = k >= 0 ? k : game.shelf.indexOf(id); return { id, face: game.tiles[id].face, ...(i >= 0 ? box(slotPos(G, i), G.TS) : box(tilePos(G, game.tiles[id]), T)) }; }).sort((p, q) => p.x - q.x);
-  game = judged(next); sel = null; lift.delete(a); lift.delete(b);
+  const was = game; game = judged(next); sel = null; lift.delete(a); lift.delete(b); paired(was, a, b);
   const own = at.some(p => p.s !== T || shown.includes(p.id)) ? (hold = {}) : null;
-  save(); sync();
+  clearTip(); save(); sync(); handFocus(b); spoke();
   const half = T * 1.13 / 2, tall = (TH(T) + .13 * T) / 2, mx = clamp((at[0].x + at[1].x) / 2, half + T / 2 + 4, vw.w - half - T / 2 - 4), my = clamp((at[0].y + at[1].y) / 2, tall + 4, vw.h - tall - 4);
   const to = [mx - T / 2, mx + T / 2], dist = Math.max(...at.map((p, i) => Math.hypot(p.x - to[i], p.y - my))), dm = Math.round(clamp(170 + dist * .5, 190, 340));
   $fx.insertAdjacentHTML('beforeend', `<g class="leave" style="--dm:${dm}ms;--up:${r1(-.12 * T)}px">${at.map((p, i) => tileSVG(T, p.face, 'free', `transform="translate(${r1(to[i] - half)} ${r1(my - tall)})" style="--fx:${r1(p.x - to[i])}px;--fy:${r1(p.y - my)}px;--fs:${r1(p.s / T * 100) / 100}"`)).join('')}</g>`);
@@ -1125,10 +1732,10 @@ function vanish(a, b, next) {
   if (look === 'meet' && !calm.matches) return meetAway(a, b, next);
   SND.pair(0);
   for (const id of [a, b]) busy.set(id, game.shelf.includes(id) ? (shown.indexOf(id) >= 0 ? shown.indexOf(id) : game.shelf.indexOf(id)) : -1);
-  game = judged(next); sel = null; lift.delete(a); lift.delete(b);
+  const was = game; game = judged(next); sel = null; lift.delete(a); lift.delete(b); paired(was, a, b); clearTip();
   save();
   wake(a); wake(b);
-  sync();
+  sync(); handFocus(b); spoke();
   for (const id of [a, b]) { const el = els.get(id); if (el) { el.classList.add('gone'); burst(el, busy.get(id) >= 0 ? G.TS : G.T); } }
   const g = gen;
   setTimeout(() => { if (g !== gen) return; busy.delete(a); busy.delete(b); sync(); settle(); }, 300);
@@ -1141,19 +1748,22 @@ function ground() {
 }
 function tapTile(id) {
   if (!game || card || busy.has(id) || (fly && fly.id === id) || !Number.isInteger(id) || !game.tiles[id]) return;
-  clearHint();
+  clearTip(id);
   if (!P.open(game, id)) { if (!game.gone[id]) nudge(id); return; }
   if (sel === id) return select(null);
   if (sel != null && P.canPair(game, sel, id)) return vanish(sel, id, P.pair(game, sel, id));
   SND.pick();
+  const swap = sel != null && !knew('other');
+  if (swap) learnt('other');
   select(id);
+  if (swap && !(tip && tip.text)) setTip({ k: 'other', text: t('other') });
 }
 function tapSlot(i) {
   if (!game || card || !(i >= game.shelf.length || (hold && !game.shelf.includes(shown[i])))) return;
-  if (sel == null || game.shelf.includes(sel)) return SND.no();
-  clearHint();
+  if (sel == null || game.shelf.includes(sel)) { SND.no(); return setTip({ k: 'slotFirst', text: t('slotFirst') }); }
   const id = sel, next = P.shelve(game, id);
   if (next === game) return;
+  tip = null;
   let cut = !!fly;
   ground();
   for (const [k, slot] of busy) if (slot >= 0) { busy.delete(k); cut = true; }
@@ -1162,9 +1772,11 @@ function tapSlot(i) {
   wake(id);
   if (!next.shelf.includes(id)) return vanish(id, game.shelf.find(k => game.tiles[k].face === game.tiles[id].face), next);
   const el = els.get(id), from = tilePos(G, game.tiles[id]), T = G.T, TS = G.TS;
-  SND.shelf(calm.matches ? 0 : .2);
-  game = judged(next); sel = null; lift.delete(id);
-  save();
+  SND.shelf(calm.matches ? 0 : .29);
+  const was = game; game = judged(next); sel = null; lift.delete(id);
+  last = { t: 'shelf', open: P.fresh(was, game) };
+  LOG.add('tile_shelved', { pair: P.pairs(game).some(p => p.some(i => last.open.includes(i))), k: P.moves(game).length });
+  save(); drawTip();
   const to = slotPos(G, game.shelf.indexOf(id)), f = fly = { id };
   $shelf.appendChild(el);
   el.setAttribute('class', tileCls(game.tiles[id].face) + ' free fly');
@@ -1173,7 +1785,7 @@ function tapSlot(i) {
   el.firstChild.style.transform = `translate(${r1(c1.x - c0.x)}px, ${r1(c1.y - c0.y)}px) scale(${r1(TS / T * 100) / 100})`;
   sync();
   const g = gen;
-  setTimeout(() => { if (fly === f) { ground(); quiet(sync); } if (g === gen) settle(); }, calm.matches ? 0 : 290);
+  setTimeout(() => { if (fly === f) { ground(); quiet(sync); } if (g === gen) settle(); }, calm.matches ? 0 : 350);
 }
 function askRestart() {
   const now = Date.now(), first = !sure;
@@ -1182,43 +1794,56 @@ function askRestart() {
   if (first) drawCard(false);
 }
 function act(name) {
-  if (name === 'rules' || name === 'settings') { if (!card) openCard(name); return; }
+  if (['rules', 'settings', 'panno'].includes(name) && !menuCard()) { if (!card || (name === 'panno' && card === 'done')) { closeCard(); if (name === 'rules') howPage = 0; panno = loadPanno(); openCard(name); } return; }
   if (menuCard()) {
     if (name !== 'restart') sure = 0;
-    if (name === 'close') { if (card === 'rules') LS.set('tiles-seen', 1); closeCard(); settle(); }
-    else if (name === 'sound') { SND.toggle(); drawCard(false); }
-    else if (name === 'look') { look = look === 'meet' ? 'spark' : 'meet'; LS.set('tiles-look', look); drawCard(false); }
-    else if (name === 'restart' && card === 'settings') askRestart();
-    return;
+    if (name === 'pgPrev' || name === 'pgNext') { howPage += name === 'pgNext' ? 1 : -1; return drawCard(false); }
+    if (name === 'sound') { SND.toggle(); return drawCard(false); }
+    if (name === 'look') { look = look === 'meet' ? 'spark' : 'meet'; LS.set('tiles-look', look); return drawCard(false); }
+    if (name === 'edge') { panno = loadPanno(); panno.edge = +!panno.edge; savePanno(); return relayoutFrame(); }
+    if (name === 'copyLog') { LOG.flush(); navigator.clipboard.writeText(LS.get('tiles-log') || '[]').then(() => { copied = true; if (card === 'settings') drawCard(false); }).catch(() => {}); return; }
+    if (name === 'restart') { if (card === 'settings') askRestart(); return; }
+    if (['askMore', 'askShuffle'].includes(card)) learnt(card);
+    closeCard();
+    if (name === 'try') return train();
+    if (!['moreDo', 'shuffleDo', 'day', 'claim', 'next', 'exit'].includes(name)) return settle();
   }
-  if (name === 'next') { if (card === 'done') newLevel(lvl + 1); return; }
-  if (!game || card === 'done') return;
-  if (name === 'goon') { if (card === 'dead') { skipDead = true; closeCard(); } return; }
+  if (held) { if (['retry', 'fresh', 'exit'].includes(name)) mend(name); return; }
+  if (name === 'resave') { save(); if (pannoOn) savePanno(); if (saveBad()) { hushed = true; if (!card) setTip({ k: 'saveNo', text: t('saveNo') }); } if (card) drawCard(false); return; }
+  if (name === 'told') { pannoTold = false; return drawTip(); }
+  if (name === 'exit') return leave();
+  if (name === 'next') { if (mode === 'main' && game && P.cleared(game)) newLevel(lvl + 1); return; }
+  if (name === 'claim') return claim();
+  if (name === 'day') return openDay();
+  if (!game || card === 'done' || P.cleared(game)) return;
+  if (name === 'goon') { if (card === 'dead') { skipDead = true; closeCard(); think(); } return; }
   if (name === 'back') {
     if (card !== 'dead') return;
+    const n = P.retreat(game);
     let s = game;
-    for (let k = P.retreat(game); k > 0; k--) s = s.prev;
-    skipDead = false;
+    for (let k = n; k > 0; k--) s = s.prev;
+    skipDead = false; LOG.add('undo', { k: n });
     return apply(s);
   }
   if (name === 'restart') return card ? askRestart() : restart();
-  if (name === 'more') {
+  if (name === 'more') return card ? act('moreDo') : game.cap > 2 ? undefined : knew('askMore') ? act('moreDo') : openCard('askMore');
+  if (name === 'shuffle') return card ? act('shuffleDo') : knew('askShuffle') ? act('shuffleDo') : openCard('askShuffle');
+  if (name === 'moreDo') {
     if (game.cap > 2) return;
     skipDead = false; game = judgedAll(P.widen(game));
-    save(); closeCard(); clearHint(); relayout(); settle();
+    save(); closeCard(); clearTip(); relayout(); settle();
     return;
   }
-  if (name === 'undo') { if (game.prev) { skipDead = false; apply(game.prev); } return; }
-  if (name === 'shuffle') {
-    if (!game.gone.includes(false)) return;
-    skipDead = false;
-    return apply(P.reshuffle(game, P.hashStr(lvl + ':' + game.shuffles)).state, true);
+  if (name === 'undo') { if (game.prev) { skipDead = false; LOG.add('undo', { k: 1 }); apply(game.prev); } return; }
+  if (name === 'shuffleDo') {
+    skipDead = false; LOG.add('shuffle');
+    return apply(P.reshuffle(game, P.hashStr(cur.deck + ':' + game.shuffles)).state, true);
   }
   if (name === 'hint' && !card) showHint();
 }
 function apply(next, all) {
-  gen++; busy.clear(); leaving = 0; hold = null; $fx.innerHTML = ''; ground(); clearHint();
-  for (const el of els.values()) el.classList.remove('gone');
+  gen++; busy.clear(); leaving = 0; hold = null; last = null; $fx.innerHTML = ''; ground(); clearTip();
+  for (const el of els.values()) el.classList.remove('gone', 'new');
   const had = new Set(els.keys());
   game = judged(next);
   save();
@@ -1237,63 +1862,165 @@ function popIn(list) {
 }
 const wake = id => { const el = els.get(id); if (el) el.classList.remove('in'); };
 const dealIn = () => popIn([...$board.children]);
-function begin(n, f, st) {
-  lvl = n; form = f; game = st || judged(P.start(P.dealLevel(n, f)));
-  gen++; sel = null; fly = null; busy.clear(); leaving = 0; hold = null; lift.clear(); shown = []; els.clear(); card = null; skipDead = false; hintSlot = false; clearTimeout(hintT);
-  $board.innerHTML = ''; $shelf.innerHTML = ''; $fx.innerHTML = ''; $card.innerHTML = '';
+function begin(c, st, o = {}) {
+  inTrain = c.mode === 'train' ? {} : null;
+  cur = c; mode = c.mode; form = st.form; game = st; if (mode === 'main') lvl = c.lvl;
+  gen++; sel = null; fly = null; busy.clear(); leaving = 0; hold = null; last = null; tip = null; nope = false; foc = null; lift.clear(); shown = []; els.clear(); card = null; sure = 0; skipDead = false; shelfWin = false;
+  $board.innerHTML = ''; $shelf.innerHTML = ''; $fx.innerHTML = ''; closeCard(); $card.innerHTML = '';
+  for (const g of [$frame, $board, $shelf, $tip]) g.removeAttribute('aria-hidden');
   relayout();
-  dealIn();
-  poke();
-  save();
+  if (!o.quiet) dealIn();
+  if (KEY[mode] && !held) { if (!o.keep) save(); LS.set('tiles-mode', mode); }
+  lastAct = Date.now();
+  last = { t: 'start', open: [] };
   settle();
 }
 function newLevel(n) {
   n = Number.isInteger(n) && n >= 1 ? n : 1;
   measure();
-  begin(n, P.pickForm(vw.w, vw.h, P.hasTall(n), phone));
+  if (n === 4 && !towers()) LS.set('tiles-towers', crypto.getRandomValues(new Uint8Array(1))[0] % 2 ? 'b' : 'a');
+  const f = P.pickForm(vw.w, vw.h, P.hasTall(n), phone), pilot = n === 4 && towers() === 'b';
+  begin({ mode: 'main', id: newId(), deck: P.mainDeck(n, pilot), sil: P.level(n).sil, lvl: n, ms: 0 }, judged(P.start(P.dealMain(n, f, pilot))));
+  if (held) return;
+  LOG.add('board_start', { first: !(learn.level >= n) });
+  if (!(learn.level >= n)) learnt('level', n);
 }
-function restart() { begin(lvl, form); }
+function restart() {
+  if (mode === 'train') return train();
+  let r = game; while (r.prev) r = r.prev;
+  LOG.add('restart');
+  begin({ ...cur, id: newId(), ms: 0 }, judged(P.start({ form: r.form, tiles: r.tiles })));
+  LOG.add('board_start', { first: false });
+}
+function resume(b) { begin(b.c, judgedAll(b.state), { keep: !!known[KEY[b.c.mode]] }); if (!P.cleared(b.state)) LOG.add('board_resume', { k: P.moves(b.state).length }); }
+function broken(which, raw) {
+  held = { mode: which, raw };
+  if (which === 'day') begin(cur, game, { quiet: true, keep: true }); else { const o = parse(raw), n = o && Number.isSafeInteger(o.lvl) && o.lvl > 0 && o.lvl < 1e4 ? o.lvl : learn.level || 1; newLevel(n); }
+  LOG.add('save_error', { at: 'открытие' });
+}
+function mend(how) {
+  const which = held.mode, raw = held.raw;
+  if (how === 'exit') { held = null; closeCard(); return goMain(); }
+  if (how === 'retry') { const b = load(which); if (!b || b.bad) return drawCard(true); held = null; return resume(b); }
+  LS.set('tiles-bad-' + which, raw);
+  held = null; closeCard();
+  if (which === 'day') return newDay();
+  begin({ ...cur, id: newId() }, game);
+}
+function goMain() { const b = load('main'); if (b && b.bad) return broken('main', b.raw); if (b) resume(b); else newLevel(lvl); }
+function openDay() {
+  const b = load('day');
+  if (b && b.bad) return broken('day', b.raw);
+  panno = loadPanno();
+  LOG.add('daily_open');
+  const g = dayGame();
+  if (g) resume(g); else newDay();
+}
+function newDay() {
+  const d = today(), own = panno.got.find(g => g.date === d), m = own ? own.m : P.dayMotif(panno, d), q = P.dayDeal(d, m);
+  if (!q) { goMain(); return setTip({ k: 'day', text: t('dayNoDeal') }); }
+  begin({ mode: 'day', id: newId(), deck: q.deck, sil: 1, date: d, m, ms: 0 }, judged(P.start(q.deal)));
+  LOG.add('board_start', { first: !panno.days[d] });
+}
+function claim() {
+  panno = loadPanno();
+  const r = P.award(panno, { id: 'gift', mode: 'gift', date: today() });
+  if (r.p !== panno) { panno = r.p; savePanno(); LOG.add('piece_awarded', { m: r.m, k: r.n }); }
+  relayoutFrame(); openCard('panno');
+}
+let trainBack = 'main';
+const SAMPLE = [[5, 6], [4, 7], [11, 12], [10, 23], [19, 21], [3, 9]];
+function train() {
+  if (mode !== 'train') trainBack = mode;
+  const st = P.run(P.start(P.dealLevel(2, 'base')), SAMPLE.map(([a, b]) => ({ t: 'pair', a, b })));
+  begin({ mode: 'train', id: newId(), deck: 'level:2', sil: 1, ms: 0 }, judged({ ...st, prev: null }));
+}
+function leave() {
+  if (mode === 'train' && trainBack === 'day') { const b = load('day'); if (b && !b.bad) return resume(b); }
+  if (mode !== 'main') goMain();
+}
+stage.addEventListener('pointerdown', () => { kb = false; });
 stage.addEventListener('click', e => {
-  poke();
   SND.wake(true);
-  if (menuCard() && e.target.closest('.scrim')) return act('close');
-  const tile = e.target.closest('.tile[data-id]');
-  if (tile) return tapTile(+tile.dataset.id);
-  const cell = e.target.closest('rect.slot[data-cell]');
-  if (cell) return tapSlot(+cell.dataset.cell);
-  const b = e.target.closest('g.btn[data-act], text[data-act]');
-  if (b) act(b.dataset.act);
+  if (stale()) return;
+  press(e.target);
 });
+function press(el) {
+  poke();
+  if (card && !kb && Date.now() - cardAt < 350) return;
+  if (menuCard() && el.closest('.scrim')) return act('close');
+  const hint = el.closest('.tip');
+  if (hint && !card) return hint.dataset.tip ? act(hint.dataset.tip) : clearTip();
+  const tile = el.closest('.tile[data-id]');
+  if (tile) return tapTile(+tile.dataset.id);
+  const cell = el.closest('rect.slot[data-cell]');
+  if (cell) return tapSlot(+cell.dataset.cell);
+  const b = el.closest('g.btn[data-act], text[data-act]');
+  if (b) { if (!card) clearTip(); act(b.dataset.act); }
+}
 stage.addEventListener('animationend', e => {
   const el = e.target.closest && e.target.closest('.tile'), c = { shake: 'shake', blk: 'blk', 'deal-in': 'in' }[e.animationName];
   if (el && c) el.classList.remove(c);
 });
 const SCROLL_KEYS = new Set([' ', 'Spacebar', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home', 'End']);
+const ARROWS = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
+function focusTile(id) { const el = els.get(id); if (el) el.focus({ preventScroll: true }); }
+const buried = id => { const q = game.tiles[id], up = game.tiles.filter((o, i) => !game.gone[i] && o.z > q.z); return [[0, 0], [1, 0], [0, 1], [1, 1]].every(([a, b]) => up.some(o => q.x + a >= o.x && q.x + a < o.x + 2 && q.y + b >= o.y && q.y + b < o.y + 2)); };
+function walk([dx, dy]) {
+  const list = [...[...$board.children].filter(e => e.dataset.id && !buried(+e.dataset.id)), ...$shelf.children, ...$frame.querySelectorAll('rect.slot.open'), ...$frame.querySelectorAll('g.btn[data-act="more"]')], a = document.activeElement, on = list.includes(a);
+  if (!on) return focusTile(foc);
+  const mid = e => { const r = (e.querySelector('.t-face, .slot, .b-face') || e).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, [x, y] = mid(a);
+  let best = null, least = Infinity;
+  for (const e of list) { if (e === a) continue; const [ex, ey] = mid(e), f = (ex - x) * dx + (ey - y) * dy, off = Math.abs((ex - x) * dy) + Math.abs((ey - y) * dx); if (f < 4) continue; const d = f + off; if (d < least) { least = d; best = e; } }
+  if (!best) return;
+  if (best.dataset.id) { foc = +best.dataset.id; sync(); }
+  best.focus({ preventScroll: true });
+}
 addEventListener('keydown', e => {
-  if (SCROLL_KEYS.has(e.key) || e.key === 'Backspace') e.preventDefault();
-  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
-  SND.wake(true);
-  poke();
-  const k = e.key, enter = k === 'Enter' || k === ' ' || k === 'Spacebar';
-  const undoKey = e.code === 'KeyZ' || k === 'Backspace' || (!e.code && /^[zZяЯ]$/.test(k)), hintKey = e.code === 'KeyH' || (!e.code && /^[hHрР]$/.test(k));
-  if (menuCard()) { if (enter || k === 'Escape') act('close'); return; }
-  if (card) {
-    if (enter) act({ done: 'next', dead: 'back', stuck: game.prev ? 'undo' : 'shuffle' }[card]);
-    else if (k === 'Escape' && card === 'dead') act('goon');
-    else if (undoKey) act('undo');
+  const k = e.key, arrow = ARROWS[k];
+  if (SCROLL_KEYS.has(k) || k === 'Backspace') e.preventDefault();
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (k === 'Tab') {
+    kb = true;
+    if (card) { e.preventDefault(); const l = [...$card.querySelectorAll('.btn[data-act]')], i = l.indexOf(document.activeElement); if (l.length) l[(i + (e.shiftKey ? -1 : 1) + l.length) % l.length].focus({ preventScroll: true }); }
     return;
   }
+  if (arrow && !card) { kb = true; return walk(arrow); }
+  if (e.repeat) return;
+  const enter = k === 'Enter' || k === ' ' || k === 'Spacebar', undoKey = e.code === 'KeyZ' || k === 'Backspace' || (!e.code && /^[zZяЯ]$/.test(k)), hintKey = e.code === 'KeyH' || (!e.code && /^[hHрР]$/.test(k));
+  if (!enter && !undoKey && !hintKey && k !== 'Escape') return;
+  kb = true;
+  SND.wake(true);
+  if (stale()) return;
+  const f = document.activeElement, on = f && stage.contains(f) && f !== stage && (!card || $card.contains(f)) ? f : null;
+  if (enter && on) return press(on);
+  poke();
+  if (menuCard()) { if (enter || k === 'Escape') act('close'); return; }
+  if (card) {
+    if (enter) { const b = $card.querySelector('.btn.pri'); if (b) act(b.dataset.act); }
+    else if (k === 'Escape' && card === 'dead') act('goon');
+    else if (undoKey && !held) act('undo');
+    return;
+  }
+  if (k === 'Escape') return clearTip();
   if (undoKey) act('undo'); else if (hintKey) act('hint');
 });
+addEventListener('storage', e => { if (e.key === KEY[mode]) stale(); else if (e.key === 'tiles-learn') meld(); else if (e.key === 'tiles-panno' && !card) { panno = loadPanno(); relayoutFrame(); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { tick(); lastAct = 0; } else { lastAct = Date.now(); if (!stale()) newDate(); } });
+function newDate() { if (shownDay && shownDay !== today() && game && !busy.size && !leaving && !fly) { panno = loadPanno(); relayoutFrame(); } }
+setInterval(newDate, 30000);
 function paint(w, h) {
   const out = frameSVG(view, w, h, frameCtx());
   G = out.G; shelfTile = G.TS;
   stage.setAttribute('width', full.w); stage.setAttribute('height', full.h); stage.setAttribute('viewBox', `0 0 ${Math.max(1, full.w)} ${Math.max(1, full.h)}`);
   const s = vw.s, ox = r1(inset.l + vw.x), oy = r1(inset.t + vw.y);
-  $bg.innerHTML = bgSVG(full.w, full.h, 0, r1(G.bg.c * s), r1(ox + G.bg.cx * s), r1(oy + G.bg.cy * s), G.bg.rx * s, G.bg.ry * s);
+  $bg.innerHTML = bgSVG(full.w, full.h, 0, r1(G.bg.c * s), r1(ox + G.bg.cx * s), r1(oy + G.bg.cy * s), G.bg.rx * s, G.bg.ry * s) + (panno.edge && panno.got.length === P.ORDER.length ? edgeSVG(full.w, full.h) : '');
   $safe.setAttribute('transform', `translate(${ox} ${oy})${s === 1 ? '' : ` scale(${s})`}`);
+  const f = $frame.contains(document.activeElement) ? document.activeElement : null, fa = f && (f.dataset.act || f.dataset.cell);
   $frame.innerHTML = out.s;
+  if (fa != null) { const b = $frame.querySelector(`[data-act="${fa}"], [data-cell="${fa}"]`); if (b) b.focus({ preventScroll: true }); }
   sync();
+  drawTip(true);
   if (card) drawCard(false);
 }
 const whole = v => (Number.isFinite(v) && v > 0 ? Math.floor(v) : 0);
@@ -1316,29 +2043,28 @@ if (window.visualViewport) visualViewport.addEventListener('resize', relayout);
 addEventListener('orientationchange', () => { relayout(); setTimeout(relayout, 300); });
 addEventListener('gesturestart', e => e.preventDefault());
 stage.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
-function resume() {
-  let o = null;
-  try { o = JSON.parse(LS.get(SAVE_KEY)); } catch (e) {}
-  const back = P.unpack(o);
-  if (!back) return false;
-  let s = judged(P.start(P.dealLevel(back.lvl, back.state.form), back.state.cap));
-  for (const m of o.moves) s = judged(P.run(s, [m]));
-  begin(back.lvl, back.state.form, s);
-  return true;
-}
 const ask = +qs.get('level'), asked = Number.isSafeInteger(ask) && ask > 0;
-let was = null;
-try { was = JSON.parse(LS.get(SAVE_KEY)); } catch (e) {}
-if ((asked && !(was && was.lvl === ask)) || !resume() || (asked && card === 'done')) newLevel(asked ? ask : 1);
-if (asked) {
-  qs.delete('level');
-  try { history.replaceState(null, '', location.pathname + (String(qs) ? '?' + qs : '') + location.hash); } catch (e) {}
+(() => {
+  const main = load('main');
+  if (main && !main.bad) lvl = main.c.lvl;
+  if (main && main.bad) return broken('main', main.raw);
+  owed();
+  if (asked) return main && !main.bad && main.c.lvl === ask && !P.cleared(main.state) ? resume(main) : newLevel(ask);
+  if (LS.get('tiles-mode') === 'day' && pannoOn) {
+    const b = load('day'), won = b && b.c && panno.wins[b.c.id];
+    if (b && !b.bad && (!P.cleared(b.state) || (won && won.date === today()))) return resume(b);
+  }
+  if (main) resume(main); else newLevel(1);
+})();
+if (asked || qs.has('example')) {
+  if (qs.has('example') && !held) train();
+  qs.delete('level'); qs.delete('example');
+  try { history.replaceState(null, '', location.pathname + (String(qs) ? '?' + String(qs).replace(/=(?=&|$)/g, '') : '') + location.hash); } catch (e) {}
 }
-if (!card && !LS.get('tiles-seen')) openCard('rules');
 })();
 </script>
 <script>(function(){
-var cur='9e91f08';
+var cur='1cfebf7';
 function check(){
   fetch(location.pathname+'?build-check='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
     var m=t.match(/name="tiles-build" content="(\w+)/);if(!m||m[1]===cur)return;

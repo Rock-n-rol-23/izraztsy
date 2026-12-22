@@ -1,0 +1,1352 @@
+<!doctype html>
+<html lang="ru" data-theme="pech">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Изразцы</title>
+<meta name="tiles-build" content="9e91f08 2026-12-22T18:14:41Z">
+<meta name="robots" content="noindex">
+<meta name="description" content="Спокойный пасьянс из расписных плиток. Пробная версия: откройте и играйте, устанавливать ничего не нужно.">
+<meta name="theme-color" content="#1F4034">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rock-n-rol-23.github.io/izraztsy/">
+<meta property="og:title" content="Изразцы">
+<meta property="og:description" content="Спокойный пасьянс из расписных плиток. Пробная версия: откройте и играйте, устанавливать ничего не нужно.">
+<meta property="og:image" content="https://rock-n-rol-23.github.io/izraztsy/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+[data-theme="pech"] {
+  --g-bg: #1F4034; --g-glow: #427A64; --g-seam: #142C24; --g-hi: #2E5747; --g-vig: #081510; --g-ink: #F6EBD3; --g-ink2: #DAE4D4;
+  --t-face: #FCF6E8; --t-face2: #EFE3CA; --t-cut: #F6EDDA; --t-hi: #FFFEF8; --t-line: #DBC79D; --t-edge: #CBB78C; --t-edge-lock: #2A1A08;
+  --t-slab: #E6D7B6; --t-slab2: #CDB98F; --t-side: #C7652F; --t-side2: #96451F;
+  --t-shadow: #04100B; --t-dim: #3A2408; --t-dim-a: .32; --t-gloss: #FFFFFF;
+  --sel: #F9BE2C; --sel2: #5A3200;
+  --gl1: #1E4C9A; --gd1: #12316A; --gl2: #2A6934; --gd2: #17421F; --gl3: #845700; --gd3: #5A3B00;
+  --gl4: #A93A1E; --gd4: #6F2210; --gl5: #0E6B70; --gd5: #074549; --gl6: #6A2A5C; --gd6: #431839;
+  --btn-face: #FBF4E3; --btn-face2: #E9DCBD; --btn-ink: #33200F; --btn-edge: #B5562B; --btn-line: #CBB78C;
+  --chip: #244B3C; --chip-ink: #F6EBD3; --chip-line: #A8CAB8;
+  --badge: #F9BE2C; --badge-ink: #33200F;
+  --slot: #142E25; --slot-line: #A8CAB8;
+  --card: #F8F0DD; --card-ink: #2E1D12; --card-ink2: #6B4A33; --card-line: #C7652F; --card-edge: #96451F; --card-in: #DBC79D; --card-well: #EADDBF; --scrim: #06120D;
+  --pri: #A93A1E; --pri-ink: #FFF4E0; --pri-edge: #6F2210;
+  --gf: ui-serif, "Iowan Old Style", "Palatino Linotype", Georgia, "Times New Roman", serif;
+}
+:root {
+  color-scheme: dark;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100vh; height: 100dvh; overflow: hidden; overscroll-behavior: none; background: var(--g-bg); touch-action: manipulation; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+svg { display: block; }
+#stage { position: fixed; left: 0; top: 0; -webkit-tap-highlight-color: transparent; }
+#safe { position: fixed; left: 0; top: 0; width: 0; height: 0; visibility: hidden; pointer-events: none;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+#lab { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; }
+.stage { font-family: var(--gf); -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+.stage text { font-family: var(--gf); }
+.bg { fill: var(--g-bg); }
+.bg-seam { fill: none; stroke: var(--g-seam); opacity: .8; }
+.bg-hi { fill: none; stroke: var(--g-hi); opacity: .5; }
+.bg-lo { fill: none; stroke: var(--g-seam); opacity: .4; }
+.glow0 { stop-color: var(--g-glow); stop-opacity: 1; }
+.glow1 { stop-color: var(--g-glow); stop-opacity: 0; }
+.vig0 { stop-color: var(--g-vig); stop-opacity: 0; }
+.vig1 { stop-color: var(--g-vig); stop-opacity: .62; }
+.gf0 { stop-color: var(--t-face); }
+.gf1 { stop-color: var(--t-face2); }
+.gg0 { stop-color: var(--t-gloss); stop-opacity: .75; }
+.gg1 { stop-color: var(--t-gloss); stop-opacity: 0; }
+.gb0 { stop-color: var(--btn-face); }
+.gb1 { stop-color: var(--btn-face2); }
+.tx { fill: var(--g-ink); }
+.tx2 { fill: var(--g-ink2); }
+.w6 { font-weight: 600; }
+.w7 { font-weight: 700; }
+.tile { --mot: var(--gl); --mot2: var(--glb); --mot3: var(--glc); --cut: var(--t-cut); }
+.tile.lock { --mot: var(--gd); --mot2: var(--gdb); --mot3: var(--gdc); }
+.g1 { --gl: var(--gl1); --gd: var(--gd1); } .g2 { --gl: var(--gl2); --gd: var(--gd2); } .g3 { --gl: var(--gl3); --gd: var(--gd3); }
+.g4 { --gl: var(--gl4); --gd: var(--gd4); } .g5 { --gl: var(--gl5); --gd: var(--gd5); } .g6 { --gl: var(--gl6); --gd: var(--gd6); }
+.h1 { --glb: var(--gl1); --gdb: var(--gd1); } .h2 { --glb: var(--gl2); --gdb: var(--gd2); } .h3 { --glb: var(--gl3); --gdb: var(--gd3); }
+.h4 { --glb: var(--gl4); --gdb: var(--gd4); } .h5 { --glb: var(--gl5); --gdb: var(--gd5); } .h6 { --glb: var(--gl6); --gdb: var(--gd6); }
+.k1 { --glc: var(--gl1); --gdc: var(--gd1); } .k2 { --glc: var(--gl2); --gdc: var(--gd2); } .k3 { --glc: var(--gl3); --gdc: var(--gd3); }
+.k4 { --glc: var(--gl4); --gdc: var(--gd4); } .k5 { --glc: var(--gl5); --gdc: var(--gd5); } .k6 { --glc: var(--gl6); --gdc: var(--gd6); }
+.ti { transform-box: fill-box; transform-origin: 50% 50%; transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-short) linear; }
+.t-halo { fill: url(#gh); opacity: 0; transition: opacity var(--dur-short) linear; }
+.gh0 { stop-color: var(--sel); stop-opacity: .55; }
+.gh1 { stop-color: var(--sel); stop-opacity: 0; }
+.t-sh { fill: var(--t-shadow); opacity: .36; }
+.t-sh2 { fill: var(--t-shadow); opacity: .2; }
+.t-halo, .t-sh, .t-sh2, .t-side, .t-side2, .t-slab, .t-slab2, .t-dim, .t-ring, .t-ring2, .t-gloss, .t-hi { pointer-events: none; }
+.t-side { fill: var(--t-side); }
+.t-side2 { fill: var(--t-side2); }
+.t-slab { fill: var(--t-slab); }
+.t-slab2 { fill: var(--t-slab2); }
+.t-face { fill: url(#gf); }
+.t-gloss { fill: url(#gg); transition: opacity var(--dur-long) linear; }
+.lock .t-gloss { opacity: .25; }
+.t-line { fill: none; stroke: var(--t-line); }
+.t-hi { fill: none; stroke: var(--t-hi); stroke-linecap: round; opacity: .9; }
+.t-edge { fill: none; stroke: var(--t-edge); }
+.lock .t-edge { stroke: var(--t-edge-lock); }
+.t-mot { color: var(--mot); }
+.ms { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.c2 { fill: var(--mot2); }
+.c3 { fill: var(--mot3); }
+.s2 { stroke: var(--mot2); }
+.s3 { stroke: var(--mot3); }
+.cut { fill: var(--cut); }
+.cl { fill: none; stroke: var(--cut); stroke-linecap: round; stroke-linejoin: round; }
+.t-dim { fill: var(--t-dim); opacity: 0; transition: opacity var(--dur-long) linear; }
+.lock .t-dim { opacity: var(--da, var(--t-dim-a)); }
+.t-ring, .t-ring2 { fill: none; opacity: 0; transition: opacity var(--dur-micro) linear; }
+.t-ring { stroke: var(--sel); }
+.t-ring2 { stroke: var(--sel2); }
+.sel .t-ring, .sel .t-ring2, .ring .t-ring, .ring .t-ring2 { opacity: 1; }
+.sel .t-halo { opacity: 1; }
+.sel .ti { transform: translate(-2px, -4px) scale(1.06); }
+.hint .t-ring { stroke-dasharray: 6 5; }
+.hint .t-ring, .hint .t-ring2 { animation: pulse 720ms var(--ease-in-out) infinite alternate; }
+.blk .t-ring, .blk .t-ring2 { animation: blk 900ms linear; }
+.shake .ti { animation: shake 380ms var(--ease-in-out); }
+.gone .ti { animation: gone 280ms var(--ease-in) forwards; }
+.fly .ti { transition-duration: 280ms; }
+.tile.free, .slot.open, .btn[data-act], text[data-act] { cursor: pointer; }
+@media (hover: hover) {
+  .tile.free:not(.sel):hover .ti { transform: translate(-1px, -2px); }
+  .btn[data-act]:hover .b-face { opacity: .92; }
+}
+.btn[data-act]:active .b-in { transform: translateY(2px); }
+.b-in { transition: transform var(--dur-micro) var(--ease-out); }
+.btn.dim { opacity: .55; cursor: default; }
+.btn.dim .b-in { transform: none; }
+.b-edge { fill: var(--btn-edge); }
+.b-face { fill: url(#gb); stroke: var(--btn-line); transition: opacity var(--dur-micro) linear; }
+.b-ic { color: var(--btn-ink); }
+.b-tx { fill: var(--btn-ink); }
+.chip .b-face { fill: var(--chip); stroke: var(--chip-line); }
+.chip.dash .b-face { fill: var(--slot); fill-opacity: .82; stroke: var(--slot-line); stroke-width: 1.5; stroke-dasharray: 3 5; }
+.chip .b-ic { color: var(--chip-ink); }
+.chip .b-tx { fill: var(--chip-ink); }
+.pri .b-face { fill: var(--pri); stroke: none; }
+.pri .b-edge { fill: var(--pri-edge); }
+.pri .b-tx { fill: var(--pri-ink); }
+.sec .b-face { fill: var(--card); stroke: var(--card-ink2); }
+.sec .b-tx { fill: var(--card-ink); }
+.ic { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icf { fill: currentColor; stroke: none; }
+.bdg { fill: var(--badge); stroke: var(--g-bg); }
+.bdg-t { fill: var(--badge-ink); }
+.slot { fill: var(--slot); fill-opacity: .82; stroke: var(--slot-line); }
+.slot-i { color: var(--g-ink2); }
+.slot.hint { stroke: var(--sel); stroke-width: 2.5; stroke-dasharray: 6 5; animation: pulse 720ms var(--ease-in-out) infinite alternate; }
+.slot.idle { stroke: var(--sel); animation: slot-idle 1400ms var(--ease-in-out) infinite alternate; }
+.still .ti, .still .t-halo, .still .t-gloss, .still .t-dim, .still .t-ring, .still .t-ring2 { transition: none; }
+.in .ti { animation: deal-in 300ms var(--ease-out) both; animation-delay: var(--d, 0ms); }
+.tile.gone { pointer-events: none; }
+.burst, .leave { pointer-events: none; }
+.leave .ti { animation: meet var(--dm) cubic-bezier(.45, 0, .35, 1) both, leave 200ms var(--ease-in) calc(var(--dm) + 70ms) forwards; }
+.bu-ring { fill: none; stroke: var(--sel); transform-box: fill-box; transform-origin: 50% 50%; animation: bu-ring 520ms var(--ease-out) forwards; }
+.bu-sp { fill: var(--sel); transform-box: fill-box; transform-origin: 50% 50%; animation: bu-sp 560ms var(--ease-out) forwards; }
+@keyframes gone { 35% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(.5); opacity: 0; } }
+@keyframes gone-still { to { opacity: 0; } }
+@keyframes meet { from { transform: translate(var(--fx), var(--fy)) scale(var(--fs)); } to { transform: none; } }
+@keyframes leave { from { transform: none; opacity: 1; } to { transform: translateY(var(--up)); opacity: 0; } }
+@keyframes pulse { from { opacity: .25; } to { opacity: 1; } }
+@keyframes blk { 0% { opacity: 0; } 15% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes shake { 20% { transform: translateX(-3px); } 50% { transform: translateX(3px); } 80% { transform: translateX(-2px); } }
+@keyframes bu-ring { from { transform: scale(.45); opacity: .95; } to { transform: scale(1.35); opacity: 0; } }
+@keyframes bu-sp { from { transform: translateY(10px) scale(.4); opacity: 1; } to { transform: translateY(-12px) scale(1.15); opacity: 0; } }
+@keyframes deal-in { from { transform: translateY(-10px) scale(.94); opacity: 0; } }
+@keyframes slot-idle { from { opacity: 1; } to { opacity: .45; } }
+@keyframes scrim-in { from { opacity: 0; } }
+@keyframes card-in { from { transform: translateY(18px) scale(.96); opacity: 0; } }
+.scrim { fill: var(--scrim); opacity: .66; }
+.scrim.enter { animation: scrim-in var(--dur-short) linear both; }
+.card-g.enter { transform-box: fill-box; transform-origin: 50% 50%; animation: card-in var(--dur-long) var(--ease-out) both; }
+.card { fill: var(--card); stroke: var(--card-line); }
+.card-edge { fill: var(--card-edge); }
+.card-in { fill: none; stroke: var(--card-in); }
+.card-well { fill: var(--card-well); }
+.card-tx { fill: var(--card-ink); }
+.card-tx2 { fill: var(--card-ink2); }
+.card-seal { fill: var(--pri); }
+.card-seal-i { color: var(--pri-ink); }
+.card-g .slot { fill-opacity: 1; }
+.card-g .tile { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ti, .fly .ti, .b-in { transition-duration: 0.01ms; }
+  .sel .ti, .tile.free:not(.sel):hover .ti, .btn[data-act]:active .b-in { transform: none; }
+  .gone .ti { animation-name: gone-still; }
+  .hint .t-ring, .hint .t-ring2 { animation: none; opacity: 1; }
+  .shake .ti, .in .ti, .scrim.enter, .card-g.enter { animation: none; }
+  .blk .t-ring, .blk .t-ring2 { animation-duration: 900ms; }
+  .burst { display: none; }
+  .slot.hint, .slot.idle { animation: none; }
+}
+</style>
+</head>
+<body>
+<svg id="stage" class="stage" role="application" aria-label="Изразцы"></svg>
+<div id="safe"></div>
+<script>
+const PURE = (() => {
+  const hashStr = s => { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return h >>> 0; };
+  const rng = seed => { seed |= 0; return () => { let t = seed += 0x6D2B79F5; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; };
+  const GRID = {base: {w: 14, h: 10}, tall: {w: 14, h: 16}};
+  const LIMIT = {base: {w: 7.13, h: 6.63}, tall: {w: 7.13, h: 10.53}};
+  const parse = layers => layers.flatMap((rows, z) => rows.flatMap((line, y) => [...line].flatMap((c, x) => (c === '#' ? [{x, y, z}] : []))));
+  const bounds = pos => {
+    let l = Infinity, t = Infinity, r = -Infinity, b = -Infinity;
+    for (const p of pos) { const x = p.x / 2 - .043 * p.z, y = 1.3 * p.y / 2 - .13 * p.z; l = Math.min(l, x); t = Math.min(t, y); r = Math.max(r, x + 1.13); b = Math.max(b, y + 1.43); }
+    return pos.length ? {w: r - l, h: b - t} : {w: 0, h: 0};
+  };
+  const over = (a, b) => Math.abs(a.x - b.x) < 2 && Math.abs(a.y - b.y) < 2;
+  const check = (pos, form = 'base') => {
+    const e = [], g = GRID[form], lim = LIMIT[form];
+    pos.forEach((p, i) => {
+      if (![p.x, p.y, p.z].every(Number.isInteger) || p.x < 0 || p.y < 0 || p.x + 2 > g.w || p.y + 2 > g.h) e.push(`плитка ${i} выходит за сетку`);
+      if (p.z < 0 || p.z > 4) e.push(`плитка ${i}: слой ${p.z}, а слоёв не больше пяти`);
+      for (let j = i + 1; j < pos.length; j++) if (pos[j].z === p.z && over(p, pos[j])) e.push(`плитки ${i} и ${j} пересекаются`);
+      if (p.z > 0) for (const [cx, cy] of [[p.x, p.y], [p.x + 1, p.y], [p.x, p.y + 1], [p.x + 1, p.y + 1]])
+        if (!pos.some(q => q.z === p.z - 1 && cx >= q.x && cx <= q.x + 1 && cy >= q.y && cy <= q.y + 1)) { e.push(`плитка ${i} висит: под ней нет опоры`); break; }
+    });
+    if (pos.length % 2) e.push('число плиток нечётное');
+    const b = bounds(pos);
+    if (b.w > lim.w + 1e-6 || b.h > lim.h + 1e-6) e.push(`габарит ${b.w.toFixed(3)} на ${b.h.toFixed(3)} больше ${lim.w} на ${lim.h}`);
+    return e;
+  };
+  const tops = (tiles, gone, id) => { const t = tiles[id], out = []; for (let i = 0; i < tiles.length; i++) if (!gone[i] && tiles[i].z === t.z + 1 && over(tiles[i], t)) out.push(i); return out; };
+  const sides = (tiles, gone, id, dx) => { const t = tiles[id], out = []; for (let i = 0; i < tiles.length; i++) if (!gone[i] && tiles[i].z === t.z && tiles[i].x === t.x + dx && Math.abs(tiles[i].y - t.y) < 2) out.push(i); return out; };
+  const free = (tiles, gone, id) => !gone[id] && !tops(tiles, gone, id).length && !(sides(tiles, gone, id, -2).length && sides(tiles, gone, id, 2).length);
+  const blockers = (tiles, gone, id) => { const up = tops(tiles, gone, id); return up.length ? up : [...sides(tiles, gone, id, -2), ...sides(tiles, gone, id, 2)]; };
+  const deal = (pos, kinds, seed, form = 'base') => {
+    const n = pos.length;
+    if (n % 2 || !Number.isInteger(kinds) || kinds < 1) return null;
+    const order = Array.from({length: kinds}, (_, i) => i), r0 = rng(seed);
+    for (let i = kinds - 1; i > 0; i--) { const j = Math.floor(r0() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+    for (let attempt = 0; attempt < 50; attempt++) {
+      const r = rng(seed + 1 + attempt), gone = pos.map(() => false), faces = new Array(n), solution = [];
+      let ok = true;
+      for (let i = 0; i < n / 2; i++) {
+        const F = []; for (let k = 0; k < n; k++) if (free(pos, gone, k)) F.push(k);
+        if (F.length < 2) { ok = false; break; }
+        const a = F.splice(Math.floor(r() * F.length), 1)[0], b = F[Math.floor(r() * F.length)];
+        faces[a] = faces[b] = order[i % kinds]; solution.push([a, b]); gone[a] = gone[b] = true;
+      }
+      if (ok) return {form, tiles: pos.map((p, id) => ({id, x: p.x, y: p.y, z: p.z, face: faces[id]})), solution};
+    }
+    return null;
+  };
+  const start = (d, cap = 2) => ({form: d.form, tiles: d.tiles, gone: d.tiles.map(() => false), shelf: [], cap, shelved: 0, shuffles: 0, alive: null, prev: null});
+  const has = (s, id) => Number.isInteger(id) && id >= 0 && id < s.tiles.length;
+  const open = (s, id) => has(s, id) && (s.shelf.includes(id) || free(s.tiles, s.gone, id));
+  const canPair = (s, a, b) => a !== b && open(s, a) && open(s, b) && s.tiles[a].face === s.tiles[b].face;
+  const pair = (s, a, b) => {
+    if (!canPair(s, a, b)) return s;
+    const gone = s.gone.slice(); gone[a] = gone[b] = true;
+    return {...s, gone, shelf: s.shelf.filter(i => i !== a && i !== b), alive: null, prev: s};
+  };
+  const shelve = (s, a) => {
+    if (!has(s, a) || s.shelf.includes(a) || !free(s.tiles, s.gone, a)) return s;
+    const twin = s.shelf.find(i => s.tiles[i].face === s.tiles[a].face);
+    if (twin !== undefined) return pair(s, a, twin);
+    if (s.shelf.length >= s.cap) return s;
+    const gone = s.gone.slice(); gone[a] = true;
+    return {...s, gone, shelf: [...s.shelf, a], shelved: s.shelved + 1, alive: null, prev: s};
+  };
+  const undo = s => s.prev || s;
+  const widen = (s, cap = 3) => {
+    if (s.cap >= cap) return s;
+    const line = [];
+    for (let p = s; p; p = p.prev) line.push(p);
+    return line.reduceRight((prev, p) => ({...p, cap, alive: null, prev}), null);
+  };
+  const opened = s => { const out = []; for (let i = 0; i < s.tiles.length; i++) if (open(s, i)) out.push(i); return out; };
+  const pairs = s => { const o = opened(s), out = [];
+    for (let i = 0; i < o.length; i++) for (let j = i + 1; j < o.length; j++) if (s.tiles[o[i]].face === s.tiles[o[j]].face) out.push([o[i], o[j]]);
+    return out; };
+  const cleared = s => s.shelf.length === 0 && s.gone.every(Boolean);
+  const stuck = s => !cleared(s) && !pairs(s).length && (s.shelf.length >= s.cap || !s.tiles.some((t, i) => free(s.tiles, s.gone, i)));
+  const replan = (s, r, useShelf) => {
+    const n = s.tiles.length, gone = s.gone.slice(), faces = s.tiles.map(t => t.face), plan = [];
+    const V = s.shelf.map(id => ({id, face: faces[id]})), P = new Map();
+    let left = 0;
+    for (let i = 0; i < n; i++) if (!gone[i]) { P.set(faces[i], (P.get(faces[i]) || 0) + 1); left++; }
+    const pick = list => list[Math.floor(r() * list.length)];
+    const take = (f, k) => { const c = P.get(f) - k; if (c > 0) P.set(f, c); else P.delete(f); };
+    const twice = () => pick([...P.keys()].filter(f => P.get(f) >= 2).sort((a, b) => a - b));
+    while (left > 0) {
+      const F = []; for (let i = 0; i < n; i++) if (free(s.tiles, gone, i)) F.push(i);
+      if (V.length) {
+        const v = V.splice(Math.floor(r() * V.length), 1)[0], p = pick(F);
+        faces[p] = v.face; take(v.face, 1); gone[p] = true; left--; plan.push({t: 'pair', a: p, b: v.id});
+      } else if (F.length >= 2) {
+        const f = twice(), a = F.splice(Math.floor(r() * F.length), 1)[0], b = pick(F);
+        faces[a] = faces[b] = f; take(f, 2); gone[a] = gone[b] = true; left -= 2; plan.push({t: 'pair', a, b});
+      } else {
+        if (!useShelf) return null;
+        const f = twice(), p = F[0];
+        faces[p] = f; take(f, 1); gone[p] = true; left--; V.push({id: p, face: f}); plan.push({t: 'shelf', a: p});
+      }
+    }
+    return {faces, plan};
+  };
+  const refaced = (s, faces) => ({...s, tiles: s.tiles.map((t, i) => (t.face === faces[i] ? t : {...t, face: faces[i]})), shuffles: s.shuffles + 1, alive: null, prev: s});
+  const reshuffle = (s, seed) => {
+    let res = null;
+    for (let k = 0; k < 20 && !res; k++) res = replan(s, rng(seed + k), false);
+    if (!res) res = replan(s, rng(seed + 20), true);
+    return {state: refaced(s, res.faces), plan: res.plan};
+  };
+  const applyFaces = (s, faces) => {
+    if (!Array.isArray(faces) || faces.length !== s.tiles.length || !faces.every(Number.isInteger)) return null;
+    const bag = new Map();
+    for (let i = 0; i < faces.length; i++) {
+      if (s.gone[i]) { if (faces[i] !== s.tiles[i].face) return null; continue; }
+      bag.set(s.tiles[i].face, (bag.get(s.tiles[i].face) || 0) + 1); bag.set(faces[i], (bag.get(faces[i]) || 0) - 1);
+    }
+    for (const v of bag.values()) if (v) return null;
+    return refaced(s, faces);
+  };
+  const step = (s, m) => {
+    if (!m || typeof m !== 'object') return null;
+    if (m.t === 'shuffle') return applyFaces(s, m.faces);
+    const next = m.t === 'pair' ? pair(s, m.a, m.b) : m.t === 'shelf' ? shelve(s, m.a) : s;
+    return next === s ? null : next;
+  };
+  const run = (s, moves) => {
+    if (!Array.isArray(moves)) return null;
+    for (const m of moves) { s = step(s, m); if (!s) return null; }
+    return s;
+  };
+const TILE = { ratio: 1.3, th: .13, min: 40, minTap: 44 };
+const BASE = { w: 7.13, h: 6.63 };
+const SHAPES = { base: BASE, tall: { w: 7.13, h: 10.53 } };
+const supported = (W, H, phone = true) => (W >= 320 && H >= 484) || (W >= 568 && H >= (phone ? 282 : 300));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (v, v0, v1, a, b) => a + (b - a) * clamp((v - v0) / (v1 - v0), 0, 1);
+function frames(W, H, s = BASE, phone = true) {
+  const out = [];
+  {
+    const k = clamp(Math.min(W / 375, H / 812), 1, 1.5);
+    const top = Math.ceil(lerp(H, 560, 680, 52, 70) * k), bottom = Math.ceil(lerp(H, 560, 680, 164, 226) * k), side = 8;
+    out.push({ frame: 'portrait', labels: true, k, zone: { x: side, y: top, w: W - 2 * side, h: H - top - bottom },
+      nav: { x: 0, y: 0, w: W, h: top }, tools: { x: 0, y: H - bottom, w: W, h: bottom } });
+  }
+  {
+    const Wc = Math.min(W, Math.round(H * (phone ? 2.4 : 1.9))), x0 = Math.floor((W - Wc) / 2), k = Math.min(Wc / 1280, H / 720, 2);
+    const pad = Math.ceil(Math.max(8, 48 * k * clamp((H - 500) / 220, 0, 1))), gap = Math.ceil(Math.max(12, 24 * k));
+    const free = Wc - s.w * Math.floor(H - 2 * pad) / s.h - 2 * gap;
+    for (const labels of [true, false]) {
+      const minL = labels ? 172 : 68, minR = labels ? 172 : 180;
+      const right = Math.ceil(clamp(free / 2, minR, Math.max(minR, 260 * k))), left = Math.ceil(clamp(free - right, minL, Math.max(minL, 260 * k)));
+      out.push({ frame: 'wide', labels, k, zone: { x: x0 + left + gap, y: pad, w: Wc - left - right - 2 * gap, h: H - 2 * pad },
+        nav: { x: x0, y: 0, w: left, h: H }, tools: { x: x0 + Wc - right, y: 0, w: right, h: H } });
+    }
+  }
+  return out;
+}
+function fitShape(W, H, s, phone = true, keep = null) {
+  const [P, F, I] = frames(W, H, s, phone).map(f => {
+    const raw = f.zone.w > 0 && f.zone.h > 0 ? Math.max(1, Math.min(Math.floor(f.zone.w) / s.w, Math.floor(f.zone.h) / s.h)) : 1, T = Math.floor(raw);
+    const w = Math.ceil(s.w * T), h = Math.ceil(s.h * T);
+    return { ...f, T, raw, small: T < TILE.min, area: w * h, board: { x: Math.floor(f.zone.x + (f.zone.w - w) / 2), y: Math.floor(f.zone.y + (f.zone.h - h) / 2), w, h } };
+  });
+  const HOLD = .03, inWide = keep && keep.frame === 'wide';
+  const tol = lerp(I.raw, 52, 92, .05, .15) + (inWide ? (keep.labels ? HOLD : -HOLD) : 0);
+  const wide = F.raw >= (1 - tol) * I.raw ? F : I;
+  const bias = keep ? (keep.frame === 'portrait' ? 1 - HOLD : 1 + HOLD) : 1;
+  const pick = P.raw >= Math.max(F.raw, I.raw) * bias ? P : wide;
+  if (pick.small) { const ok = [P, F, I].filter(f => !f.small); if (ok.length) return ok.reduce((a, b) => (b.raw > a.raw ? b : a)); }
+  return pick;
+}
+function fit(W, H, shapes = SHAPES, phone = true) {
+  const all = Object.entries(shapes).map(([shape, s]) => ({ shape, ...fitShape(W, H, s, phone) }));
+  const Tmax = Math.max(...all.map(r => r.T)), ok = all.filter(r => r.T >= TILE.min && r.T >= .9 * Tmax);
+  return ok.length ? ok.reduce((a, b) => (b.area > a.area ? b : a)) : all.reduce((a, b) => (b.T > a.T ? b : a));
+}
+  const tileH = T => Math.floor(T * 1.3);
+  const pickForm = (W, H, hasTallForm, phone) => fit(W, H, hasTallForm ? SHAPES : {base: SHAPES.base}, phone).shape;
+  const virtual = (W, H, phone = true) => {
+    W = Number.isFinite(W) && W > 0 ? W : 0; H = Number.isFinite(H) && H > 0 ? H : 0;
+    if (W < 1 || H < 1) return {w: 320, h: 484, s: 1, x: 0, y: 0};
+    if (supported(W, H, phone)) return {w: W, h: H, s: 1, x: 0, y: 0};
+    const grow = (mw, mh) => (W / mw <= H / mh ? {w: mw, h: Math.max(mh, Math.floor(H * mw / W))} : {w: Math.max(mw, Math.floor(W * mh / H)), h: mh});
+    const best = [grow(320, 484), grow(568, phone ? 282 : 300)].map(v => ({...v, s: Math.min(W / v.w, H / v.h)})).reduce((a, b) => (b.s > a.s ? b : a));
+    return {...best, x: (W - best.w * best.s) / 2, y: (H - best.h * best.s) / 2};
+  };
+  const SILHOUETTES = [
+    {name: 'Грядка',
+      base: [
+        ['..............', '..............', '..............', '..#.#.#.#.#...', '..............', '..#.#.#.#.#...', '..............', '..............', '..............', '..............'],
+        ['..............', '..............', '..............', '..............', '.....#.#......', '..............', '..............', '..............', '..............', '..............'],
+      ],
+    },
+    {name: 'Ступени',
+      base: [
+        ['..............', '..............', '.#.#.#.#.#.#..', '..............', '.#.#.#.#.#.#..', '..............', '.#.#.#.#.#.#..', '..............', '..............', '..............'],
+        ['..............', '..............', '..............', '.....#.#......', '..............', '.....#.#......', '..............', '..............', '..............', '..............'],
+        ['..............', '..............', '..............', '..............', '.....#.#......', '..............', '..............', '..............', '..............', '..............'],
+      ],
+    },
+    {name: 'Ромб',
+      base: [
+        ['..............', '..#.#.#.#.#...', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '..#.#.#.#.#...', '..............', '..............'],
+        ['..............', '..............', '..............', '..#.#.#.#.#...', '..............', '..#.#.#.#.#...', '..............', '..............', '..............', '..............'],
+        ['..............', '..............', '..............', '..............', '.....#.#......', '..............', '..............', '..............', '..............', '..............'],
+      ],
+    },
+    {name: 'Башни',
+      base: [
+        ['..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '..............'],
+        ['..............', '.#.#.....#.#..', '..............', '.#.#.....#.#..', '..............', '.#.#.....#.#..', '..............', '.#.#.....#.#..', '..............', '..............'],
+        ['..............', '..............', '..............', '..#.......#...', '..............', '..#.......#...', '..............', '..............', '..............', '..............'],
+      ],
+    },
+    {name: 'Крепость',
+      base: [
+        ['#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............'],
+        ['..............', '.#.#.....#.#..', '......#.......', '.#.#.....#.#..', '......#.......', '.#.#.....#.#..', '......#.......', '.#.#.....#.#..', '..............', '..............'],
+        ['..............', '..............', '..#.......#...', '..............', '..#.......#...', '..............', '..#.......#...', '..............', '..............', '..............'],
+      ],
+      tall: [
+        ['....#.#.#.....', '..............', '..#.#.#.#.#...', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '..#.#.#.#.#...', '..............', '....#.#.#.....', '..............'],
+        ['..............', '..............', '..............', '..............', '..............', '...#.#.#.#....', '..............', '...#.#.#.#....', '..............', '...#.#.#.#....', '..............', '..............', '..............', '..............', '..............', '..............'],
+        ['..............', '..............', '..............', '..............', '..............', '..............', '.....#.#......', '..............', '.....#.#......', '..............', '..............', '..............', '..............', '..............', '..............', '..............'],
+      ],
+    },
+    {name: 'Курган',
+      base: [
+        ['#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............'],
+        ['..............', '..#.#.#.#.#...', '..............', '..#.#.#.#.#...', '..............', '..#.#.#.#.#...', '..............', '..#.#.#.#.#...', '..............', '..............'],
+        ['..............', '..............', '....#.#.#.....', '..............', '....#.#.#.....', '..............', '....#.#.#.....', '..............', '..............', '..............'],
+        ['..............', '..............', '..............', '.....#.#......', '..............', '.....#.#......', '..............', '..............', '..............', '..............'],
+      ],
+      tall: [
+        ['....#.#.#.....', '..............', '..#.#.#.#.#...', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '#.#.#.#.#.#.#.', '..............', '..#.#.#.#.#...', '..............', '....#.#.#.....', '..............'],
+        ['..............', '..............', '..............', '..............', '...#.#.#.#....', '..............', '...#.#.#.#....', '..............', '...#.#.#.#....', '..............', '...#.#.#.#....', '..............', '..............', '..............', '..............', '..............'],
+        ['..............', '..............', '..............', '..............', '..............', '..............', '....#.#.#.....', '..............', '....#.#.#.....', '..............', '..............', '..............', '..............', '..............', '..............', '..............'],
+        ['..............', '..............', '..............', '..............', '..............', '..............', '..............', '.....#.#......', '..............', '..............', '..............', '..............', '..............', '..............', '..............', '..............'],
+      ],
+    },
+  ];
+  const SHAPE_POS = SILHOUETTES.map(s => ({base: parse(s.base), tall: s.tall ? parse(s.tall) : null}));
+  const level = n => { const sil = n === 1 ? 0 : 1 + (n - 2) % 5; return {sil, kinds: Math.min(24, Math.max(3, Math.floor(SHAPE_POS[sil].base.length / 4))), seed: hashStr('level:' + n)}; };
+  const hasTall = n => !!SHAPE_POS[level(n).sil].tall;
+  const dealLevel = (n, form) => {
+    const L = level(n), f = form === 'tall' && SHAPE_POS[L.sil].tall ? 'tall' : 'base', d = deal(SHAPE_POS[L.sil][f], L.kinds, L.seed, f);
+    if (!d) throw new Error('уровень ' + n + ': расклад не раздаётся');
+    return d;
+  };
+  const TXT = {
+    ru: {deal: 'Расклад {n}', dealShort: '№ {n}', undo: 'Отмена', hint: 'Подсказка', shuffle: 'Перемешать', restart: 'Заново', shelf: 'Полка', more: 'Ещё место',
+      rules: 'Правила', settings: 'Настройки', stuck: 'Ходов нет', stuckUndo: 'Отменить ход',
+      dead: 'Этот путь ведёт в тупик. Вернуться на {n} {moves}?', back: 'Вернуться', goOn: 'Играть дальше', done: 'Расклад разобран', clean: 'Без полки и перемешивания', next: 'Дальше',
+      how: 'Как играть', how1: 'Разберите весь расклад: нажимайте две одинаковые плитки, и пара уйдёт.', how2: 'Тёмные плитки закрыты: сверху лежит другая или они зажаты с двух сторон.', how3: 'Нет пары? Выберите плитку и нажмите на пустое место полки.', play: 'Играть',
+      soundOn: 'Звук: включён', soundOff: 'Звук: выключен', pairMeet: 'Пара уходит: вместе', pairSpark: 'Пара уходит: с искрами', again: 'Начать расклад заново', sure: 'Точно? Ходы пропадут', close: 'Готово', trial: 'Пробная версия'},
+    en: {deal: 'Deal {n}', dealShort: 'No. {n}', undo: 'Undo', hint: 'Hint', shuffle: 'Shuffle', restart: 'Restart', shelf: 'Shelf', more: 'Extra slot',
+      rules: 'Rules', settings: 'Settings', stuck: 'No moves left', stuckUndo: 'Undo move',
+      dead: 'This path is a dead end. Go back {n} {moves}?', back: 'Go back', goOn: 'Keep playing', done: 'Deal cleared', clean: 'No shelf, no shuffles', next: 'Next',
+      how: 'How to play', how1: 'Clear the whole deal: tap two matching tiles to remove the pair.', how2: 'Dark tiles are blocked: another tile lies on top, or both sides are taken.', how3: 'No pair? Select a tile, then tap an empty shelf slot.', play: 'Play',
+      soundOn: 'Sound: on', soundOff: 'Sound: off', pairMeet: 'Pairs leave: together', pairSpark: 'Pairs leave: with sparks', again: 'Restart this deal', sure: 'Sure? Moves will be lost', close: 'Done', trial: 'Test version'},
+  };
+  const plural = (n, [one, few, many]) => { const a = Math.abs(n) % 100, b = a % 10; return a > 10 && a < 20 ? many : b === 1 ? one : b >= 2 && b <= 4 ? few : many; };
+  const solve = (s, nodes) => {
+    const n = s.tiles.length, face = s.tiles.map(t => t.face), none = new Array(n).fill(false);
+    const up = [], lf = [], rt = [], near = [];
+    for (let i = 0; i < n; i++) { up.push(tops(s.tiles, none, i)); lf.push(sides(s.tiles, none, i, -2)); rt.push(sides(s.tiles, none, i, 2)); near.push([]); }
+    for (let i = 0; i < n; i++) { for (const j of up[i]) near[j].push(i); for (const j of lf[i]) near[i].push(j); for (const j of rt[i]) near[i].push(j); }
+    const gone = Uint8Array.from(s.gone, v => +!!v), shelf = s.shelf.slice(), cap = s.cap, lim = nodes > 0 ? nodes : 0;
+    let left = 0, count = 0, over = false;
+    for (let i = 0; i < n; i++) if (!gone[i]) left++;
+    const dead = new Set(), moves = [];
+    const all = a => { for (let k = 0; k < a.length; k++) if (!gone[a[k]]) return false; return true; };
+    const isFree = i => !gone[i] && all(up[i]) && (all(lf[i]) || all(rt[i]));
+    const key = () => {
+      let k = '', c = 0, b = 0;
+      for (let i = 0; i < n; i++) { c = c << 1 | gone[i]; if (++b === 15) { k += String.fromCharCode(c); c = b = 0; } }
+      if (b) k += String.fromCharCode(c);
+      return k + '|' + shelf.map(i => face[i]).sort((x, y) => x - y).join(',');
+    };
+    const take = a => { const k = shelf.indexOf(a); if (k >= 0) shelf.splice(k, 1); else { gone[a] = 1; left--; } return k; };
+    const back = (a, k) => { if (k >= 0) shelf.splice(k, 0, a); else { gone[a] = 0; left++; } };
+    const rec = () => {
+      if (!left && !shelf.length) return true;
+      if (++count > lim) { over = true; return false; }
+      const k = key();
+      if (dead.has(k)) return false;
+      const F = [], was = new Uint8Array(n), total = new Map(), byFace = new Map();
+      for (let i = 0; i < n; i++) if (!gone[i]) { total.set(face[i], (total.get(face[i]) || 0) + 1); if (isFree(i)) { F.push(i); was[i] = 1; } }
+      for (const i of shelf) total.set(face[i], (total.get(face[i]) || 0) + 1);
+      const add = i => { const l = byFace.get(face[i]); if (l) l.push(i); else byFace.set(face[i], [i]); };
+      F.forEach(add); shelf.forEach(add);
+      for (const [f, o] of byFace) if (o.length === total.get(f) && o.length % 2 === 0) {
+        const at = o.map(take), m0 = moves.length;
+        for (let i = 0; i < o.length; i += 2) moves.push({t: 'pair', a: o[i], b: o[i + 1]});
+        if (rec()) return true;
+        moves.length = m0;
+        for (let i = o.length - 1; i >= 0; i--) back(o[i], at[i]);
+        if (!over) dead.add(k);
+        return false;
+      }
+      const onShelf = new Map(shelf.map(i => [face[i], i]));
+      const gain = (a, b) => {
+        let g = 0;
+        gone[a] = gone[b] = 1;
+        for (const j of near[a]) if (!was[j] && isFree(j)) g++;
+        for (const j of near[b]) if (!was[j] && isFree(j) && !near[a].includes(j)) g++;
+        gone[a] = gone[b] = 0;
+        return g;
+      };
+      const P1 = [], P2 = [], S1 = [], S2 = [];
+      for (let i = 0; i < F.length; i++) {
+        const a = F[i];
+        for (let j = i + 1; j < F.length; j++) if (face[F[j]] === face[a]) P1.push({a, b: F[j], g: gain(a, F[j])});
+        if (onShelf.has(face[a])) P2.push({a, b: onShelf.get(face[a])});
+        else if (shelf.length < cap) (byFace.get(face[a]).length === 1 ? S1 : S2).push(a);
+      }
+      P1.sort((x, y) => y.g - x.g);
+      for (const m of [...P1, ...P2]) {
+        const ka = take(m.a), kb = take(m.b);
+        moves.push({t: 'pair', a: m.a, b: m.b});
+        if (rec()) return true;
+        moves.pop(); back(m.b, kb); back(m.a, ka);
+        if (over) return false;
+      }
+      for (const a of [...S1, ...S2]) {
+        gone[a] = 1; left--; shelf.push(a);
+        moves.push({t: 'shelf', a});
+        if (rec()) return true;
+        moves.pop(); shelf.pop(); gone[a] = 0; left++;
+        if (over) return false;
+      }
+      dead.add(k);
+      return false;
+    };
+    return rec() ? {status: 'solved', moves} : {status: over ? 'unknown' : 'dead'};
+  };
+  const judge = (s, nodes) => ({...s, alive: solve(s, nodes).status});
+  const hint = (s, nodes) => {
+    const r = solve(s, nodes);
+    if (r.status === 'solved' && r.moves.length) return {move: r.moves[0], sure: true};
+    const p = pairs(s);
+    return p.length ? {move: {t: 'pair', a: p[0][0], b: p[0][1]}, sure: false} : null;
+  };
+  const retreat = s => { let k = 0; for (let p = s.prev; p; p = p.prev) { k++; if (p.alive === 'solved') return k; } return 0; };
+  const moves = s => {
+    const out = [];
+    for (let p = s; p.prev; p = p.prev) {
+      const q = p.prev;
+      if (p.shuffles !== q.shuffles) out.push({t: 'shuffle', faces: p.tiles.map(t => t.face)});
+      else if (p.shelf.length > q.shelf.length) out.push({t: 'shelf', a: p.shelf[p.shelf.length - 1]});
+      else {
+        const ids = [];
+        for (let i = 0; i < p.gone.length; i++) if (p.gone[i] && !q.gone[i]) ids.push(i);
+        for (const i of q.shelf) if (!p.shelf.includes(i)) ids.push(i);
+        out.push({t: 'pair', a: ids[0], b: ids[1]});
+      }
+    }
+    return out.reverse();
+  };
+  const pack = (lvl, s) => ({v: 1, lvl, form: s.form, moves: moves(s), ...(s.cap > 2 ? {cap: 3} : {})});
+  const unpack = o => {
+    if (!o || typeof o !== 'object' || o.v !== 1 || !Number.isSafeInteger(o.lvl) || o.lvl < 1) return null;
+    if (o.form !== 'base' && o.form !== 'tall') return null;
+    if (o.form === 'tall' && !hasTall(o.lvl)) return null;
+    if (!Array.isArray(o.moves)) return null;
+    const state = run(start(dealLevel(o.lvl, o.form), o.cap === 3 ? 3 : 2), o.moves);
+    return state ? {lvl: o.lvl, state} : null;
+  };
+  return {hashStr, rng, GRID, LIMIT, parse, bounds, check, free, blockers, deal, start, open, canPair, pair, shelve, undo, widen, pairs, cleared, stuck, run, reshuffle,
+    solve, judge, hint, retreat,
+    TILE, BOXES: SHAPES, supported, fitShape, fit, clamp, lerp, tileH, pickForm, virtual,
+    SILHOUETTES, level, hasTall, dealLevel, TXT, plural, moves, pack, unpack};
+})();
+(() => {
+'use strict';
+const P = PURE, {clamp} = P, TH = P.tileH;
+const r1 = n => Math.round(n * 10) / 10;
+const qs = new URLSearchParams(location.search);
+const root = document.documentElement, stage = document.getElementById('stage');
+const LANG = qs.get('lang') === 'en' ? 'en' : 'ru';
+root.lang = LANG;
+function t(key, vars = {}) {
+  const v = {...vars};
+  if (v.n != null && v.moves == null) v.moves = LANG === 'ru' ? P.plural(v.n, ['ход', 'хода', 'ходов']) : v.n === 1 ? 'move' : 'moves';
+  return P.TXT[LANG][key].replace(/\{(\w+)\}/g, (_, k) => (v[k] == null ? '' : v[k]));
+}
+const ICONS = {
+  rules: '<circle class="ic" cx="12" cy="12" r="9"/><path class="ic" d="M9.200 9.400a2.900 2.900 0 115 2c-.9.900-2.100 1.400-2.100 3M12.100 17.500v.2"/>',
+  gear: '<circle class="ic" cx="12" cy="12" r="5.800"/><circle class="ic" cx="12" cy="12" r="1.800"/>' + Array.from({ length: 8 }, (_, i) => `<path class="ic" stroke-width="2.600" d="M12 2.300v2.200" transform="rotate(${i * 45} 12 12)"/>`).join(''),
+  undo: '<path class="ic" d="M8.500 5.500L4 10l4.500 4.500M4 10h10a5.500 5.500 0 010 11h-3"/>',
+  hint: '<path class="ic" d="M9.200 17.500h5.600M10 20.800h4M12 3.200a6.300 6.300 0 00-4 11.200c.8.700 1.200 1.600 1.200 3.100h5.600c0-1.500.4-2.400 1.200-3.100a6.300 6.300 0 00-4-11.200z"/>',
+  shuffle: '<path class="ic" d="M3 7.500h3.200c1.900 0 3.300.9 4.400 2.600l2.800 4.300c1.100 1.700 2.500 2.600 4.400 2.600H21M18.200 14.200L21 17l-2.800 2.800M3 16.500h3.200c1.300 0 2.400-.4 3.300-1.300M14.500 8.800c.9-.9 2-1.300 3.300-1.300H21M18.200 4.700L21 7.500l-2.800 2.800"/>',
+  spark: '<path class="icf" d="M12 2.500l2.300 7.200 7.200 2.300-7.200 2.300-2.300 7.200-2.300-7.200L2.500 12l7.200-2.300z"/>',
+  plus: '<path class="ic" d="M12 5.500v13M5.500 12h13"/>'
+};
+const rot = (n, inner, cx = 24, cy = 24, a0 = 0) => Array.from({ length: n }, (_, i) => `<g transform="rotate(${a0 + i * 360 / n} ${cx} ${cy})">${inner}</g>`).join('');
+const ln = (d, w = 2.6, c = '') => `<path class="ms ${c}" stroke-width="${w}" d="${d}"/>`;
+const cl = (d, w = 1.9) => `<path class="cl" stroke-width="${w}" d="${d}"/>`;
+const at = (x, y, s, k = '') => `<g transform="translate(${x} ${y})${k ? ` scale(${k})` : ''}">${s}</g>`;
+const spiral = (cx, cy, R) => { const p = []; for (let i = 0; i <= 64; i++) { const t = i / 64, a = 0.4 + t * 2.3 * 2 * Math.PI, r = 2 + (R - 2) * t; p.push(r1(cx + r * Math.cos(a)) + ' ' + r1(cy + r * Math.sin(a))); } return 'M' + p.join('L'); };
+const poly = (cx, cy, n, R, r, a0 = -90) => 'M' + Array.from({ length: 2 * n }, (_, i) => { const a = (a0 + i * 180 / n) * Math.PI / 180, q = i % 2 ? r : R; return r1(cx + q * Math.cos(a)) + ' ' + r1(cy + q * Math.sin(a)); }).join('L') + 'z';
+const star = (cx, cy, R, r) => poly(cx, cy, 5, R, r);
+const sp4 = (cx, cy, R) => poly(cx, cy, 4, R, R * .36);
+const wave = y => `M4.5 ${y}q4.9-7 9.75 0t9.75 0 9.75 0 9.75 0`;
+const WING = '<path d="M22.4 22.5C20 12 13 6 5.5 7.5C3.5 15 8 23.5 22.4 24z"/><path d="M22.4 25.6c-8 .4-13.2 4.4-13.6 10 .2 3.6 3.4 5.6 6.6 4.8 4-1 6.5-6 7-14.8z"/><circle class="cut" cx="12.8" cy="14.6" r="2.7"/>';
+const HEART = 'M24 41C12 32.5 5 25.5 5 17.2 5 11 9.6 6.5 15.2 6.5c3.6 0 6.8 1.8 8.800 4.800 2-3 5.200-4.800 8.800-4.800C38.400 6.500 43 11 43 17.200 43 25.500 36 32.500 24 41z';
+const MOTIFS = [
+  { n: 'Ромашка', g: 1, h: 3, k: 2, s: '<rect class="c3" x="22.6" y="37" width="2.8" height="21.500" rx="1.2"/><path class="c3" d="M22.800 58C14 57.500 8 53 7 45c8 .5 14 5 15.800 13z"/><path class="c3" d="M25.200 58C34 57.500 40 53 41 45c-8 .5-14 5-15.800 13z"/>' + rot(8, '<ellipse cx="24" cy="9.900" rx="3.900" ry="6.900"/>', 24, 22) + '<circle class="c2" cx="24" cy="22" r="4.800"/>' },
+  { n: 'Ключ', g: 6, h: 3, s: '<circle class="ms" stroke-width="5.800" cx="24" cy="14" r="8.600"/><rect x="21" y="21.500" width="6" height="36.500" rx="1.800"/><rect x="26.500" y="43.500" width="9.500" height="5"/><rect x="26.500" y="51.500" width="7.500" height="5"/><circle class="c2" cx="24" cy="14" r="3.400"/>' },
+  { n: 'Тюльпан', g: 4, h: 2, s: '<rect class="c2" x="22.500" y="30" width="3" height="28.500" rx="1.300"/><path class="c2" d="M22.700 58C13 57 7 50 6 38c9 1.500 15 8 16.700 20z"/><path class="c2" d="M25.300 58C35 57 41 50 42 38c-9 1.500-15 8-16.700 20z"/><path d="M24 3.500c3 4.400 6.400 6.400 11.500 4.400 3 9.800.2 19.800-11.500 24-11.700-4.200-14.500-14.200-11.500-24 5.100 2 8.500 0 11.500-4.400z"/>' },
+  { n: 'Птица', g: 4, h: 3, k: 2, s: at(0, 5, '<path d="M46 15.500L39.800 12.400C38.400 9 35.200 7.300 31.800 7.900 28.200 8.600 26 11.600 26 15c-4.600.3-9.800 1.800-13.600 4.800L4 13l1.800 9L3 28.500l7.300-.8C12 32.800 17 36.200 23.800 36.200c8.600 0 15-5.800 15.600-14.200l.4-3.800z"/><circle class="cut" cx="33.800" cy="13.400" r="1.600"/>' + cl('M16.500 25.500c4.200-3.600 9.800-3.800 14.300-1.200M20 30c3-1.800 6.400-2 9.500-.8', 2) + ln('M21 35.500v6m-3 0h6M28 35v6.500m-3 0h6', 2.2, 's2')) + ln('M5 49.500C16 46.500 32 46.500 43 49.500', 2.800, 's3') + '<path class="c3" d="M35 47.500c1.500-4.500 5-6.500 9-6-.5 4-4 6.500-9 6z"/><path class="c3" d="M13 49.500c-1.500 4.500-5 6.500-9 6 .5-4 4-6.500 9-6z"/><path class="c3" d="M30 49c2.500 4 6 5.500 10 4.500-1.500-3.800-5-5.500-10-4.500z"/>' },
+  { n: 'Рыба', g: 1, h: 5, k: 2, s: `<g transform="translate(-1.500 7.500) scale(1.06)"><path d="M4.500 24C11 13.500 26 13 34.500 24 26 35 11 34.500 4.500 24z"/><path d="M31.500 24L44 13.500c-2.200 6.800-2.200 14.200 0 21z"/><path d="M16 16.500c2.600-5 8-6.600 12.600-4.600l-2.400 6.600z"/><path d="M18 31.600c2 3.600 5.400 5 9 4.400l-1.600-5.400z"/><circle class="cut" cx="12.500" cy="21.800" r="2.200"/>${cl('M19.500 18c2.600 3.600 2.600 8.400 0 12', 2.5)}</g>` + '<circle class="c2" cx="9.500" cy="12" r="3.400"/><circle class="c2" cx="18" cy="6.500" r="2.400"/><circle class="c2" cx="16" cy="16.500" r="1.800"/><path class="c3" d="M27 58c-1.500-6 0-10.500 3.500-13.500 1.500 4.500 .5 9.500-3.500 13.500z"/><path class="c3" d="M33.500 58c0-4.500 2-8 5.500-10 .5 4-1.500 7.500-5.500 10z"/><path class="c3" d="M22 58c.5-3.500-.8-6.500-3.500-8.500-1 3.500.3 6.500 3.500 8.500z"/>' },
+  { n: 'Солнце', g: 3, h: 1, k: 4, s: '<path d="M10.500 37a13.500 13.500 0 0127 0z"/>' + [-50, -25, 0, 25, 50].map(a => `<rect class="c3" x="21.900" y="8.500" width="4.200" height="12" rx="2.100" transform="rotate(${a} 24 37)"/>`).join('') + '<rect class="c2" x="4" y="39.500" width="40" height="4" rx="2"/><rect class="c2" x="9" y="46.500" width="30" height="3.600" rx="1.800"/><rect class="c2" x="15" y="53" width="18" height="3.400" rx="1.700"/>' },
+  { n: 'Звезда', g: 5, h: 3, s: `<path stroke="currentColor" stroke-width="2.400" stroke-linejoin="round" d="${star(24, 25, 19.5, 8.4)}"/><circle class="cut" cx="24" cy="25.500" r="4"/><path class="c2" d="${sp4(9.5, 50, 7)}"/><path class="c2" d="${sp4(38.5, 50, 7)}"/><path class="c2" d="${sp4(24, 54, 5)}"/>` },
+  { n: 'Ромб', g: 6, h: 5, s: '<path fill-rule="evenodd" d="M24 3L45 31 24 59 3 31zM24 13.500L37 31 24 48.500 11 31z"/><path class="c2" d="M24 20.500L31.800 31 24 41.500 16.200 31z"/>' },
+  { n: 'Сердце', g: 4, h: 3, s: `<g transform="translate(-2.400 -2.200) scale(1.1)"><path d="${HEART}"/><circle class="cut" cx="24" cy="21" r="3.600"/></g><circle class="c2" cx="12" cy="50" r="3"/><circle class="c2" cx="36" cy="50" r="3"/><circle class="c2" cx="24" cy="55" r="3.400"/>` },
+  { n: 'Лист', g: 2, h: 4, s: `<g transform="translate(-2.900 2) scale(1.12)"><path d="M8 40C6 24 16 9 40 8c1 24-14 34-32 32z"/>${cl('M11 37L33 15M19 29v-8.5M19 29h8.5M26 22v-7M26 22h7', 2)}${ln('M8 40l-2.500 2.500', 2.6)}</g><circle class="c2" cx="31" cy="53" r="4.200"/><circle class="c2" cx="39.500" cy="47.500" r="4.200"/><circle class="c2" cx="10" cy="9" r="4.200"/>` },
+  { n: 'Вишни', g: 6, h: 2, k: 3, s: '<circle cx="14.500" cy="45" r="9.500"/><circle cx="34" cy="47.500" r="9.500"/><path class="c2" d="M25 9c6.500-6 14.500-5 19.500 1-6.500 6-14.500 5-19.500-1z"/>' + ln('M14.500 35.500C15 25 19 15 25 9M34 38C33.500 27 30.500 17 25 9', 2.6, 's3') + cl('M9.600 42.500a6 6 0 013.600-3.400M29.100 45a6 6 0 013.600-3.400') },
+  { n: 'Корона', g: 2, h: 1, k: 3, s: '<g transform="translate(0 4) scale(1 1.2)"><path d="M6 35L4.500 14.500l9.500 9L24 9l10 14.500 9.500-9L42 35z"/><circle class="c2" cx="4.700" cy="11.500" r="2.800"/><circle class="c2" cx="24" cy="5.900" r="2.800"/><circle class="c2" cx="43.300" cy="11.500" r="2.800"/><rect class="c3" x="6" y="37.400" width="36" height="4.800" rx="1.400"/><circle class="cut" cx="24" cy="28.500" r="2.700"/><circle class="cut" cx="14.500" cy="30" r="1.900"/><circle class="cut" cx="33.500" cy="30" r="1.900"/></g>' },
+  { n: 'Завиток', g: 3, h: 4, k: 1, s: ln(spiral(24, 31, 18.5), 4.6) + [[7.5, 6.5], [40.5, 6.5], [7.5, 55.5], [40.5, 55.5]].map(([x, y], i) => `<circle class="${i % 3 ? 'c3' : 'c2'}" cx="${x}" cy="${y}" r="3.200"/>`).join('') },
+  { n: 'Шашки', g: 3, h: 6, s: Array.from({ length: 12 }, (_, q) => { const i = q % 3, j = Math.floor(q / 3); return `<rect ${(i + j) % 2 ? 'class="c2" ' : ''}x="${r1(4.6 + i * 13.2)}" y="${r1(5 + j * 13.2)}" width="12.400" height="12.400" rx="1.200"/>`; }).join('') },
+  { n: 'Дом', g: 5, h: 4, k: 3, s: '<rect class="c3" x="33" y="7" width="6" height="9.500"/><path class="c2" d="M24 5L45 26.500H3z"/><rect x="8" y="29" width="32" height="27.500" rx="1"/><rect class="cut" x="20.500" y="41" width="7" height="15.500"/><rect class="cut" x="12" y="33.500" width="6" height="6"/><rect class="cut" x="30" y="33.500" width="6" height="6"/>' },
+  { n: 'Волны', g: 5, h: 1, s: [9.5, 20.25, 31, 41.75, 52.5].map((y, i) => ln(wave(y), 4.6, i % 2 ? 's2' : '')).join('') },
+  { n: 'Подкова', g: 3, h: 2, s: '<path class="ms" stroke-width="7.400" style="stroke-linecap:butt" d="M12.500 50V24.500a11.500 11.500 0 0123 0V50"/><rect x="7.300" y="48.500" width="10.400" height="4.800" rx="1"/><rect x="30.300" y="48.500" width="10.400" height="4.800" rx="1"/>' + [[12.5, 41], [12.5, 31], [14.6, 20.5], [24, 13], [33.4, 20.5], [35.5, 31], [35.5, 41]].map(([x, y]) => `<circle class="cut" cx="${x}" cy="${y}" r="1.600"/>`).join('') + [[21, 31], [27, 31], [21, 37], [27, 37]].map(([x, y]) => `<circle class="c2" cx="${x}" cy="${y}" r="3.200"/>`).join('') + ln('M24.500 36c0 4 1 7 3 9.500', 2.2, 's2') },
+  { n: 'Ель', g: 2, h: 6, k: 3, s: '<path d="M24 3L32 13H27.800L36.200 23.500H31.600L40.200 34H35.400L42.500 46H5.500L12.600 34H7.800L16.400 23.500H11.800L20.200 13H16z"/><rect class="c2" x="20.800" y="46" width="6.400" height="8.500"/><rect class="c3" x="11" y="54.500" width="26" height="3.400" rx="1.700"/>' },
+  { n: 'Кувшин', g: 4, h: 1, k: 3, s: at(0, 4, '<path d="M19 4h10v3l-1.800 2v9.500c6.500 3 10.800 9 10.800 16 0 7-3.200 12.500-7.800 16.500H17.800C13.200 47 10 41.500 10 34.500c0-7 4.300-13 10.800-16V9L19 7z"/>' + cl('M11 34.500h26', 3) + '<rect class="c3" x="16.500" y="-.5" width="15" height="3.400" rx="1.700"/>' + ln('M38 24c6.500-.5 8.500 5 6.500 10-1.200 3-4 4.800-7.500 5.200', 3.400, 's2')) },
+  { n: 'Месяц', g: 1, h: 3, s: at(0, 4, `<path d="M20.600 12A19 19 0 1 0 36.600 41.800A18 18 0 0 1 20.600 12z"/><path class="c2" d="${sp4(35.5, 14.5, 9)}"/><path class="c2" d="${sp4(31, 31, 5)}"/>`) },
+  { n: 'Колокол', g: 1, h: 4, k: 3, s: `<g transform="translate(-4.800 3) scale(1.2)"><path d="M24 7.500c-6.600 0-10.600 5-10.600 12v7.200c0 3-1.600 5-4.400 7v2.800h30v-2.800c-2.800-2-4.400-4-4.400-7v-7.200c0-7-4-12-10.600-12z"/>${cl('M13.600 28.500h20.800', 2)}<rect class="c2" x="21.700" y="2.500" width="4.600" height="5.500" rx="2"/><circle class="c3" cx="24" cy="41.300" r="3.500"/></g>` },
+  { n: 'Груша', g: 2, h: 3, k: 4, s: `<g transform="translate(-6 1) scale(1.25)"><path d="M24 12c3.600 0 6 2.800 6 6.600 0 2.400.8 4 2.600 6C35 27.200 36.500 30 36.500 33c0 5.600-5.200 9.500-12.500 9.500S11.500 38.600 11.500 33c0-3 1.500-5.800 3.900-8.400 1.800-2 2.600-3.600 2.600-6 0-3.800 2.400-6.600 6-6.600z"/><path class="c3" d="M26 8.500c3.600-3.800 8.600-4.400 12.500-1.500-3.400 4-8.400 4.800-12.500 1.500z"/>${ln('M24 12c0-2.600.8-4.600 2.600-6.500', 2.4, 's2')}${cl('M17.500 31c.6-2.200 1.800-4 3.400-5.200', 2)}</g>` },
+  { n: 'Ладья', g: 6, h: 3, k: 5, s: at(0, 5, '<path d="M5 31h38c-1.500 6.500-6.500 10.500-13 10.500H18C11.500 41.500 6.500 37.500 5 31z"/><rect x="22.500" y="1" width="3" height="31"/><path d="M25.500 1.500l8 2.600-8 2.600z"/><path class="c2" d="M27.500 8.500C34.500 13 39 20 40 28H27.500z"/><path class="c2" d="M20.500 12.500c-5.200 4-8.800 9.500-9.800 15.500h9.800z"/>') + ln(wave(54.5), 3.600, 's3') },
+  { n: 'Бабочка', g: 5, h: 6, k: 3, s: `<g transform="translate(0 3) scale(1 1.25)">${WING}<g transform="translate(48 0) scale(-1 1)">${WING}</g></g><rect class="c2" x="22.200" y="15" width="3.600" height="36" rx="1.800"/>` + ln('M23.400 16C22.500 11 20 7.500 16.500 6M24.600 16C25.500 11 28 7.500 31.500 6', 2, 's2') + '<circle class="c3" cx="16.500" cy="6" r="2.200"/><circle class="c3" cx="31.500" cy="6" r="2.200"/>' }
+];
+stage.innerHTML = '<defs>'
+  + '<linearGradient id="gf" x1="0" y1="0" x2="1" y2="1"><stop class="gf0" offset="0"/><stop class="gf1" offset="1"/></linearGradient>'
+  + '<linearGradient id="gg" x1="0" y1="0" x2=".62" y2=".62"><stop class="gg0" offset="0"/><stop class="gg1" offset="1"/></linearGradient>'
+  + '<linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop class="gb0" offset="0"/><stop class="gb1" offset="1"/></linearGradient>'
+  + '<radialGradient id="gh"><stop class="gh0" offset=".62"/><stop class="gh1" offset="1"/></radialGradient>'
+  + MOTIFS.map((m, i) => `<symbol id="m-${i}" viewBox="0 0 48 62"><g fill="currentColor">${m.s}</g></symbol>`).join('')
+  + Object.entries(ICONS).map(([k, v]) => `<symbol id="i-${k}" viewBox="0 0 24 24">${v}</symbol>`).join('')
+  + '</defs><g id="g-bg"></g><g id="g-safe"><g id="g-frame"></g><g id="g-board"></g><g id="g-shelf"></g><g id="g-fx"></g><g id="g-card"></g></g>';
+const $ = id => document.getElementById(id);
+const $bg = $('g-bg'), $safe = $('g-safe'), $frame = $('g-frame'), $board = $('g-board'), $shelf = $('g-shelf'), $fx = $('g-fx'), $card = $('g-card');
+const GEO = { r: .11, th: .13, slab: .42, inset: .04, line: .034, dx: .043, dy: .13 };
+const dpr = () => window.devicePixelRatio || 1;
+const snap = v => { const d = dpr(); return Math.round(v * d) / d; };
+const hair = () => Math.max(1, Math.ceil(10 / dpr()) / 10);
+const tileCls = m => { const M = MOTIFS[m]; return `tile g${M.g} h${M.h || M.g} k${M.k || M.h || M.g}`; };
+function tileBody(T, m) {
+  const H = TH(T), r = r1(GEO.r * T), th = r1(GEO.th * T), t1 = r1(th * GEO.slab), k = r1(.29 * r), f = T / 46, hw = hair();
+  const body = (o, c1, c2) => `<rect class="${c1}" x="${o}" y="${o}" width="${T}" height="${H}" rx="${r}"/><path class="${c1}" d="M${T - k} ${k}L${r1(T + o - k)} ${r1(o + k)}L${r1(o + k)} ${r1(H + o - k)}L${k} ${H - k}z"/>`
+    + `<path class="${c2}" d="M${k} ${H - k}L${T - r} ${H - r}L${r1(T + o - k)} ${r1(H + o - k)}L${r1(T + o - r)} ${r1(H + o)}L${r1(o + r)} ${r1(H + o)}L${r1(o + k)} ${r1(H + o - k)}z"/>`;
+  let s = '<g class="ti">';
+  s += `<ellipse class="t-halo" cx="${r1((T + th) / 2)}" cy="${r1((H + th) / 2)}" rx="${r1((T + th) / 2 + 9 * f)}" ry="${r1((H + th) / 2 + 9 * f)}"/>`;
+  s += `<rect class="t-sh2" x="${r1(th + 4 * f)}" y="${r1(th + 8 * f)}" width="${r1(T + 2 * f)}" height="${r1(H + 2 * f)}" rx="${r1(r + 2 * f)}"/>`;
+  s += `<rect class="t-sh" x="${r1(th + 2 * f)}" y="${r1(th + 3.5 * f)}" width="${T}" height="${H}" rx="${r}"/>`;
+  s += body(th, 't-side', 't-side2') + body(t1, 't-slab', 't-slab2');
+  s += `<path class="t-dim" d="M${T - k} ${k}L${r1(T + th - k)} ${r1(th + k)}V${r1(H + th - r)}Q${r1(T + th)} ${r1(H + th)} ${r1(T + th - r)} ${r1(H + th)}H${r1(th + r)}L${k} ${H - k}z"/>`;
+  s += `<rect class="t-face" width="${T}" height="${H}" rx="${r}"/>`;
+  s += `<path class="t-gloss" d="M${r} 0H${r1(T * .78)}L0 ${r1(T * .78)}V${r}Q0 0 ${r} 0z"/>`;
+  const i = r1(GEO.line * T);
+  s += `<rect class="t-line" x="${i}" y="${i}" width="${r1(T - 2 * i)}" height="${r1(H - 2 * i)}" rx="${r1(Math.max(r - i * .6, 1))}" stroke-width="${r1(Math.max(hw, .022 * T))}"/>`;
+  const mw = r1(T * (1 - 2 * GEO.inset)), mh = r1(mw * 62 / 48);
+  s += `<use href="#m-${m}" class="t-mot" x="${r1((T - mw) / 2)}" y="${r1((H - mh) / 2)}" width="${mw}" height="${mh}"/>`;
+  s += `<path class="t-hi" d="M.8 ${H - r}V${r}Q.8 .8 ${r} .8H${T - r}" stroke-width="${r1(Math.max(1.2, hw, .03 * T))}"/>`;
+  s += `<rect class="t-edge" x=".5" y=".5" width="${T - 1}" height="${H - 1}" rx="${r}" stroke-width="${hw}"/>`;
+  s += `<rect class="t-dim" width="${T}" height="${H}" rx="${r}"/>`;
+  const q = r1(1.7 * Math.max(1, f * .8));
+  s += `<rect class="t-ring2" x="${q}" y="${q}" width="${r1(T - 2 * q)}" height="${r1(H - 2 * q)}" rx="${r1(Math.max(r - q * .6, 1))}" stroke-width="${r1(2 * q + 1.4)}"/>`;
+  s += `<rect class="t-ring" x="${q}" y="${q}" width="${r1(T - 2 * q)}" height="${r1(H - 2 * q)}" rx="${r1(Math.max(r - q * .6, 1))}" stroke-width="${r1(1.5 * q)}"/>`;
+  return s + '</g>';
+}
+const tileSVG = (T, m, cls = '', attrs = '') => `<g class="${tileCls(m)} ${cls}" ${attrs}>${tileBody(T, m)}</g>`;
+const mctx = document.createElement('canvas').getContext('2d');
+let GF = '';
+function tw(text, fs, weight = 600) {
+  if (!GF) GF = getComputedStyle(root).getPropertyValue('--gf').trim() || 'serif';
+  mctx.font = `${weight} ${fs}px ${GF}`;
+  return mctx.measureText(text).width;
+}
+function rowFit(list, w, is, fs, br) {
+  const room = b => (b.badge != null ? w + 6 - 2 * br - 4 : w - 10) - (10 + is + 7);
+  let f = fs;
+  for (const b of list) { const len = tw(b.label, fs); if (len > room(b)) f = Math.min(f, Math.max(14, Math.floor(fs * room(b) / len * 10) / 10)); }
+  return { fs: f, tl: list.map(b => tw(b.label, f) > room(b) ? Math.floor(room(b)) : 0) };
+}
+function headFit(text, fs, room) {
+  const len = tw(text, fs, 700);
+  if (len <= room) return { fs, tl: 0 };
+  const f = Math.max(14, Math.floor(fs * room / len * 10) / 10);
+  return { fs: f, tl: tw(text, f, 700) > room ? Math.floor(room) : 0 };
+}
+function bgSVG(W, H, uid, c, cx, cy, rx, ry) {
+  const h = c / 2;
+  return `<defs><pattern id="p${uid}" width="${c}" height="${c}" patternUnits="userSpaceOnUse" x="${r1(cx - h)}" y="${r1(cy - h)}">`
+    + `<path class="bg-seam" stroke-width="2.4" d="M${c} 0V${c}H0"/><path class="bg-hi" stroke-width="1.4" d="M1.6 ${c - 2.4}V1.600H${c - 2.4}"/>`
+    + `<path class="bg-lo" stroke-width="2" d="M${h} ${r1(c * .25)}L${r1(c * .75)} ${h}L${h} ${r1(c * .75)}L${r1(c * .25)} ${h}z"/><path class="bg-hi" stroke-width="1.2" d="M${h} ${r1(c * .25 + 2.2)}L${r1(c * .75 - 2.2)} ${h}L${h} ${r1(c * .75 - 2.2)}L${r1(c * .25 + 2.2)} ${h}z"/></pattern>`
+    + `<radialGradient id="l${uid}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(${cx} ${cy}) scale(${r1(rx)} ${r1(ry)})"><stop class="glow0" offset="0"/><stop class="glow0" offset=".5"/><stop class="glow1" offset="1"/></radialGradient>`
+    + `<radialGradient id="v${uid}" gradientUnits="userSpaceOnUse" cx="${cx}" cy="${cy}" r="${r1(Math.hypot(W, H) * .56)}"><stop class="vig0" offset=".5"/><stop class="vig1" offset="1"/></radialGradient></defs>`
+    + `<rect class="bg" width="${W}" height="${H}"/><rect fill="url(#l${uid})" width="${W}" height="${H}"/><rect fill="url(#p${uid})" width="${W}" height="${H}"/><rect fill="url(#v${uid})" width="${W}" height="${H}"/>`;
+}
+const icon = (name, x, y, s, cls) => `<use href="#i-${name}" class="${cls}" x="${r1(x)}" y="${r1(y)}" width="${s}" height="${s}"/>`;
+function badge(cx, cy, v, r = 12) {
+  let s = `<circle class="bdg" cx="${cx}" cy="${cy}" r="${r}" stroke-width="2"/>`;
+  s += `<text class="bdg-t w7" x="${cx}" y="${r1(cy + r * .42)}" font-size="${r1(r * 1.25)}" text-anchor="middle">${v}</text>`;
+  return s;
+}
+const head = o => `<g class="btn ${o.cls || ''}" role="button" data-act="${o.act}">`;
+function btn(x, y, w, h, o) {
+  const r = Math.min(o.r || 12, h / 2), is = o.is || 24, fs = o.fs || 15, edge = o.cls === 'chip' || o.cls === 'sec' ? 0 : 3;
+  let s = head(o);
+  if (edge) s += `<rect class="b-edge" x="${x}" y="${y + edge}" width="${w}" height="${h}" rx="${r}"/>`;
+  s += `<g class="b-in"><rect class="b-face" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" stroke-width="${o.cls === 'pri' ? 0 : 1.2}"/>`;
+  if (o.lay === 'h') s += icon(o.icon, x + 10, y + (h - is) / 2, is, 'b-ic') + `<text class="b-tx w6" x="${x + 10 + is + 7}" y="${r1(y + h / 2 + fs * .36)}" font-size="${fs}"${o.tl ? ` textLength="${o.tl}" lengthAdjust="spacingAndGlyphs"` : ''}>${o.label}</text>`;
+  if (o.lay === 't') s += `<text class="b-tx w7" x="${x + w / 2}" y="${r1(y + h / 2 + fs * .36)}" font-size="${fs}" text-anchor="middle"${o.tl ? ` textLength="${o.tl}" lengthAdjust="spacingAndGlyphs"` : ''}>${o.label}</text>`;
+  s += '</g>';
+  if (o.badge != null) { const br = o.br || 12, over = clamp((o.gap == null ? 9 : o.gap) - 6, 0, 6); s += badge(x + w - br + 6, y + br - over, o.badge, br); }
+  return s + '</g>';
+}
+function rbtn(cx, cy, r, o) {
+  const is = o.is || 26, edge = o.cls === 'chip' ? 0 : 3;
+  let s = head(o) + `<title>${o.label}</title>`;
+  if (edge) s += `<circle class="b-edge" cx="${cx}" cy="${cy + edge}" r="${r}"/>`;
+  s += `<g class="b-in"><circle class="b-face" cx="${cx}" cy="${cy}" r="${r}" stroke-width="1.2"/>${icon(o.icon, cx - is / 2, cy - is / 2, is, 'b-ic')}</g>`;
+  if (o.badge != null) s += badge(r1(cx + r * .74), r1(cy - r * .74), o.badge, o.br || 12);
+  if (o.under) s += `<text class="tx w6" x="${cx}" y="${cy + r + edge + (o.fs || 15) + 4}" font-size="${o.fs || 15}" text-anchor="middle">${o.label}</text>`;
+  return s + '</g>';
+}
+function shelfSVG(n, G) {
+  let s = G.lab ? `<text class="tx2 w6" x="${G.sx}" y="${G.sy - Math.max(9, Math.round(G.lfs * .55))}" font-size="${G.lfs}">${t('shelf')}</text>` : '';
+  G.slots.forEach((p, i) => {
+    s += `<rect class="slot ${n <= i ? 'open' : ''}" data-cell="${i}" x="${p.x}" y="${p.y}" width="${G.SW}" height="${G.SH}" rx="${G.sr}" stroke-width="1.500"/>`;
+  });
+  return s;
+}
+const slotOff = G => ({ x: (G.SW - G.TS - GEO.th * G.TS) / 2, y: (G.SH - TH(G.TS) - GEO.th * G.TS) / 2 });
+const shelfT = (T, sw, sh) => Math.max(40, Math.min(T, Math.floor((sw - 4) / 1.13), Math.floor((sh - 4) / 1.43)));
+const slot3 = (x, y, G) => `<g class="btn" role="button" data-act="more"><title>${t('more')}</title><rect class="slot" x="${x}" y="${y}" width="${G.SW}" height="${G.SH}" rx="${G.sr}" stroke-width="1.500" stroke-dasharray="3 5"/>${icon('plus', x + G.SW / 2 - G.pi / 2, y + G.SH / 2 - G.pi / 2, G.pi, 'slot-i')}</g>${G.lab ? `<text class="tx2 w6" data-act="more" x="${x + G.SW / 2}" y="${G.sy - Math.max(9, Math.round(G.lfs * .55))}" font-size="${G.lfs}" text-anchor="middle">${t('more')}</text>` : ''}`;
+const slotRow = (cap, x, y, step) => Array.from({ length: cap }, (_, i) => ({ x: x + i * step, y }));
+function boardBox(pos, T, F) {
+  const dx = GEO.dx * T, dy = GEO.dy * T, th = GEO.th * T, H = TH(T);
+  if (!pos.length) return { dx, dy, x0: 0, y0: 0, w: F.board.w, h: F.board.h };
+  const xs = pos.map(c => c.x * T / 2 - c.z * dx), ys = pos.map(c => c.y * H / 2 - c.z * dy), x0 = Math.min(...xs), y0 = Math.min(...ys);
+  return { dx, dy, x0, y0, w: Math.max(...xs) + T + th - x0, h: Math.max(...ys) + H + th - y0 };
+}
+const helpBtns = () => [
+  { act: 'undo', icon: 'undo', label: t('undo') },
+  { act: 'hint', icon: 'hint', label: t('hint') },
+  { act: 'shuffle', icon: 'shuffle', label: t('shuffle') }
+];
+const MENU = [['rules', 'rules', 'rules'], ['gear', 'settings', 'settings']];
+function portrait(F, W, H, C) {
+  const T = F.T, bb = boardBox(C.pos, T, F), z = F.zone;
+  const k = F.k, v = px => Math.round(px * k);
+  const top = F.nav.h, y0 = H - F.tools.h, low = F.tools.h < 200, TS = low ? 40 : shelfT(T, v(56), v(70)), sg = v(8);
+  const G = { T, H: TH(T), TS, bb, dx: bb.dx, dy: bb.dy, ox: z.x + (z.w - bb.w) / 2 - bb.x0, oy: z.y + (z.h - bb.h) / 2 - bb.y0,
+    SW: TS + v(10), SH: TH(TS) + v(10), sr: v(8), lfs: v(14), lab: !low, pi: v(22), pb: v(12) };
+  const hr = low ? 24 : v(28), hfs = v(15), lt = low ? 8 : v(14) + Math.max(9, Math.round(v(14) * .55)) + 2, hg = low ? 8 : v(16);
+  const used = lt + G.SH + hg + 2 * hr + 3 + hfs + 4 + Math.round(hfs * .3), air = clamp(Math.floor((F.tools.h - used) / 2), 0, v(14));
+  G.sx = (W - 3 * G.SW - 2 * sg) / 2; G.sy = y0 + air + lt;
+  G.slots = slotRow(C.cap, G.sx, G.sy, G.SW + sg);
+  G.bg = { c: v(75), cx: W / 2, cy: z.y + z.h / 2, rx: bb.w * .84, ry: bb.h * .8 };
+  const cy = low ? 26 : r1(top * .54), tfs = low || W < 375 ? 20 : v(22);
+  const gaps = MENU.length - 1, long = t('deal', { n: C.lvl }), left = x => W - 2 * v(16) - x - v(12) - v(44), title = left(tw(long, tfs, 700)) >= gaps * v(52) ? long : t('dealShort', { n: C.lvl });
+  const hf = headFit(title, tfs, Math.max(1, left(0) - gaps * v(52))), tlen = hf.tl || tw(title, hf.fs, 700);
+  let s = `<text class="tx w7" x="${v(16)}" y="${r1(cy + tfs * .36)}" font-size="${hf.fs}"${hf.tl ? ` textLength="${hf.tl}" lengthAdjust="spacingAndGlyphs"` : ''}>${title}</text>`;
+  const ms = clamp(Math.floor(left(tlen) / gaps), v(52), v(60));
+  MENU.forEach(([ic, key, act], i) => { s += rbtn(W - v(38) - (gaps - i) * ms, cy, v(22), { cls: 'chip', icon: ic, label: t(key), is: v(24), act }); });
+  s += shelfSVG(C.shelf, G) + (C.cap < 3 ? slot3(G.sx + 2 * (G.SW + sg), G.sy, G) : '');
+  const hb = helpBtns(), hw = hb.map(b => tw(b.label, hfs)), hy = G.sy + G.SH + hg + hr;
+  const fits = d => W / 2 - d - hw[0] / 2 >= 8 && W / 2 + d + hw[2] / 2 <= W - 8 && d >= (hw[0] + hw[1]) / 2 + 12 && d >= (hw[1] + hw[2]) / 2 + 12;
+  let step = v(112);
+  if (!fits(step)) step = Math.floor(W / 2 - 8 - Math.max(hw[0], hw[2]) / 2);
+  const gapw = (W - 16 - hw[0] - hw[1] - hw[2]) / 2;
+  const hx = fits(step) ? [-1, 0, 1].map(i => W / 2 + i * step) : [8 + hw[0] / 2, 8 + hw[0] + gapw + hw[1] / 2, W - 8 - hw[2] / 2].map(Math.round);
+  hb.forEach((b, i) => { s += rbtn(hx[i], hy, hr, { ...b, under: true, fs: hfs, is: v(26), br: v(12) }); });
+  return { s, G };
+}
+function wide(F, W, H, C) {
+  const T = F.T, bb = boardBox(C.pos, T, F), z = F.zone, k = F.k;
+  const G = { T, H: TH(T), bb, dx: bb.dx, dy: bb.dy, ox: z.x + (z.w - bb.w) / 2 - bb.x0, oy: z.y + (z.h - bb.h) / 2 - bb.y0 };
+  const u = (px, d) => Math.max(px, Math.round(d * k));
+  G.bg = { c: u(75, 96), cx: z.x + z.w / 2, cy: H / 2, rx: bb.w * .8, ry: bb.h * .84 };
+  const long = t('deal', { n: C.lvl });
+  let s = '';
+  if (F.labels) {
+    const cw = Math.min(u(156, 212), Math.floor(Math.min(F.nav.w, F.tools.w)) - 16), lx = Math.round(F.nav.x + (F.nav.w - cw) / 2), rx = Math.round(F.tools.x + Math.min((F.tools.w - cw) / 2, F.tools.w - cw - 12));
+    const sz = (px, d) => Math.round(cw <= 212 ? px + (d - px) * (cw - 156) / 56 : d * cw / 212);
+    const fs = sz(15, 18), is = sz(24, 28), bh = sz(44, 58), r = sz(12, 14), br = sz(12, 13), sg = 8, sw = Math.floor((cw - sg) / 2), sh = sz(70, 128), mh = sz(50, 64), tfs = sz(22, 30), lfs = sz(14, 16);
+    const tg = C.cap > 2 ? 4 : sg, tw3 = C.cap > 2 ? Math.floor((cw - 2 * tg) / 3) : sw;
+    let lab = lfs + Math.max(9, Math.round(lfs * .55)), g1 = sg, hg = sz(14, 22), bg = sz(9, 12);
+    const need = () => lab + sh + g1 + bh + hg + 3 * bh + 2 * bg;
+    if (need() > H - 16) lab = 0;
+    if (need() > H - 16) { g1 = 4; hg = 6; bg = 4; }
+    const y = Math.round((H - need()) / 2);
+    Object.assign(G, { TS: shelfT(T, tw3, sh), SW: tw3, SH: sh, sr: sz(8, 12), lfs, lab: lab > 0, sx: rx, sy: y + lab });
+    G.slots = slotRow(C.cap, rx, G.sy, tw3 + tg);
+    const hf0 = headFit(long, tfs, cw);
+    s += `<text class="tx w7" x="${lx}" y="${r1(y + tfs * .9)}" font-size="${hf0.fs}"${hf0.tl ? ` textLength="${hf0.tl}" lengthAdjust="spacingAndGlyphs"` : ''}>${long}</text>`;
+    const menu = MENU.map(([ic, key, act]) => ({ ic, act, label: t(key) })), mf = rowFit(menu, cw, is, fs, br);
+    menu.forEach((m, i) => { s += btn(lx, y + tfs + sz(12, 18) + i * mh, cw, mh - 6, { cls: 'chip', lay: 'h', icon: m.ic, label: m.label, is, fs: mf.fs, tl: mf.tl[i], r, act: m.act }); });
+    const ey = G.sy + sh + g1, hb = [{ cls: 'chip dash', icon: 'plus', label: t('more'), act: 'more' }, ...helpBtns()], hf = rowFit(hb, cw, is, fs, br);
+    s += shelfSVG(C.shelf, G);
+    hb.forEach((b, i) => { if (i || C.cap < 3) s += btn(rx, i ? ey + bh + hg + (i - 1) * (bh + bg) : ey, cw, bh, { ...b, lay: 'h', gap: i > 1 ? bg : i ? hg : g1, is, fs: hf.fs, tl: hf.tl[i], br, r }); });
+  } else {
+    const q = Math.max(1, Math.min(k / .74, F.tools.w / 180, F.nav.w / 60, (H - 16) / 246)), v = px => Math.round(px * q);
+    const cw = Math.round(F.tools.w - v(16)), rx = Math.round(F.tools.x + Math.min((F.tools.w - cw) / 2, F.tools.w - cw - 12)), cxm = Math.round(F.nav.x + F.nav.w / 2);
+    const sw = v(50), sh = v(62), sg = Math.min(v(8), Math.floor((cw - 3 * sw) / 2)), tfs = v(20), bh = v(44), bg = v(6);
+    const need = tfs + v(10) + sh + v(10) + 3 * bh + 2 * bg, y = Math.round((H - need) / 2);
+    Object.assign(G, { TS: shelfT(T, sw, sh), SW: sw, SH: sh, sr: v(8), lfs: 14, lab: false, pi: v(22), pb: v(12), sx: rx, sy: y + tfs + v(10) });
+    G.slots = slotRow(C.cap, rx, G.sy, sw + sg);
+    const hf0 = headFit(long, tfs, cw);
+    s += `<text class="tx w7" x="${rx}" y="${r1(y + tfs * .8)}" font-size="${hf0.fs}"${hf0.tl ? ` textLength="${hf0.tl}" lengthAdjust="spacingAndGlyphs"` : ''}>${long}</text>`;
+    const ms = Math.min(v(64), Math.floor((H - 16 - v(44)) / 3));
+    MENU.forEach(([ic, key, act], i) => { s += rbtn(cxm, Math.round(H / 2 + (i - (MENU.length - 1) / 2) * ms), v(22), { cls: 'chip', icon: ic, label: t(key), is: v(24), act }); });
+    s += shelfSVG(C.shelf, G) + (C.cap < 3 ? slot3(rx + 2 * (sw + sg), G.sy, G) : '');
+    const hb = helpBtns(), hf = rowFit(hb, cw, v(24), v(15), 12);
+    hb.forEach((b, i) => { s += btn(rx, G.sy + sh + v(10) + i * (bh + bg), cw, bh, { ...b, lay: 'h', gap: i ? bg : v(10), is: v(24), fs: hf.fs, tl: hf.tl[i], r: v(12) }); });
+  }
+  return { s, G };
+}
+const frameSVG = (F, W, H, C) => (F.frame === 'portrait' ? portrait(F, W, H, C) : wide(F, W, H, C));
+const tilePos = (G, t) => ({ x: snap(G.ox + t.x * G.T / 2 - t.z * G.dx), y: snap(G.oy + t.y * G.H / 2 - t.z * G.dy) });
+const slotPos = (G, k) => { const o = slotOff(G), p = G.slots[k]; return { x: snap(p.x + o.x), y: snap(p.y + o.y) }; };
+const dimA = z => r1(Math.max(.2, .32 - .03 * z) * 100) / 100;
+const drawOrder = (st, ids, up) => ids.sort((a, b) => { const A = st.tiles[a], B = st.tiles[b]; return A.z - B.z || up(a) - up(b) || A.y - B.y || A.x - B.x; });
+function boardStr(st, G, pick) {
+  const ids = [];
+  for (let i = 0; i < st.tiles.length; i++) if (!st.gone[i]) ids.push(i);
+  let s = drawOrder(st, ids, id => +(id === pick)).map(id => {
+    const t = st.tiles[id], p = tilePos(G, t);
+    return tileSVG(G.T, t.face, (P.open(st, id) ? 'free' : 'lock') + (id === pick ? ' sel' : ''), `data-id="${id}" data-z="${t.z}" style="--da:${dimA(t.z)}" transform="translate(${p.x} ${p.y})"`);
+  }).join('');
+  s += st.shelf.map((id, k) => { const p = slotPos(G, k); return tileSVG(G.TS, st.tiles[id].face, 'free' + (id === pick ? ' sel' : ''), `data-id="${id}" transform="translate(${p.x} ${p.y})"`); }).join('');
+  return s;
+}
+function wrap(text, fs, room, weight = 600) {
+  const out = [];
+  let line = '';
+  for (const word of text.split(' ')) {
+    const next = line ? line + ' ' + word : word;
+    if (line && tw(next, fs, weight) > room) { out.push(line); line = word; } else line = next;
+  }
+  if (line) out.push(line);
+  return out;
+}
+function cardBox(cx, cy, cw, ch, scr, title, enter) {
+  return `<rect class="scrim${enter ? ' enter' : ''}" x="${scr.x}" y="${scr.y}" width="${scr.w}" height="${scr.h}"/><g class="card-g${enter ? ' enter' : ''}" role="dialog" aria-label="${title}">`
+    + `<rect class="card-edge" x="${cx}" y="${cy + 5}" width="${cw}" height="${ch}" rx="16"/><rect class="card" x="${cx}" y="${cy}" width="${cw}" height="${ch}" rx="16" stroke-width="3"/>`
+    + `<rect class="card-in" x="${cx + 8}" y="${cy + 8}" width="${Math.max(0, cw - 16)}" height="${ch - 16}" rx="10" stroke-width="1"/>`;
+}
+const cardTitle = (text, x, y, fs, room) => { const f = headFit(text, fs, room); return `<text class="card-tx w7" x="${x}" y="${y}" font-size="${f.fs}" text-anchor="middle"${f.tl ? ` textLength="${f.tl}" lengthAdjust="spacingAndGlyphs"` : ''}>${text}</text>`; };
+function howPic(i, x, y, T) {
+  const H = TH(T), at = (dx, dy) => `transform="translate(${r1(x + dx)} ${r1(y + dy)})"`;
+  if (i === 0) return tileSVG(T, 2, 'free ring', at(0, 0)) + tileSVG(T, 2, 'free ring', at(T + 8, 0));
+  if (i === 1) return tileSVG(T, 9, 'lock', at(0, 0)) + tileSVG(T, 0, 'free', at(T * .7, 0));
+  const slot = dx => `<rect class="slot" x="${r1(x + dx)}" y="${r1(y - 2)}" width="${r1(T * 1.13 + 4)}" height="${r1(H + T * .13 + 4)}" rx="6" stroke-width="1.2"/>`;
+  return slot(-2) + slot(T * 1.13 + 6) + tileSVG(T, 21, 'free', at(0, 0));
+}
+function howSVG(w, h, scr, enter) {
+  const cw = Math.max(0, Math.min(h < 430 ? 560 : 400, w - 32)), cx = r1((w - cw) / 2);
+  const kinds = [
+    { T: 40, fs: 18, lh: 24, gap: 20, top: 56, tfs: 27, head: 26, bh: 56, foot: 26, pad: 26 },
+    { T: 34, fs: 16, lh: 21, gap: 14, top: 46, tfs: 25, head: 20, bh: 50, foot: 20, pad: 20 },
+    { T: 30, fs: 15, lh: 19, gap: 9, top: 38, tfs: 22, head: 14, bh: 44, foot: 14, pad: 16 },
+    { T: 26, fs: 14, lh: 17, gap: 6, top: 34, tfs: 20, head: 10, bh: 44, foot: 10, pad: 14 },
+  ].map(L => {
+    const pw = Math.ceil(L.T * 2.26 + 14), ph = TH(L.T) + L.T * .13 + 4, room = cw - 48 - pw - 14, rows = [1, 2, 3].map(i => wrap(t('how' + i), L.fs, room)), hs = rows.map(r => Math.max(ph, r.length * L.lh));
+    return { ...L, pw, ph, rows, hs, ch: Math.round(L.top + L.head + hs.reduce((a, b) => a + b, 0) + 2 * L.gap + L.foot + L.bh + L.pad) };
+  });
+  const L = kinds.find(k => k.ch + 5 <= h - 16) || kinds[kinds.length - 1], cy = Math.round((h - L.ch - 5) / 2);
+  let s = cardBox(cx, cy, cw, L.ch, scr, t('how'), enter) + cardTitle(t('how'), w / 2, cy + L.top, L.tfs, cw - 32), y = cy + L.top + L.head;
+  L.rows.forEach((r, i) => {
+    s += howPic(i, cx + 24, y + (L.hs[i] - L.ph) / 2 + 2, L.T);
+    const y0 = y + (L.hs[i] - r.length * L.lh) / 2 + L.fs;
+    r.forEach((ln, k) => { s += `<text class="card-tx w6" x="${r1(cx + 24 + L.pw + 14)}" y="${r1(y0 + k * L.lh)}" font-size="${L.fs}">${ln}</text>`; });
+    y += L.hs[i] + L.gap;
+  });
+  return s + btn(cx + 24, Math.round(y - L.gap + L.foot), cw - 48, L.bh, { cls: 'pri', lay: 't', label: t('play'), fs: 18, r: 14, act: 'close' }) + '</g>';
+}
+const BUILD = (document.querySelector('meta[name="tiles-build"]') || { content: '' }).content.split(' ')[0];
+function settingsSVG(w, h, scr, enter) {
+  const two = h < 430, cw = Math.max(0, Math.min(two ? 536 : 340, w - 32)), cx = r1((w - cw) / 2), bg = 10, cols = two ? 2 : 1, bw = Math.floor((cw - 48 - (cols - 1) * bg) / cols), bh = two ? 48 : 54;
+  const list = [[SND.on() ? 'soundOn' : 'soundOff', 'sound', 'sec'], [look === 'meet' ? 'pairMeet' : 'pairSpark', 'look', 'sec'], [sure ? 'sure' : 'again', 'restart', 'sec'], ['close', 'close', 'pri']];
+  const top = two ? 44 : 56, hd = two ? 20 : 24, rows = Math.ceil(list.length / cols), ch = top + hd + rows * bh + (rows - 1) * bg + 28 + 20, cy = Math.round((h - ch - 5) / 2);
+  const fs = Math.min(...list.map(([key]) => headFit(t(key), 18, bw - 24).fs));
+  let s = cardBox(cx, cy, cw, ch, scr, t('settings'), enter) + cardTitle(t('settings'), w / 2, cy + top, two ? 24 : 27, cw - 32);
+  list.forEach(([key, act, cls], i) => { s += btn(cx + 24 + (i % cols) * (bw + bg), cy + top + hd + Math.floor(i / cols) * (bh + bg), bw, bh, { cls, lay: 't', label: t(key), fs, tl: headFit(t(key), fs, bw - 24).tl, r: 14, act }); });
+  return s + `<text class="card-tx2" x="${w / 2}" y="${cy + ch - 21}" font-size="14" text-anchor="middle">${t('trial')}${BUILD ? ' ' + BUILD : ''}</text></g>`;
+}
+function cardSVG(w, h, scr, kind, st, n, enter) {
+  const done = kind === 'done', clean = done && st.shelved === 0 && st.shuffles === 0;
+  const cw = Math.max(0, Math.min(327, w - 32)), cx = r1((w - cw) / 2), bw = Math.max(0, cw - 48), T = 54;
+  const acts = done ? [['next', 'next']] : kind === 'dead' ? [['back', 'back'], ['goOn', 'goon']] : [...(st.prev ? [['stuckUndo', 'undo']] : []), ...(st.cap < 3 && st.shelf.length >= st.cap ? [['more', 'more'], ['shuffle', 'shuffle']] : [['shuffle', 'shuffle'], ['restart', 'restart']])];
+  const body = kind === 'dead' ? t('dead', { n: P.retreat(st) }) : '', title = done ? t('done') : kind === 'stuck' ? t('stuck') : body;
+  const roomy = { over: done ? 56 : 0, t: done ? 84 : 58, tfs: 27, sub: 26, sfs: 16, wg: 22, wh: 80, seal: 21, bg: 24, bh: done ? 58 : 52, bgap: 10, bfs: 18, pad: 26, top: 46, xfs: 19, lh: 27 };
+  const tight = { over: 0, t: done ? 46 : 42, tfs: 24, sub: 22, sfs: 14, wg: 14, wh: 52, seal: 17, bg: done ? 14 : 18, bh: done ? 48 : 44, bgap: 8, bfs: 17, pad: 16, top: 34, xfs: 16, lh: 22 };
+  const lines = L => (body ? body.replace(/([.?!]) /g, '$1\n').split('\n').flatMap(p => wrap(p, L.xfs, bw)) : []);
+  const text = L => (done ? L.t + L.sub + (clean ? L.wg + L.wh : 0) : kind === 'stuck' ? L.t : L.top + (lines(L).length - 1) * L.lh);
+  const high = L => text(L) + L.bg + acts.length * L.bh + (acts.length - 1) * L.bgap + L.pad;
+  const L = roomy.over + high(roomy) + 5 <= h - 16 ? roomy : tight, ch = high(L), cy = Math.round((h - ch - 5 + L.over) / 2);
+  let s = cardBox(cx, cy, cw, ch, scr, title, enter);
+  if (L.over) [3, 0, 22].forEach((m, i) => { s += tileSVG(T, m, 'free', `transform="translate(${r1(w / 2 - T / 2 - 3 + (i - 1) * (T + 14))} ${cy - 46 + (i === 1 ? -10 : 0)})"`); });
+  if (body) lines(L).forEach((ln, i) => { s += `<text class="card-tx w6" x="${w / 2}" y="${cy + L.top + i * L.lh}" font-size="${L.xfs}" text-anchor="middle">${ln}</text>`; });
+  else {
+    const hf = headFit(title, L.tfs, cw - 32);
+    s += `<text class="card-tx w7" x="${w / 2}" y="${cy + L.t}" font-size="${hf.fs}" text-anchor="middle"${hf.tl ? ` textLength="${hf.tl}" lengthAdjust="spacingAndGlyphs"` : ''}>${title}</text>`;
+  }
+  if (done) s += `<text class="card-tx2" x="${w / 2}" y="${cy + L.t + L.sub}" font-size="${L.sfs}" text-anchor="middle">${t('deal', { n })}</text>`;
+  if (clean) {
+    const y = cy + L.t + L.sub + L.wg, sx = cx + 24 + 13 + L.seal;
+    s += `<rect class="card-well" x="${cx + 24}" y="${y}" width="${bw}" height="${L.wh}" rx="12"/>`;
+    s += `<circle class="card-seal" cx="${sx}" cy="${y + L.wh / 2}" r="${L.seal}"/>${icon('spark', sx - L.seal * .62, y + L.wh / 2 - L.seal * .62, r1(L.seal * 1.24), 'card-seal-i')}`;
+    const tx = sx + L.seal + 11, ls = wrap(t('clean'), 17, cx + cw - 24 - 8 - tx, 700);
+    ls.forEach((ln, i) => { s += `<text class="card-tx w7" x="${tx}" y="${r1(y + L.wh / 2 + 17 * .36 + (i - (ls.length - 1) / 2) * 21)}" font-size="17">${ln}</text>`; });
+  }
+  let y = cy + text(L) + L.bg;
+  acts.forEach(([key, a], i) => {
+    const label = t(a === 'restart' && sure ? 'sure' : key), f = headFit(label, L.bfs, bw - 24);
+    s += btn(cx + 24, y, bw, L.bh, { cls: i ? 'sec' : 'pri', lay: 't', label, fs: f.fs, tl: f.tl, r: 14, act: a });
+    y += L.bh + L.bgap;
+  });
+  return s + '</g>';
+}
+let phone = matchMedia('(pointer: coarse)').matches;
+let form = 'base';
+let lvl = 1;
+let view = null;
+let G = null;
+let shelfTile = 40;
+let W = 0, H = 0;
+let vw = { w: 0, h: 0, s: 1, x: 0, y: 0 };
+let full = { w: 0, h: 0 }, inset = { l: 0, t: 0, r: 0, b: 0 };
+let game = null;
+let sel = null;
+let card = null;
+let sure = 0;
+const menuCard = () => card === 'rules' || card === 'settings';
+let skipDead = false;
+let limit = 3000;
+let hintT = 0, hintSlot = false;
+let idleT = 0, idle = false;
+let gen = 0;
+const NS = 'http://www.w3.org/2000/svg';
+const els = new Map();
+const busy = new Map();
+const lift = new Set();
+let fly = null;
+let leaving = 0;
+let hold = null;
+let shown = [];
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const KEEP = new Set(['gone', 'shake', 'blk', 'fly', 'in', 'hint']);
+const LS = (() => {
+  const mem = {};
+  return {
+    get(k) { if (k in mem) return mem[k]; let v = null; try { v = localStorage.getItem(k); } catch (e) {} return mem[k] = v; },
+    set(k, v) { mem[k] = String(v); try { localStorage.setItem(k, mem[k]); } catch (e) {} },
+  };
+})();
+const SAVE_KEY = 'tiles-save';
+const SND = (() => {
+  let ac = null, out = null, hiss = null, touched = false, on = LS.get('tiles-sound') !== 'off';
+  function wake(user) {
+    if (user) touched = true;
+    if (!on || !touched) return false;
+    if (!ac) {
+      const C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return false;
+      try { ac = new C(); } catch (e) { return false; }
+      out = ac.createGain(); out.gain.value = 1; out.connect(ac.destination);
+      hiss = ac.createBuffer(1, Math.round(ac.sampleRate * .06), ac.sampleRate);
+      const d = hiss.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (ac.state !== 'running') ac.resume().catch(() => {});
+    return true;
+  }
+  function tone(f, g, dur, at = 0) {
+    const t0 = ac.currentTime + at, o = ac.createOscillator(), v = ac.createGain();
+    o.frequency.value = f; v.gain.setValueAtTime(0, t0); v.gain.linearRampToValueAtTime(g, t0 + .003); v.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
+    o.connect(v).connect(out); o.start(t0); o.stop(t0 + dur + .02);
+  }
+  function tap(f, g, at = 0) {
+    const t0 = ac.currentTime + at, n = ac.createBufferSource(), b = ac.createBiquadFilter(), v = ac.createGain();
+    n.buffer = hiss; b.type = 'bandpass'; b.frequency.value = f; b.Q.value = 1.2; v.gain.setValueAtTime(g, t0); v.gain.exponentialRampToValueAtTime(.0001, t0 + .05);
+    n.connect(b).connect(v).connect(out); n.start(t0);
+  }
+  const ring = (f, g, at) => { tone(f, g, .5, at); tone(f * 2.76, g * .32, .22, at); tone(f * 5.4, g * .1, .09, at); };
+  const play = fn => { if (wake()) fn(); };
+  document.addEventListener('visibilitychange', () => { if (ac) (document.hidden ? ac.suspend() : ac.resume()).catch(() => {}); });
+  return {
+    wake, on: () => on, toggle: () => { on = !on; LS.set('tiles-sound', on ? 'on' : 'off'); if (on) play(() => tap(1900, .16)); },
+    pick: () => play(() => { tap(1900, .16); tone(640, .05, .06); }),
+    shelf: at => play(() => { tap(700, .3, at); tone(230, .2, .12, at); }),
+    no: () => play(() => tone(170, .16, .11)),
+    pair: at => play(() => { tap(2400, .1, at); ring(1319, .17, at); }),
+    done: () => play(() => [784, 988, 1319].forEach((f, i) => ring(f, .12, i * .13))),
+  };
+})();
+let look = LS.get('tiles-look') === 'spark' ? 'spark' : 'meet';
+const save = () => { if (game) LS.set(SAVE_KEY, JSON.stringify(P.pack(lvl, game))); };
+const frameCtx = () => ({ lvl, pos: game ? game.tiles : [], shelf: game ? game.shelf.length : 0, cap: game ? game.cap : 2 });
+const slotRect = i => ({ x: G.slots[i].x, y: G.slots[i].y, w: G.SW, h: G.SH });
+const quiet = fn => { stage.classList.add('still'); fn(); void stage.getBoundingClientRect(); stage.classList.remove('still'); };
+function sync() {
+  if (!game || !G) return;
+  if (!hold && ![...busy.values()].some(k => k >= 0)) shown = game.shelf.slice();
+  const want = [], state = [], d = dpr();
+  for (let id = 0; id < game.tiles.length; id++) {
+    if (fly && fly.id === id) continue;
+    const t = game.tiles[id];
+    let slot = -1, el = els.get(id);
+    if (busy.has(id)) slot = busy.get(id);
+    else if (game.shelf.includes(id)) { slot = shown.indexOf(id); if (slot < 0) slot = game.shelf.indexOf(id); }
+    else if (game.gone[id]) { if (el) { el.remove(); els.delete(id); } continue; }
+    if (!el) { el = document.createElementNS(NS, 'g'); el.dataset.id = id; el.dataset.z = t.z; el.style.setProperty('--da', dimA(t.z)); els.set(id, el); }
+    const T = slot >= 0 ? G.TS : G.T, p = slot >= 0 ? slotPos(G, slot) : tilePos(G, t), key = T + ' ' + t.face + ' ' + d;
+    el.setAttribute('transform', `translate(${p.x} ${p.y})`);
+    if (el.dataset.key !== key) { el.dataset.key = key; el.innerHTML = tileBody(T, t.face); }
+    if (slot >= 0) { if (el.parentNode !== $shelf) $shelf.appendChild(el); } else want.push(id);
+    state.push([el, tileCls(t.face) + (slot >= 0 || busy.has(id) || P.open(game, id) ? ' free' : ' lock') + (id === sel ? ' sel' : '')]);
+  }
+  drawOrder(game, want, id => +lift.has(id) + +(id === sel));
+  let node = $board.firstChild, moved = false;
+  for (const id of want) {
+    const el = els.get(id);
+    if (el === node) { node = node.nextSibling; continue; }
+    if (node && node.nextSibling === el) { $board.appendChild(node); node = el.nextSibling; moved = true; continue; }
+    if (el.parentNode) moved = true;
+    $board.insertBefore(el, node);
+  }
+  if (moved) void $board.getBoundingClientRect();
+  for (const [el, cls] of state) {
+    const keep = [...el.classList].filter(c => KEEP.has(c)).join(' '), all = keep ? cls + ' ' + keep : cls;
+    if (el.getAttribute('class') !== all) el.setAttribute('class', all);
+  }
+  marks();
+}
+function marks() {
+  if (!game) return;
+  const k = game.shelf.length;
+  $frame.querySelectorAll('rect.slot[data-cell]').forEach(r => {
+    const i = +r.dataset.cell;
+    r.classList.toggle('open', i >= k); r.classList.toggle('hint', hintSlot && i === k); r.classList.toggle('idle', idle && !hintSlot && i === k);
+  });
+  $frame.querySelectorAll('g.btn[data-act="undo"]').forEach(b => b.classList.toggle('dim', !game.prev));
+}
+const judged = s => (s.alive == null ? P.judge(s, limit) : s);
+const judgedAll = s => { const line = []; for (let p = s; p; p = p.prev) line.push(p); return line.reduceRight((prev, p) => judged({ ...p, prev }), null); };
+function clearHint() {
+  clearTimeout(hintT); hintT = 0;
+  for (const el of els.values()) el.classList.remove('hint');
+  if (hintSlot) { hintSlot = false; marks(); }
+}
+function showHint() {
+  clearHint();
+  if (!game || card) return;
+  const h = P.hint(game, limit), ids = h ? (h.move.t === 'pair' ? [h.move.a, h.move.b] : [h.move.a]) : [];
+  for (const id of ids) { const el = els.get(id); if (el) el.classList.add('hint'); }
+  hintSlot = h ? h.move.t === 'shelf' : !P.stuck(game) && !P.cleared(game);
+  if (hintSlot) marks();
+  if (ids.length || hintSlot) hintT = setTimeout(clearHint, 2000);
+}
+function poke() {
+  clearTimeout(idleT);
+  if (idle) { idle = false; marks(); }
+  idleT = setTimeout(() => {
+    if (!game || card || busy.size || leaving || fly || game.alive === 'dead' || P.cleared(game) || P.stuck(game) || P.pairs(game).length) return;
+    idle = true; marks();
+  }, 8000);
+}
+function closeCard() { if (card) { card = null; $card.innerHTML = ''; } }
+function drawCard(enter) {
+  const k = clamp(view.k || 1, 1, 1.5), q = scrimRect(), w = vw.w / k, h = vw.h / k, scr = { x: q.x / k, y: q.y / k, w: q.w / k, h: q.h / k };
+  $card.innerHTML = `<g transform="scale(${k})">${card === 'rules' ? howSVG(w, h, scr, enter) : card === 'settings' ? settingsSVG(w, h, scr, enter) : cardSVG(w, h, scr, card, game, lvl, enter)}</g>`;
+}
+function openCard(kind) { clearHint(); card = kind; sure = 0; drawCard(true); }
+function burst(el, T) {
+  const m = /translate\(([-\d.]+) ([-\d.]+)\)/.exec(el.getAttribute('transform'));
+  if (!m || calm.matches) return;
+  const R = T * .62, sp = sp4(0, -R, T * .13);
+  $fx.insertAdjacentHTML('beforeend', `<g class="burst" transform="translate(${r1(+m[1] + T / 2)} ${r1(+m[2] + TH(T) / 2)})"><circle class="bu-ring" r="${r1(R)}" stroke-width="${r1(T * .07)}"/>${Array.from({ length: 6 }, (_, i) => `<g transform="rotate(${i * 60 + 30})"><path class="bu-sp" d="${sp}"/></g>`).join('')}</g>`);
+  const b = $fx.lastElementChild;
+  setTimeout(() => b.remove(), 620);
+}
+const scrimRect = () => { const s = vw.s; return { x: r1(-(inset.l + vw.x) / s) - 1, y: r1(-(inset.t + vw.y) / s) - 1, w: r1(full.w / s) + 2, h: r1(full.h / s) + 2 }; };
+function settle() {
+  if (!game || card || busy.size || leaving || fly) return;
+  const kind = P.cleared(game) ? 'done' : P.stuck(game) ? 'stuck' : game.alive === 'dead' && !skipDead && P.retreat(game) > 0 ? 'dead' : null;
+  if (!kind) return;
+  if (kind === 'done') SND.done();
+  openCard(kind);
+}
+function select(id) {
+  const old = sel;
+  sel = id;
+  if (id != null) wake(id);
+  if (old != null && old !== id) { const g = gen; setTimeout(() => { if (g === gen && sel !== old && lift.delete(old)) sync(); }, 240); }
+  if (id != null) lift.add(id);
+  sync();
+}
+function nudge(id) {
+  const kick = (el, c) => { if (!el) return; el.classList.remove(c); void el.getBoundingClientRect(); el.classList.add(c); };
+  SND.no();
+  wake(id); kick(els.get(id), 'shake');
+  for (const b of P.blockers(game.tiles, game.gone, id)) { wake(b); kick(els.get(b), 'blk'); }
+}
+function meetAway(a, b, next) {
+  const T = G.T, box = (p, s) => ({ x: p.x + s * 1.13 / 2, y: p.y + (TH(s) + .13 * s) / 2, s });
+  const at = [a, b].map(id => { const k = shown.indexOf(id), i = k >= 0 ? k : game.shelf.indexOf(id); return { id, face: game.tiles[id].face, ...(i >= 0 ? box(slotPos(G, i), G.TS) : box(tilePos(G, game.tiles[id]), T)) }; }).sort((p, q) => p.x - q.x);
+  game = judged(next); sel = null; lift.delete(a); lift.delete(b);
+  const own = at.some(p => p.s !== T || shown.includes(p.id)) ? (hold = {}) : null;
+  save(); sync();
+  const half = T * 1.13 / 2, tall = (TH(T) + .13 * T) / 2, mx = clamp((at[0].x + at[1].x) / 2, half + T / 2 + 4, vw.w - half - T / 2 - 4), my = clamp((at[0].y + at[1].y) / 2, tall + 4, vw.h - tall - 4);
+  const to = [mx - T / 2, mx + T / 2], dist = Math.max(...at.map((p, i) => Math.hypot(p.x - to[i], p.y - my))), dm = Math.round(clamp(170 + dist * .5, 190, 340));
+  $fx.insertAdjacentHTML('beforeend', `<g class="leave" style="--dm:${dm}ms;--up:${r1(-.12 * T)}px">${at.map((p, i) => tileSVG(T, p.face, 'free', `transform="translate(${r1(to[i] - half)} ${r1(my - tall)})" style="--fx:${r1(p.x - to[i])}px;--fy:${r1(p.y - my)}px;--fs:${r1(p.s / T * 100) / 100}"`)).join('')}</g>`);
+  const el = $fx.lastElementChild, g = gen;
+  SND.pair(dm / 1000);
+  leaving++;
+  setTimeout(() => { el.remove(); if (g !== gen) return; leaving--; if (own && hold === own) { hold = null; closeUp(); } settle(); }, dm + 280);
+}
+function closeUp() {
+  const was = new Map(shown.map((id, i) => [id, i]));
+  sync();
+  if (calm.matches) return;
+  shown.forEach((id, i) => { const el = els.get(id), k = was.get(id); if (el && k != null && k !== i) el.firstChild.animate([{ transform: `translateX(${r1(G.slots[k].x - G.slots[i].x)}px)` }, { transform: 'none' }], { duration: 180, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' }); });
+}
+function vanish(a, b, next) {
+  if (look === 'meet' && !calm.matches) return meetAway(a, b, next);
+  SND.pair(0);
+  for (const id of [a, b]) busy.set(id, game.shelf.includes(id) ? (shown.indexOf(id) >= 0 ? shown.indexOf(id) : game.shelf.indexOf(id)) : -1);
+  game = judged(next); sel = null; lift.delete(a); lift.delete(b);
+  save();
+  wake(a); wake(b);
+  sync();
+  for (const id of [a, b]) { const el = els.get(id); if (el) { el.classList.add('gone'); burst(el, busy.get(id) >= 0 ? G.TS : G.T); } }
+  const g = gen;
+  setTimeout(() => { if (g !== gen) return; busy.delete(a); busy.delete(b); sync(); settle(); }, 300);
+}
+function ground() {
+  if (!fly) return;
+  const el = els.get(fly.id);
+  fly = null;
+  if (el) { el.classList.remove('fly'); el.dataset.key = ''; }
+}
+function tapTile(id) {
+  if (!game || card || busy.has(id) || (fly && fly.id === id) || !Number.isInteger(id) || !game.tiles[id]) return;
+  clearHint();
+  if (!P.open(game, id)) { if (!game.gone[id]) nudge(id); return; }
+  if (sel === id) return select(null);
+  if (sel != null && P.canPair(game, sel, id)) return vanish(sel, id, P.pair(game, sel, id));
+  SND.pick();
+  select(id);
+}
+function tapSlot(i) {
+  if (!game || card || !(i >= game.shelf.length || (hold && !game.shelf.includes(shown[i])))) return;
+  if (sel == null || game.shelf.includes(sel)) return SND.no();
+  clearHint();
+  const id = sel, next = P.shelve(game, id);
+  if (next === game) return;
+  let cut = !!fly;
+  ground();
+  for (const [k, slot] of busy) if (slot >= 0) { busy.delete(k); cut = true; }
+  if (hold) { hold = null; cut = true; }
+  if (cut) quiet(sync);
+  wake(id);
+  if (!next.shelf.includes(id)) return vanish(id, game.shelf.find(k => game.tiles[k].face === game.tiles[id].face), next);
+  const el = els.get(id), from = tilePos(G, game.tiles[id]), T = G.T, TS = G.TS;
+  SND.shelf(calm.matches ? 0 : .2);
+  game = judged(next); sel = null; lift.delete(id);
+  save();
+  const to = slotPos(G, game.shelf.indexOf(id)), f = fly = { id };
+  $shelf.appendChild(el);
+  el.setAttribute('class', tileCls(game.tiles[id].face) + ' free fly');
+  void el.getBoundingClientRect();
+  const c0 = { x: from.x + T * 1.13 / 2, y: from.y + (TH(T) + .13 * T) / 2 }, c1 = { x: to.x + TS * 1.13 / 2, y: to.y + (TH(TS) + .13 * TS) / 2 };
+  el.firstChild.style.transform = `translate(${r1(c1.x - c0.x)}px, ${r1(c1.y - c0.y)}px) scale(${r1(TS / T * 100) / 100})`;
+  sync();
+  const g = gen;
+  setTimeout(() => { if (fly === f) { ground(); quiet(sync); } if (g === gen) settle(); }, calm.matches ? 0 : 290);
+}
+function askRestart() {
+  const now = Date.now(), first = !sure;
+  if (!game.prev || (sure && now - sure > 700)) { sure = 0; return restart(); }
+  sure = now;
+  if (first) drawCard(false);
+}
+function act(name) {
+  if (name === 'rules' || name === 'settings') { if (!card) openCard(name); return; }
+  if (menuCard()) {
+    if (name !== 'restart') sure = 0;
+    if (name === 'close') { if (card === 'rules') LS.set('tiles-seen', 1); closeCard(); settle(); }
+    else if (name === 'sound') { SND.toggle(); drawCard(false); }
+    else if (name === 'look') { look = look === 'meet' ? 'spark' : 'meet'; LS.set('tiles-look', look); drawCard(false); }
+    else if (name === 'restart' && card === 'settings') askRestart();
+    return;
+  }
+  if (name === 'next') { if (card === 'done') newLevel(lvl + 1); return; }
+  if (!game || card === 'done') return;
+  if (name === 'goon') { if (card === 'dead') { skipDead = true; closeCard(); } return; }
+  if (name === 'back') {
+    if (card !== 'dead') return;
+    let s = game;
+    for (let k = P.retreat(game); k > 0; k--) s = s.prev;
+    skipDead = false;
+    return apply(s);
+  }
+  if (name === 'restart') return card ? askRestart() : restart();
+  if (name === 'more') {
+    if (game.cap > 2) return;
+    skipDead = false; game = judgedAll(P.widen(game));
+    save(); closeCard(); clearHint(); relayout(); settle();
+    return;
+  }
+  if (name === 'undo') { if (game.prev) { skipDead = false; apply(game.prev); } return; }
+  if (name === 'shuffle') {
+    if (!game.gone.includes(false)) return;
+    skipDead = false;
+    return apply(P.reshuffle(game, P.hashStr(lvl + ':' + game.shuffles)).state, true);
+  }
+  if (name === 'hint' && !card) showHint();
+}
+function apply(next, all) {
+  gen++; busy.clear(); leaving = 0; hold = null; $fx.innerHTML = ''; ground(); clearHint();
+  for (const el of els.values()) el.classList.remove('gone');
+  const had = new Set(els.keys());
+  game = judged(next);
+  save();
+  if (sel != null && !P.open(game, sel)) sel = null;
+  lift.clear();
+  if (sel != null) lift.add(sel);
+  closeCard();
+  quiet(sync);
+  popIn([...$board.children, ...$shelf.children].filter(el => (all && el.parentNode === $board) || !had.has(+el.dataset.id)));
+  settle();
+}
+function popIn(list) {
+  if (calm.matches || !list.length) return;
+  const step = Math.min(6, 240 / list.length);
+  list.forEach((el, i) => { el.style.setProperty('--d', Math.round(i * step) + 'ms'); el.classList.add('in'); });
+}
+const wake = id => { const el = els.get(id); if (el) el.classList.remove('in'); };
+const dealIn = () => popIn([...$board.children]);
+function begin(n, f, st) {
+  lvl = n; form = f; game = st || judged(P.start(P.dealLevel(n, f)));
+  gen++; sel = null; fly = null; busy.clear(); leaving = 0; hold = null; lift.clear(); shown = []; els.clear(); card = null; skipDead = false; hintSlot = false; clearTimeout(hintT);
+  $board.innerHTML = ''; $shelf.innerHTML = ''; $fx.innerHTML = ''; $card.innerHTML = '';
+  relayout();
+  dealIn();
+  poke();
+  save();
+  settle();
+}
+function newLevel(n) {
+  n = Number.isInteger(n) && n >= 1 ? n : 1;
+  measure();
+  begin(n, P.pickForm(vw.w, vw.h, P.hasTall(n), phone));
+}
+function restart() { begin(lvl, form); }
+stage.addEventListener('click', e => {
+  poke();
+  SND.wake(true);
+  if (menuCard() && e.target.closest('.scrim')) return act('close');
+  const tile = e.target.closest('.tile[data-id]');
+  if (tile) return tapTile(+tile.dataset.id);
+  const cell = e.target.closest('rect.slot[data-cell]');
+  if (cell) return tapSlot(+cell.dataset.cell);
+  const b = e.target.closest('g.btn[data-act], text[data-act]');
+  if (b) act(b.dataset.act);
+});
+stage.addEventListener('animationend', e => {
+  const el = e.target.closest && e.target.closest('.tile'), c = { shake: 'shake', blk: 'blk', 'deal-in': 'in' }[e.animationName];
+  if (el && c) el.classList.remove(c);
+});
+const SCROLL_KEYS = new Set([' ', 'Spacebar', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'Home', 'End']);
+addEventListener('keydown', e => {
+  if (SCROLL_KEYS.has(e.key) || e.key === 'Backspace') e.preventDefault();
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  SND.wake(true);
+  poke();
+  const k = e.key, enter = k === 'Enter' || k === ' ' || k === 'Spacebar';
+  const undoKey = e.code === 'KeyZ' || k === 'Backspace' || (!e.code && /^[zZяЯ]$/.test(k)), hintKey = e.code === 'KeyH' || (!e.code && /^[hHрР]$/.test(k));
+  if (menuCard()) { if (enter || k === 'Escape') act('close'); return; }
+  if (card) {
+    if (enter) act({ done: 'next', dead: 'back', stuck: game.prev ? 'undo' : 'shuffle' }[card]);
+    else if (k === 'Escape' && card === 'dead') act('goon');
+    else if (undoKey) act('undo');
+    return;
+  }
+  if (undoKey) act('undo'); else if (hintKey) act('hint');
+});
+function paint(w, h) {
+  const out = frameSVG(view, w, h, frameCtx());
+  G = out.G; shelfTile = G.TS;
+  stage.setAttribute('width', full.w); stage.setAttribute('height', full.h); stage.setAttribute('viewBox', `0 0 ${Math.max(1, full.w)} ${Math.max(1, full.h)}`);
+  const s = vw.s, ox = r1(inset.l + vw.x), oy = r1(inset.t + vw.y);
+  $bg.innerHTML = bgSVG(full.w, full.h, 0, r1(G.bg.c * s), r1(ox + G.bg.cx * s), r1(oy + G.bg.cy * s), G.bg.rx * s, G.bg.ry * s);
+  $safe.setAttribute('transform', `translate(${ox} ${oy})${s === 1 ? '' : ` scale(${s})`}`);
+  $frame.innerHTML = out.s;
+  sync();
+  if (card) drawCard(false);
+}
+const whole = v => (Number.isFinite(v) && v > 0 ? Math.floor(v) : 0);
+function measure() {
+  const vv = window.visualViewport, cs = getComputedStyle($('safe')), px = v => Math.max(0, parseFloat(v) || 0);
+  const zoomed = vv && vv.scale > 1.01;
+  full = { w: whole(vv && !zoomed ? vv.width : innerWidth), h: whole(vv && !zoomed ? vv.height : innerHeight) };
+  inset = { l: px(cs.paddingLeft), t: px(cs.paddingTop), r: px(cs.paddingRight), b: px(cs.paddingBottom) };
+  W = Math.max(0, full.w - inset.l - inset.r); H = Math.max(0, full.h - inset.t - inset.b);
+  vw = P.virtual(W, H, phone);
+}
+function relayout() {
+  measure();
+  view = P.fitShape(vw.w, vw.h, P.BOXES[form], phone, view ? { frame: view.frame, labels: view.labels } : null);
+  ground(); $fx.innerHTML = '';
+  quiet(() => paint(vw.w, vw.h));
+}
+addEventListener('resize', relayout);
+if (window.visualViewport) visualViewport.addEventListener('resize', relayout);
+addEventListener('orientationchange', () => { relayout(); setTimeout(relayout, 300); });
+addEventListener('gesturestart', e => e.preventDefault());
+stage.addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+function resume() {
+  let o = null;
+  try { o = JSON.parse(LS.get(SAVE_KEY)); } catch (e) {}
+  const back = P.unpack(o);
+  if (!back) return false;
+  let s = judged(P.start(P.dealLevel(back.lvl, back.state.form), back.state.cap));
+  for (const m of o.moves) s = judged(P.run(s, [m]));
+  begin(back.lvl, back.state.form, s);
+  return true;
+}
+const ask = +qs.get('level'), asked = Number.isSafeInteger(ask) && ask > 0;
+let was = null;
+try { was = JSON.parse(LS.get(SAVE_KEY)); } catch (e) {}
+if ((asked && !(was && was.lvl === ask)) || !resume() || (asked && card === 'done')) newLevel(asked ? ask : 1);
+if (asked) {
+  qs.delete('level');
+  try { history.replaceState(null, '', location.pathname + (String(qs) ? '?' + qs : '') + location.hash); } catch (e) {}
+}
+if (!card && !LS.get('tiles-seen')) openCard('rules');
+})();
+</script>
+<script>(function(){
+var cur='9e91f08';
+function check(){
+  fetch(location.pathname+'?build-check='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
+    var m=t.match(/name="tiles-build" content="(\w+)/);if(!m||m[1]===cur)return;
+    var key='tiles-reloaded-'+m[1];try{if(sessionStorage.getItem(key))return;sessionStorage.setItem(key,'1');}catch(e){return;}
+    fetch(location.href,{cache:'reload'}).catch(function(){}).then(function(){location.reload();});
+  }).catch(function(){});
+}
+check();document.addEventListener('visibilitychange',function(){if(!document.hidden)check();});
+})();</script>
+</body>
+</html>

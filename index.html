@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Узорелло — найди пару</title>
-<meta name="tiles-build" content="7ff95e2 2026-12-23T18:47:56Z">
+<meta name="tiles-build" content="0e27658 2026-12-23T23:12:20Z">
 <meta name="robots" content="noindex">
 <meta name="description" content="Спокойный пасьянс из расписных плиток. Пробная версия: откройте и играйте, устанавливать ничего не нужно.">
 <meta name="theme-color" content="#1F4034">
@@ -196,7 +196,94 @@ svg { display: block; }
 .card-seal-i { color: var(--pri-ink); }
 .card-g .slot { fill-opacity: 1; }
 .card-g .tile { pointer-events: none; }
+.dotsep { fill: var(--g-ink2); }
+.star { fill: none; stroke: var(--card-in); stroke-width: 1.6; stroke-linejoin: round; }
+.star.on { fill: var(--sel); stroke: var(--gl3); stroke-width: 1.2; }
+.card-g.enter .star.on { transform-box: fill-box; transform-origin: 50% 50%; animation: star-in 320ms var(--ease-out) calc(180ms + var(--i) * 90ms) backwards; }
+@keyframes star-in { from { transform: scale(.4); opacity: 0; } }
+.scr { position: fixed; inset: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; touch-action: pan-y; -webkit-overflow-scrolling: touch; background: radial-gradient(120% 60% at 50% 0, var(--g-glow), var(--g-bg) 70%) fixed var(--g-bg); color: var(--g-ink); font-family: var(--gf); font-size: 16px; line-height: 1.35; font-variant-numeric: tabular-nums; outline: none; -webkit-tap-highlight-color: transparent; animation: scr-in var(--dur-short) var(--ease-out) both; scrollbar-color: var(--chip-line) transparent; }
+.scr[hidden] { display: none; }
+@keyframes scr-in { from { opacity: 0; } }
+.scr h2, .scr h3, .scr p, .scr ol, .scr ul { margin: 0; padding: 0; list-style: none; }
+.scr button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
+.scr button:focus-visible, .scr summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.scr svg { display: block; }
+.scr-h { position: sticky; top: 0; z-index: 2; background: var(--g-bg); border-bottom: 1px solid var(--g-seam); padding: env(safe-area-inset-top, 0px) max(16px, env(safe-area-inset-right, 0px)) 0 max(12px, env(safe-area-inset-left, 0px)); }
+.scr-h > div { display: flex; align-items: center; gap: 12px; height: 60px; max-width: 760px; margin: 0 auto; }
+.scr-h h2 { font-size: 23px; line-height: 1.1; font-weight: 700; flex: 1; min-width: 0; }
+.scr .scr-b { width: 44px; height: 44px; border-radius: 50%; background: var(--chip); border: 1.2px solid var(--chip-line); color: var(--chip-ink); display: grid; place-items: center; flex: none; }
+.scr-b:active { transform: scale(.95); }
+.scr-sum { display: flex; align-items: center; gap: 6px; font-weight: 700; white-space: nowrap; }
+.scr-in { max-width: 760px; margin: 0 auto; padding: 18px max(16px, env(safe-area-inset-right, 0px)) calc(32px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.s-gold { color: var(--sel); }
+.sec { margin-top: 30px; }
+.sec:first-child { margin-top: 0; }
+.sec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.sec-h h3 { font-size: 19px; line-height: 1.2; font-weight: 700; }
+.sec-h h3 small { font-size: 15px; font-weight: 600; color: var(--g-ink2); margin-left: 6px; white-space: nowrap; }
+.sec-h > span { font-weight: 700; white-space: nowrap; display: flex; align-items: center; gap: 5px; }
+.dim-t { color: var(--g-ink2); font-size: 15px; }
+.way { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 12px; }
+.way li { display: grid; }
+.scr .nd { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 7px 7px 8px; border-radius: 12px; text-align: center; color: var(--btn-ink); }
+.nd.done { background: linear-gradient(135deg, var(--t-face), var(--t-face2)); box-shadow: inset 0 0 0 1px var(--t-edge), 0 3px 0 var(--t-slab2), 0 7px 0 var(--t-side2), 0 12px 10px -3px var(--t-shadow); transition: transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out); }
+.nd.done:active { transform: translateY(4px); box-shadow: inset 0 0 0 1px var(--t-edge), 0 1px 0 var(--t-slab2), 0 3px 0 var(--t-side2), 0 5px 6px -3px var(--t-shadow); }
+.nd.next { color: var(--g-ink2); border: 1.5px dashed var(--slot-line); padding: 6px 6px 7px; background: color-mix(in srgb, var(--slot) 45%, transparent); }
+.scr .nd.now { color: var(--g-ink); border: 2.5px solid var(--sel); padding: 5px 5px 6px; background: var(--slot); }
+.nd-t { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 20px; font-weight: 700; font-size: 16px; line-height: 20px; }
+.nd-p { width: 100%; height: 56px; display: flex; justify-content: center; align-items: center; gap: 4px; color: var(--gl2); margin: 2px 0 3px; }
+.nd-p svg { height: 100%; max-width: 100%; min-width: 0; flex: 0 1 auto; }
+.nd.hard .nd-p { color: var(--pri); }
+.nd.next .nd-p, .nd.now .nd-p { color: var(--chip-line); }
+.nd.next .nd-p { opacity: .6; }
+.nd-n { width: 100%; font-size: 14px; font-weight: 600; line-height: 18px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nd-b { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 18px; margin-top: 3px; font-size: 14px; font-weight: 700; line-height: 18px; }
+.nd .crown { color: var(--pri); } .nd.next .crown, .nd.now .crown { color: var(--sel); }
+.st3 { display: inline-flex; gap: 1px; }
+.st3 path { fill: none; stroke: var(--btn-line); stroke-width: 2; stroke-linejoin: round; }
+.st3 .on { fill: var(--sel); stroke: var(--gl3); stroke-width: 1.6; }
+.rank { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; align-items: center; background: var(--card); color: var(--card-ink); border-radius: 16px; padding: 18px; box-shadow: inset 0 0 0 1.5px var(--card-line), 0 5px 0 var(--card-edge); }
+.rank .med { grid-row: span 2; }
+.rank b { font-size: 23px; line-height: 1.15; }
+.rank span:not(.med) { color: var(--card-ink2); font-weight: 600; }
+.bar { grid-column: 1 / -1; height: 10px; border-radius: 5px; background: var(--card-well); margin-top: 10px; overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 5px; background: var(--pri); min-width: 10px; }
+.rank .to { grid-column: 1 / -1; font-size: 15px; margin-top: 4px; }
+.med { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--pri); color: var(--pri-ink); box-shadow: 0 3px 0 var(--pri-edge), inset 0 0 0 2px color-mix(in srgb, var(--pri-ink) 35%, transparent); }
+.med.off { background: none; box-shadow: none; border: 1.5px dashed var(--slot-line); color: var(--g-ink2); }
+.rows { display: grid; gap: 1px; }
+.rows li { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 9px 0; border-bottom: 1px solid color-mix(in srgb, var(--chip-line) 28%, transparent); }
+.rows li:last-child { border-bottom: 0; }
+.rows b { white-space: nowrap; }
+.seals { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 16px 8px; }
+.seals li { display: flex; flex-direction: column; align-items: center; gap: 7px; font-weight: 700; line-height: 1.15; text-align: center; }
+.seals small, .sg small { display: block; font-size: 14px; font-weight: 600; color: var(--g-ink2); }
+.scr .sub { font-size: 15px; font-weight: 600; color: var(--g-ink2); margin: 22px 0 12px; }
+.scr .sub:first-of-type { margin-top: 0; }
+.signs { display: grid; grid-template-columns: 1fr; gap: 14px 24px; }
+.sg { display: grid; grid-template-columns: 52px 1fr auto; gap: 14px; align-items: center; }
+.sg b { display: block; line-height: 1.25; }
+.sg small { line-height: 1.3; margin-top: 1px; }
+.sg em { font-style: normal; font-size: 14px; font-weight: 600; color: var(--g-ink2); white-space: nowrap; }
+.pan { display: flex; align-items: center; gap: 6px; }
+.pan svg { flex: 1 1 0; min-width: 0; max-width: 62px; height: auto; overflow: visible; }
+.top2 { display: grid; gap: 22px 32px; }
+.wide-b { min-height: 44px; padding: 0 16px !important; border-radius: 12px; background: var(--chip) !important; border: 1.2px solid var(--chip-line) !important; color: var(--chip-ink) !important; font-weight: 600 !important; margin-top: 14px; }
+.scr details { margin-top: 14px; }
+.scr summary { min-height: 44px; display: flex; align-items: center; gap: 8px; font-weight: 700; cursor: pointer; list-style: none; }
+.scr summary::-webkit-details-marker { display: none; }
+.scr summary svg { transition: transform var(--dur-short) var(--ease-out); }
+.scr details[open] summary svg { transform: rotate(90deg); }
+.rec { width: 100%; border-collapse: collapse; }
+.rec th { text-align: left; font-size: 14px; font-weight: 600; color: var(--g-ink2); padding: 4px 0 6px; }
+.rec td { padding: 8px 0; border-top: 1px solid color-mix(in srgb, var(--chip-line) 28%, transparent); }
+.rec th:nth-child(n+3), .rec td:nth-child(n+3) { text-align: right; }
+@media (max-width: 345px) { .way { gap: 16px 8px; } .scr .nd { padding-left: 4px; padding-right: 4px; } .scr .nd.next { padding: 6px 3px 7px; } .scr .nd.now { padding: 5px 2px 6px; } .nd-t, .nd-b { padding: 0 2px; } .st3 svg { width: 13px; height: 13px; } .scr-in { padding-left: 12px; padding-right: 12px; } }
+@media (min-width: 560px) { .way { grid-template-columns: repeat(5, minmax(0, 1fr)); } .signs, .top2 { grid-template-columns: 1fr 1fr; } }
+@media (hover: hover) { .nd.done:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--t-edge), 0 3px 0 var(--t-slab2), 0 9px 0 var(--t-side2), 0 16px 14px -3px var(--t-shadow); } .nd.done:hover:active { transform: translateY(4px); box-shadow: inset 0 0 0 1px var(--t-edge), 0 1px 0 var(--t-slab2), 0 3px 0 var(--t-side2), 0 5px 6px -3px var(--t-shadow); } }
 @media (prefers-reduced-motion: reduce) {
+  .scr, .card-g.enter .star.on { animation: none; }
+  .nd.done, .scr summary svg { transition: none; } .nd.done:hover, .nd.done:active { transform: none; }
   .ti, .fly .ti, .b-in { transition-duration: 0.01ms; }
   .sel .ti, .tile.free:not(.sel):hover .ti, .btn[data-act]:active .b-in { transform: none; }
   .gone .ti { animation-name: gone-still; }
@@ -211,6 +298,7 @@ svg { display: block; }
 </head>
 <body>
 <svg id="stage" class="stage" role="application" aria-label="Узорелло — найди пару"></svg>
+<div id="scr" class="scr" role="dialog" aria-modal="true" aria-labelledby="scr-t" tabindex="-1" hidden></div>
 <div id="safe"></div>
 <div id="live" class="sr" aria-live="polite"></div>
 <script>
@@ -262,14 +350,16 @@ const PURE = (() => {
     }
     return null;
   };
-  const start = (d, cap = 2) => ({form: d.form, tiles: d.tiles, gone: d.tiles.map(() => false), shelf: [], cap, shelved: 0, shuffles: 0, alive: null, prev: null});
+  const start = (d, cap = 2) => ({form: d.form, tiles: d.tiles, gone: d.tiles.map(() => false), shelf: [], cap, shelved: 0, shuffles: 0, fam: null, run: 0, ser: 0, most: 0, cut: 0, alive: null, prev: null});
   const has = (s, id) => Number.isInteger(id) && id >= 0 && id < s.tiles.length;
   const open = (s, id) => has(s, id) && (s.shelf.includes(id) || free(s.tiles, s.gone, id));
   const canPair = (s, a, b) => a !== b && open(s, a) && open(s, b) && s.tiles[a].face === s.tiles[b].face;
+  const FAMILY = [0, 3, 0, 2, 2, 5, 5, 5, 0, 1, 0, 4, 5, 5, 2, 5, 4, 1, 3, 5, 4, 0, 2, 0, 1, 3, 2, 1, 1, 1, 1, 3, 4, 4, 3, 0, 4, 5, 2, 4, 2, 3, 3];
+  const snap = s => (s.fam == null && s.cut ? s : {...s, fam: null, run: 0, cut: 1});
   const pair = (s, a, b) => {
     if (!canPair(s, a, b)) return s;
-    const gone = s.gone.slice(); gone[a] = gone[b] = true;
-    return {...s, gone, shelf: s.shelf.filter(i => i !== a && i !== b), alive: null, prev: s};
+    const gone = s.gone.slice(), fam = FAMILY[s.tiles[a].face], same = s.fam != null && fam === s.fam, len = same ? s.run + 1 : 1; gone[a] = gone[b] = true;
+    return {...s, gone, shelf: s.shelf.filter(i => i !== a && i !== b), fam, face: s.tiles[a].face, run: len, ser: s.ser + same, most: Math.max(s.most, len), cut: 0, alive: null, prev: s};
   };
   const shelve = (s, a) => {
     if (!has(s, a) || s.shelf.includes(a) || !free(s.tiles, s.gone, a)) return s;
@@ -277,9 +367,9 @@ const PURE = (() => {
     if (twin !== undefined) return pair(s, a, twin);
     if (s.shelf.length >= s.cap) return s;
     const gone = s.gone.slice(); gone[a] = true;
-    return {...s, gone, shelf: [...s.shelf, a], shelved: s.shelved + 1, alive: null, prev: s};
+    return {...s, gone, shelf: [...s.shelf, a], shelved: s.shelved + 1, fam: null, run: 0, cut: 0, alive: null, prev: s};
   };
-  const undo = s => s.prev || s;
+  const undo = s => (s.prev ? (s.cut ? snap(s.prev) : s.prev) : s);
   const widen = (s, cap = 3) => {
     if (s.cap >= cap) return s;
     const line = [];
@@ -316,7 +406,7 @@ const PURE = (() => {
     }
     return {faces, plan};
   };
-  const refaced = (s, faces) => ({...s, tiles: s.tiles.map((t, i) => (t.face === faces[i] ? t : {...t, face: faces[i]})), shuffles: s.shuffles + 1, alive: null, prev: s});
+  const refaced = (s, faces) => ({...s, tiles: s.tiles.map((t, i) => (t.face === faces[i] ? t : {...t, face: faces[i]})), shuffles: s.shuffles + 1, cut: 0, alive: null, prev: s});
   const reshuffle = (s, seed) => {
     let res = null;
     for (let k = 0; k < 20 && !res; k++) res = replan(s, rng(seed + k), false);
@@ -335,6 +425,7 @@ const PURE = (() => {
   };
   const step = (s, m) => {
     if (!m || typeof m !== 'object') return null;
+    if (m.x) s = snap(s);
     if (m.t === 'shuffle') return applyFaces(s, m.faces);
     const next = m.t === 'pair' ? pair(s, m.a, m.b) : m.t === 'shelf' ? shelve(s, m.a) : s;
     return next === s ? null : next;
@@ -646,6 +737,9 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
       how5T: 'Третье место полки', how5: 'Ещё одно место до конца расклада. Бесплатно. Само расширение полки не влияет на отметку «Без полки и перемешивания».',
       how6T: 'Перемешивание', how6: 'Изменится расположение рисунков на поле. Плитки на полке останутся. Ход можно отменить.',
       how7T: 'Плитка под плиткой', how7: 'Если верхняя плитка накрывает такую же, лучше снять верхнюю сейчас.',
+      againT: 'Повтор', goAgain: 'Продолжить повтор', noHelp: 'Без помощи',
+      how5v: 'Ещё одно место до конца расклада. Бесплатно. Само расширение полки очков не отнимает.',
+      how8T: 'Звёзды и счёт', how8: 'Пара даёт 10 очков. Пары одной краски подряд — это серия, за каждую ещё 10. Есть бонусы за быструю игру и за игру без помощи: без подсказок, полки и перемешивания.',
       tryIt: 'Попробовать на примере', toGame: 'Вернуться в игру', sample: 'Пример', page: '{n} из {of}', pageBack: 'Предыдущая страница', pageNext: 'Следующая страница',
       first: 'Нажмите на две одинаковые светлые плитки. Для победы очистите поле и полку.', top: 'Сначала уберите плитки сверху', side: 'Освободите левый или правый край',
       other: 'Теперь выбрана другая плитка. Найдите такую же.', shelfAny: 'Отложите светлую плитку, чтобы освободить место', put: 'Полка помогает открыть закрытые плитки.', putDay: 'За победу с полкой вы тоже получите узор дня.',
@@ -656,18 +750,25 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
       openDay: 'Открыть расклад дня', contDay: 'Продолжить расклад дня', againDay: 'Повторить расклад дня', gift: 'Забрать узор', seePanno: 'Посмотреть панно', edgeOff: 'Украсить край стола', edgeOn: 'Вернуть прежний край', edgeTip: 'Панно собрано. Теперь им можно украсить край стола.',
       pannoNote: 'Панно хранится только в этом браузере. После очистки его данных панно не вернуть.', pannoBad: 'Запись панно повреждена. Показано всё, что удалось прочитать.', saveErrP: 'Не получилось сохранить панно. Нажмите сюда, чтобы повторить.', saveErrS: 'Не получилось сохранить печать мастера. Нажмите сюда, чтобы повторить.', slotFirst: 'Сначала выберите светлую плитку', dayNoDeal: 'Расклад дня не открылся. Обычная игра на месте.',
       soundOn: 'Звук: включён', soundOff: 'Звук: выключен', pairMeet: 'Пара уходит: вместе', pairSpark: 'Пара уходит: с искрами', again: 'Начать расклад заново', againPart: 'Начать поле заново', againAll: 'Начать с первого поля', sureFirst: 'Точно? Начнёте с поля 1', cut: 'Остальные поля расклада не прочитались. Доиграйте это поле.', sure: 'Точно? Ходы пропадут', close: 'Готово', game: 'Узорелло — найди пару', trial: 'Пробная версия',
+      path: 'Путь', menu: 'Меню', awards: 'Награды', timeOn: 'Время в партии: видно', timeOff: 'Время в партии: скрыто', repeat: 'Повторить', saveErrR: 'Не получилось сохранить рекорд. Нажмите сюда, чтобы повторить.',
+      hardTwo: 'Трудный расклад. На полке только два места', hardOne: 'Испытание. На полке одно место', series: 'Пары одной краски подряд — это серия. За каждую +10 очков',
+      noHint: 'Без подсказок', noShelf: 'Без полки', noMix: 'Без перемешивания', total: 'Счёт', to2: 'До второй звезды', to3: 'До третьей звезды', kHard: 'Трудный расклад ×1,5', kTrial: 'Испытание ×2',
+      free: 'Свободные расклады', now: 'Играете сейчас', nowShort: 'Сейчас', later: 'Ещё не открыт', starsT: 'Звёзды', sealsT: 'Печати мастера', marksT: 'Знаки', recsT: 'Рекорды', noRecs: 'Рекорды появятся после первой победы.', noRec: 'рекорда нет', fastT: 'Самые быстрые, по времени на пару', richT: 'Лучший счёт', allRecs: 'Все расклады', timeT: 'Время', record: 'рекорд', trialT: 'Испытание', firstPiece: 'Первый узор панно',
       copyLog: 'Скопировать журнал', copied: 'Журнал скопирован', board: 'Поле', slotFree: 'Свободное место полки', slotPut: 'Отложить выбранную плитку сюда'},
     en: {deal: 'No. {n} · {name}', dealShort: 'No. {n}', undo: 'Undo', hint: 'Hint', shuffle: 'Shuffle', restart: 'Restart', shelf: 'Shelf', more: 'Extra slot',
       rules: 'Rules', settings: 'Settings', panno: 'My panel', stuck: 'No moves left', stuckUndo: 'Undo move', stuckWhy: 'The shelf is full and no light tiles match.',
       dead: 'This path is a dead end. Go back {n} {moves}?', deadEnd: 'This path is a dead end. Shuffle the board or start over.', backN: 'Go back {n} {moves}', deadMore: 'Two shelf slots are no longer enough. The third slot will help you go on.', back: 'Go back', goOn: 'Keep playing',
       done: 'Deal cleared', hard: 'Hard deal', hardStart: 'Hard deal. Win it to earn the master seal', hardNext: 'The next deal is hard', master: 'Master seal', clean: 'No shelf, no shuffles', shelfWin: 'You emptied the shelf and matched every pair.', next: 'Next',
-      how: 'How to play', how1T: 'How to win', how1: 'Match pairs of identical light tiles. You win when the board and the shelf are empty. Some deals have two or three boards. There is no timer and no move limit.',
+      how: 'How to play', how1T: 'How to win', how1: 'Match pairs of identical light tiles. You win when the board and the shelf are empty. Some deals have two or three boards. There is no time limit and no move limit.',
       how2T: 'Why a tile is dark', how2: 'Check for a tile on top. Then look left and right. Freeing one of those sides is enough.',
       how3T: 'How to use the shelf', how3: 'Select a light tile and tap an empty shelf slot. When you find its match, tap both. The pair leaves and the slot is free again.',
       how4T: 'The shelf and winning', how4: 'The shelf helps you open blocked tiles. You still earn the tile of the day if you use the shelf.',
       how5T: 'The third shelf slot', how5: 'One more slot until the end of this deal. It is free. Opening it does not affect the “No shelf, no shuffles” mark.',
       how6T: 'Shuffling', how6: 'The pictures on the board will change places. Tiles on the shelf stay. You can undo it.',
       how7T: 'A tile under a tile', how7: 'If the top tile covers a matching one, it is better to remove the top one now.',
+      againT: 'Replay', goAgain: 'Continue the replay', noHelp: 'No help used',
+      how5v: 'One more slot until the end of this deal. It is free. Opening it does not cost you any points.',
+      how8T: 'Stars and score', how8: 'A pair gives 10 points. Pairs of one colour in a row make a series, 10 more for each. There are bonuses for a quick win and for playing without help: no hints, shelf or shuffles.',
       tryIt: 'Try it on an example', toGame: 'Back to the game', sample: 'Example', page: '{n} of {of}', pageBack: 'Previous page', pageNext: 'Next page',
       first: 'Tap two matching light tiles. To win, clear the board and the shelf.', top: 'Remove the tiles on top first', side: 'Free the left or the right side',
       other: 'Another tile is selected now. Find its match.', shelfAny: 'Put a light tile on the shelf to make room', put: 'The shelf helps you open blocked tiles.', putDay: 'You still earn the tile of the day if you use the shelf.',
@@ -678,6 +779,10 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
       openDay: 'Open the daily deal', contDay: 'Continue the daily deal', againDay: 'Replay the daily deal', gift: 'Collect the tile', seePanno: 'See the panel', edgeOff: 'Decorate the table edge', edgeOn: 'Plain table edge', edgeTip: 'Panel complete. You can decorate the table edge with its pattern.',
       pannoNote: 'The panel is stored only in this browser. Clearing its data removes the panel for good.', pannoBad: 'The panel record is damaged. This is everything we could read.', saveErrP: 'The panel was not saved. Tap here to try again.', saveErrS: 'The master seal was not saved. Tap here to try again.', slotFirst: 'Select a light tile first', dayNoDeal: 'The daily deal did not open. Your regular game is safe.',
       soundOn: 'Sound: on', soundOff: 'Sound: off', pairMeet: 'Pairs leave: together', pairSpark: 'Pairs leave: with sparks', again: 'Restart this deal', againPart: 'Restart this board', againAll: 'Start from board 1', sureFirst: 'Sure? Back to board 1', cut: 'The other boards could not be read. You can finish this one.', sure: 'Sure? Moves will be lost', close: 'Done', game: 'Uzorello: Tile Pairs', trial: 'Test version',
+      path: 'Path', menu: 'Menu', awards: 'Awards', timeOn: 'In-game time: shown', timeOff: 'In-game time: hidden', repeat: 'Replay', saveErrR: 'The record was not saved. Tap here to try again.',
+      hardTwo: 'Hard deal. The shelf has only two slots', hardOne: 'Trial. The shelf has one slot', series: 'Pairs of one colour in a row make a series: +10 points each',
+      noHint: 'No hints', noShelf: 'No shelf', noMix: 'No shuffles', total: 'Score', to2: 'To the second star', to3: 'To the third star', kHard: 'Hard deal ×1.5', kTrial: 'Trial ×2',
+      free: 'Free deals', now: 'Playing now', nowShort: 'Now', later: 'Not open yet', starsT: 'Stars', sealsT: 'Master seals', marksT: 'Badges', recsT: 'Records', noRecs: 'Records will appear after your first win.', noRec: 'no record', fastT: 'Fastest, by time per pair', richT: 'Best score', allRecs: 'All deals', timeT: 'Time', record: 'record', trialT: 'Trial', firstPiece: 'First panel tile',
       copyLog: 'Copy the log', copied: 'Log copied', board: 'Board', slotFree: 'Empty shelf slot', slotPut: 'Put the selected tile here'},
   };
   const WORDS = {
@@ -697,6 +802,17 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
       ['mushroom', 'mushrooms'], ['anchor', 'anchors'], ['windmill', 'windmills'], ['wheat ear', 'wheat ears'], ['acorn', 'acorns'], ['owl', 'owls'], ['horse', 'horses'], ['samovar', 'samovars'], ['nesting doll', 'nesting dolls'], ['mitten', 'mittens'], ['candle', 'candles'], ['clover', 'clovers'],
       ['balalaika', 'balalaikas'], ['snowflake', 'snowflakes'], ['cat', 'cats'], ['boot', 'boots'], ['swan', 'swans'], ['clock', 'clocks'], ['scissors tile', 'scissors tiles']],
   };
+  const FAM = {ru: ['Сад', 'Лес и поле', 'Двор и река', 'Печь и стол', 'Праздник', 'Небо и узоры'], en: ['Garden', 'Forest and field', 'Yard and river', 'Stove and table', 'Festive', 'Sky and patterns']};
+  const RANK = {ru: ['Ученик', 'Подмастерье', 'Гончар', 'Узорщик', 'Мастер', 'Старший мастер'], en: ['Learner', 'Apprentice', 'Potter', 'Pattern maker', 'Master', 'Senior master']};
+  const MARK = {
+    ru: {first: ['Первая победа', 'Первый разобранный расклад'], clean: ['Чистая работа', 'Победа без полки и перемешивания'], own: ['Своим умом', 'Десять раскладов без подсказок'], five: ['Пять в ряд', 'Серия из пяти пар одной краски'], three: ['Три звезды', 'Три звезды за расклад, начиная с №3'],
+      seals: ['Десять печатей', 'Десять печатей мастера'], fast: ['Быстрая рука', 'Расклад на пятую часть быстрее нормы'], week: ['Неделя у печи', 'Расклад дня в семь разных дней'], panno: ['Панно собрано', 'Все семь узоров панно'],
+      chapOwn: ['Глава своим умом', 'Целая глава без подсказок'], chapStars: ['Все звёзды главы', 'Три звезды за каждый расклад главы'], way: ['Весь путь', 'Победа в раскладе №60']},
+    en: {first: ['First win', 'Your first cleared deal'], clean: ['Clean work', 'A win without the shelf or shuffles'], own: ['On your own', 'Ten deals without hints'], five: ['Five in a row', 'A series of five pairs of one colour'], three: ['Three stars', 'Three stars for any deal from No. 3'],
+      seals: ['Ten seals', 'Ten master seals'], fast: ['Quick hand', 'A deal one fifth faster than par'], week: ['A week by the stove', 'Daily deals on seven different days'], panno: ['Panel complete', 'All seven panel tiles'],
+      chapOwn: ['A chapter on your own', 'A whole chapter without hints'], chapStars: ['Every star of a chapter', 'Three stars for each deal of a chapter'], way: ['The whole path', 'A win in deal No. 60']},
+  };
+  const num = (n, sep) => String(n).replace(/\B(?=(\d{3})+$)/g, sep);
   const SAY = (() => {
     const up = v => v[0].toUpperCase() + v.slice(1), low = v => v[0].toLowerCase() + v.slice(1);
     const R = WORDS.ru, E = WORDS.en, g = (a, m, f, n, p) => ({m, f, n, p})[R[a][4]];
@@ -709,6 +825,11 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
     return {
       ru: {
         partOf: ({i, of}) => 'Поле ' + i + ' из ' + of, part: ({i, of, n}) => 'Поле ' + i + ' из ' + of + ' · ' + n + ' ' + pairsRu(n), partDone: ({i, of}) => 'Поле ' + (i - 1) + ' разобрано. Поле ' + i + ' из ' + of, allParts: ({of}) => (of === 2 ? 'Разобраны оба поля' : 'Разобраны все три поля'),
+        pairs: ({n}) => n + ' ' + pairsRu(n), pts: ({n}) => num(n, ' ') + ' ' + plural(n, ['очко', 'очка', 'очков']), num: ({n}) => num(n, ' '),
+        of: ({n, of}) => n + ' из ' + of, opens: ({n}) => 'Откроется после расклада №' + n, toRank: ({r, n}) => 'До звания «' + RANK.ru[r] + '» ' + num(n, ' ') + ' ' + plural(n, ['очко', 'очка', 'очков']),
+        fields: ({n}) => n + ' ' + plural(n, ['поле', 'поля', 'полей']), newRank: ({r}) => 'Новое звание: ' + RANK.ru[r], newMark: ({k}) => 'Знак «' + MARK.ru[k][0] + '»', newMarks: ({n}) => 'Новых знаков: ' + n, newAwards: ({n}) => 'Новых наград: ' + n, rank: ({r}) => RANK.ru[r], mark: ({k}) => MARK.ru[k][0], markHow: ({k}) => MARK.ru[k][1],
+        fam: ({f}) => FAM.ru[f], stat: ({n, f, k}) => 'Счёт ' + n + (f == null ? '' : '. ' + FAM.ru[f] + (k > 1 ? ', серия ' + k : '')), chap: ({i}) => 'Глава ' + (i + 1), stars: ({n}) => plural(n, ['звезда', 'звезды', 'звёзд']).replace(/^/, n + ' ') + ' из 3',
+        lnPairs: ({n}) => 'Пары ' + n + ' × 10', lnSeries: ({n}) => 'Пары в серии ' + n + ' × 10', lnPace: ({a, b}) => 'Время ' + a + ' при норме ' + b, perPair: ({n}) => n.toFixed(1).replace('.', ',') + ' с', time: ({a}) => 'Время ' + a, timeNorm: ({a, b}) => 'Время ' + a + ' при норме ' + b, best: ({n, a}) => 'Рекорд ' + num(n, ' ') + ', лучшее время ' + a, beat: ({n}) => 'Новый рекорд, было ' + num(n, ' '), beatT: ({a}) => 'Новое лучшее время, было ' + a, score: ({n}) => 'Счёт ' + num(n, ' '),
         left: ({n}) => (plural(n, ['a', 'b', 'c']) === 'a' ? 'Осталась ' : 'Осталось ') + n + ' ' + pairsRu(n), toDeal: ({n}) => 'К раскладу №' + n, have: ({n}) => 'Собрано ' + n + ' из 7', ratio: ({n}) => n + ' из 7',
         shelf: ({a, at, b}) => 'Отложите ' + place(a, at) + ' на полку. ' + (b == null ? 'Откроется новая пара.' : g(b, 'Откроется второй ', 'Откроется вторая ', 'Откроется второе ', 'Откроются вторые ') + R[b][0] + '.'),
         take: ({a}) => 'Теперь снимите ' + R[a][3], back: ({a}) => 'Нажмите на ' + R[a][1] + ' на полке и ' + g(a, 'такой же', 'такую же', 'такое же', 'такие же') + ' на поле',
@@ -721,6 +842,11 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
       },
       en: {
         partOf: ({i, of}) => 'Board ' + i + ' of ' + of, part: ({i, of, n}) => 'Board ' + i + ' of ' + of + ' · ' + n + (n === 1 ? ' pair' : ' pairs'), partDone: ({i, of}) => 'Board ' + (i - 1) + ' cleared. Board ' + i + ' of ' + of, allParts: ({of}) => (of === 2 ? 'Both boards cleared' : 'All three boards cleared'),
+        pairs: ({n}) => n + (n === 1 ? ' pair' : ' pairs'), pts: ({n}) => num(n, ',') + (n === 1 ? ' point' : ' points'), num: ({n}) => num(n, ','),
+        of: ({n, of}) => n + ' of ' + of, opens: ({n}) => 'Opens after deal No. ' + n, toRank: ({r, n}) => num(n, ',') + ' points to “' + RANK.en[r] + '”',
+        fields: ({n}) => n + (n === 1 ? ' board' : ' boards'), newRank: ({r}) => 'New rank: ' + RANK.en[r], newMark: ({k}) => 'Badge “' + MARK.en[k][0] + '”', newMarks: ({n}) => 'New badges: ' + n, newAwards: ({n}) => 'New awards: ' + n, rank: ({r}) => RANK.en[r], mark: ({k}) => MARK.en[k][0], markHow: ({k}) => MARK.en[k][1],
+        fam: ({f}) => FAM.en[f], stat: ({n, f, k}) => 'Score ' + n + (f == null ? '' : '. ' + FAM.en[f] + (k > 1 ? ', series ' + k : '')), chap: ({i}) => 'Chapter ' + (i + 1), stars: ({n}) => n + (n === 1 ? ' star' : ' stars') + ' of 3',
+        lnPairs: ({n}) => 'Pairs ' + n + ' × 10', lnSeries: ({n}) => 'Series pairs ' + n + ' × 10', lnPace: ({a, b}) => 'Time ' + a + ', par ' + b, perPair: ({n}) => n.toFixed(1) + ' s', time: ({a}) => 'Time ' + a, timeNorm: ({a, b}) => 'Time ' + a + ', par ' + b, best: ({n, a}) => 'Record ' + num(n, ',') + ', best time ' + a, beat: ({n}) => 'New record, was ' + num(n, ','), beatT: ({a}) => 'New best time, was ' + a, score: ({n}) => 'Score ' + num(n, ','),
         left: ({n}) => n + (n === 1 ? ' pair left' : ' pairs left'), toDeal: ({n}) => 'Back to No. ' + n, have: ({n}) => n + ' of 7 collected', ratio: ({n}) => n + ' of 7',
         shelf: ({a, at, b}) => 'Put the ' + spot(at) + E[a][0] + ' on the shelf. ' + (b == null ? 'A new pair will open.' : 'A second ' + E[b][0] + ' will open.'),
         take: ({a}) => 'Now remove the two ' + E[a][1], back: ({a}) => 'Tap the ' + E[a][0] + ' on the shelf and the matching one on the board',
@@ -844,6 +970,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
     const out = [];
     for (let p = s; p.prev; p = p.prev) {
       const q = p.prev;
+      if (out.length && p.cut) out[out.length - 1].x = 1;
       if (p.shuffles !== q.shuffles) out.push({t: 'shuffle', faces: p.tiles.map(t => t.face)});
       else if (p.shelf.length > q.shelf.length) out.push({t: 'shelf', a: p.shelf[p.shelf.length - 1]});
       else {
@@ -852,6 +979,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
         for (const i of q.shelf) if (!p.shelf.includes(i)) ids.push(i);
         out.push({t: 'pair', a: ids[0], b: ids[1]});
       }
+      if (!q.prev && q.cut) out[out.length - 1].x = 1;
     }
     return out.reverse();
   };
@@ -871,8 +999,109 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
     if (!d) throw new Error('уровень ' + n + ': расклад не раздаётся');
     return d;
   };
-  const MAP_V = 2, FIRST = 8;
+  const MAP_V = 3;
   const MAP = [
+    [0,0,[["base",[[2,9,13]]]]],
+    [0,0,[["base",[[3,12,11]]]]],
+    [1,0,[["tall",[[4,15,6]]],["base",[[4,15,26]]]]],
+    [1,0,[["tall",[[5,17,26]]],["base",[[5,17,6]]]]],
+    [0,0,[["tall",[[7,15,15]]],["base",[[7,15,10]]]]],
+    [1,0,[["tall",[[9,18,22]]],["base",[[9,18,31]]]]],
+    [1,0,[["tall",[[11,19,16]]],["base",[[11,19,2]]]]],
+    [2,1,[["tall",[[10,18,21]]],["base",[[10,18,33]]]]],
+    [0,0,[["tall",[[8,15,18]]],["base",[[8,15,22]]]]],
+    [1,0,[["base",[[2,9,15],[6,12,25]]]]],
+    [1,0,[["tall",[[9,18,13]]],["base",[[9,18,8]]]]],
+    [1,0,[["tall",[[12,20,10]]],["base",[[12,20,15]]]]],
+    [2,1,[["tall",[[13,21,31]]],["base",[[13,21,33]]]]],
+    [0,0,[["tall",[[10,18,33]]],["base",[[10,18,30]]]]],
+    [1,0,[["tall",[[14,24,42]]],["base",[[6,12,41],[3,12,45]]]]],
+    [1,0,[["base",[[2,9,32],[9,18,38]]]]],
+    [1,0,[["tall",[[15,27,85]]],["base",[[7,15,115],[6,12,87]]]]],
+    [2,1,[["tall",[[14,24,5]]],["base",[[2,9,31],[8,15,33]]]]],
+    [0,0,[["tall",[[11,19,14]]],["base",[[11,19,6]]]]],
+    [1,0,[["base",[[7,15,18],[3,12,35]]]]],
+    [1,0,[["tall",[[14,24,34]]],["base",[[2,9,5],[8,15,16]]]]],
+    [1,0,[["tall",[[4,15,21],[6,12,17]]],["base",[[4,15,18],[6,12,15]]]]],
+    [2,1,[["tall",[[15,27,34]]],["base",[[2,9,37],[10,18,4]]]]],
+    [0,0,[["base",[[8,15,14],[3,12,15]]]]],
+    [1,0,[["tall",[[14,24,2]]],["base",[[7,15,11],[2,9,10]]]]],
+    [1,0,[["tall",[[15,27,12]]],["base",[[6,12,2],[4,15,6]]]]],
+    [1,0,[["base",[[2,9,4],[5,17,29]]]]],
+    [2,1,[["tall",[[15,27,20]]],["base",[[6,12,19],[7,15,28]]]],[2,2]],
+    [0,0,[["base",[[3,12,1],[8,15,24]]]]],
+    [1,0,[["tall",[[16,20,40]]],["base",[[10,12,19],[6,8,11]]]]],
+    [1,0,[["base",[[2,6,7],[13,14,17]]]]],
+    [1,0,[["tall",[[15,18,18]]],["base",[[7,10,24],[6,8,22]]]]],
+    [2,1,[["tall",[[16,30,29]]],["base",[[4,15,36],[8,15,18]]]],[2,2]],
+    [0,0,[["tall",[[14,24,28]]],["base",[[3,12,2],[6,12,10]]]]],
+    [1,0,[["tall",[[17,22,26]]],["base",[[7,10,9],[10,12,1]]]]],
+    [1,0,[["tall",[[6,8,8],[13,14,17]]],["base",[[6,8,27],[13,14,24]]]]],
+    [1,0,[["tall",[[16,20,109]]],["base",[[4,10,101],[7,10,83]]]]],
+    [3,1,[["tall",[[17,33,17]]],["base",[[8,15,34],[10,18,8]]]],[2,2]],
+    [0,0,[["base",[[3,12,3],[9,18,20]]]]],
+    [1,0,[["tall",[[17,22,10]]],["base",[[10,12,7],[7,10,16]]]]],
+    [1,0,[["tall",[[5,11,2],[4,10,12]]],["base",[[5,11,7],[4,10,38]]]]],
+    [1,0,[["tall",[[16,20,19]]],["base",[[7,10,20],[8,10,14]]]]],
+    [2,1,[["tall",[[17,22,30]]],["base",[[6,8,35],[13,14,3]]]],[2,2]],
+    [0,0,[["tall",[[15,27,2]]],["base",[[2,9,8],[10,18,12]]]]],
+    [1,0,[["tall",[[19,24,21]]],["base",[[5,11,22],[11,12,22]]]]],
+    [1,0,[["tall",[[7,10,36],[12,13,31]]],["base",[[7,10,4],[12,13,37]]]]],
+    [1,0,[["tall",[[19,24,13]]],["base",[[5,11,9],[11,12,31]]]]],
+    [3,1,[["base",[[2,6,17],[6,8,6],[4,10,15]]]],[1,1]],
+    [0,0,[["tall",[[16,30,1]]],["base",[[3,12,4],[10,18,31]]]]],
+    [1,0,[["tall",[[19,24,31]]],["base",[[5,11,27],[11,12,5]]]]],
+    [1,0,[["base",[[3,8,26],[12,13,26]]]]],
+    [1,0,[["tall",[[16,20,39]]],["base",[[7,10,2],[8,10,36]]]]],
+    [2,1,[["tall",[[18,24,11]]],["base",[[5,11,11],[11,12,34]]]],[2,2]],
+    [0,0,[["base",[[13,21,15],[2,9,27]]]]],
+    [1,0,[["tall",[[19,24,4]]],["base",[[10,12,11],[9,12,7]]]]],
+    [1,0,[["tall",[[12,13,10],[8,10,9]]],["base",[[12,13,7],[8,10,40]]]]],
+    [1,0,[["tall",[[19,24,54]]],["base",[[5,11,57],[11,12,46]]]]],
+    [3,1,[["base",[[2,6,11],[6,8,3],[7,10,25]]]],[1,1]]
+  ], TAIL = [
+    [0,0,[["base",[[11,19,13],[3,12,20]]]]],
+    [1,0,[["tall",[[17,22,19]]],["base",[[10,12,35],[8,10,9]]]]],
+    [1,0,[["tall",[[5,11,14],[9,12,26]]],["base",[[5,11,34],[9,12,31]]]]],
+    [1,0,[["tall",[[19,24,32]]],["base",[[8,10,7],[13,14,8]]]]],
+    [2,1,[["tall",[[18,24,23]]],["base",[[10,12,39],[9,12,35]]]],[2,2]],
+    [0,0,[["tall",[[17,33,35]]],["base",[[6,12,37],[13,21,21]]]]],
+    [1,0,[["tall",[[16,20,3]]],["base",[[4,10,14],[8,10,27]]]]],
+    [1,0,[["tall",[[10,12,32],[9,12,31]]],["base",[[10,12,31],[9,12,20]]]]],
+    [1,0,[["tall",[[19,24,6]]],["base",[[5,11,39],[11,12,26]]]]],
+    [3,1,[["base",[[2,6,28],[6,8,40],[7,10,29]]]],[1,1]],
+    [0,0,[["base",[[12,20,39],[3,12,34]]]]],
+    [1,0,[["tall",[[16,20,7]]],["base",[[4,10,39],[8,10,28]]]]],
+    [1,0,[["tall",[[5,11,35],[11,12,20]]],["base",[[5,11,32],[11,12,21]]]]],
+    [1,0,[["tall",[[17,22,9]]],["base",[[10,12,20],[4,10,13]]]]],
+    [2,1,[["tall",[[18,24,3]]],["base",[[8,10,39],[13,14,7]]]],[2,2]],
+    [0,0,[["tall",[[15,27,21]]],["base",[[6,12,5],[4,15,25]]]]],
+    [1,0,[["tall",[[19,24,19]]],["base",[[13,14,21],[8,10,29]]]]],
+    [1,0,[["base",[[3,8,5],[11,12,32]]]]],
+    [1,0,[["tall",[[16,20,15]]],["base",[[8,10,30],[4,10,17]]]]],
+    [3,1,[["base",[[2,6,30],[6,8,28],[7,10,3]]]],[1,1]],
+    [0,0,[["tall",[[4,15,15],[10,18,29]]],["base",[[4,15,9],[10,18,36]]]]],
+    [1,0,[["tall",[[19,24,14]]],["base",[[13,14,38],[8,10,12]]]]],
+    [1,0,[["base",[[3,8,13],[9,12,17]]]]],
+    [1,0,[["tall",[[16,20,25]]],["base",[[8,10,1],[7,10,21]]]]],
+    [2,1,[["tall",[[18,24,8]]],["base",[[5,11,10],[11,12,33]]]],[2,2]],
+    [0,0,[["tall",[[17,33,27]]],["base",[[4,15,16],[10,18,25]]]]],
+    [1,0,[["tall",[[16,20,23]]],["base",[[8,10,24],[7,10,14]]]]],
+    [1,0,[["tall",[[4,10,24],[12,13,23]]],["base",[[4,10,6],[12,13,1]]]]],
+    [1,0,[["tall",[[18,24,59]]],["base",[[8,10,55],[13,14,72]]]]],
+    [3,1,[["base",[[6,8,34],[2,6,40],[7,10,32]]]],[1,1]],
+    [0,0,[["base",[[3,12,17],[13,21,19]]]]],
+    [1,0,[["tall",[[17,22,62]]],["base",[[10,12,45],[8,10,61]]]]],
+    [1,0,[["tall",[[11,12,16],[5,11,31]]],["base",[[11,12,11],[5,11,16]]]]],
+    [1,0,[["tall",[[19,24,65]]],["base",[[10,12,47],[9,12,55]]]]],
+    [2,1,[["tall",[[18,24,34]]],["base",[[7,10,18],[13,14,6]]]],[2,2]],
+    [0,0,[["tall",[[15,27,39]]],["base",[[8,15,28],[6,12,16]]]]],
+    [1,0,[["tall",[[17,22,42]]],["base",[[10,12,68],[4,10,54]]]]],
+    [1,0,[["tall",[[13,14,19],[8,10,23]]],["base",[[13,14,22],[8,10,31]]]]],
+    [1,0,[["tall",[[19,24,79]]],["base",[[10,12,71],[9,12,70]]]]],
+    [3,1,[["base",[[2,6,47],[6,8,47],[7,10,66]]]],[1,1]]
+  ];
+  const MAP2 = [
     [1,0,[["tall",[[6,12,39]]],["base",[[6,12,114]]]]],
     [1,0,[["tall",[[7,15,141]]],["base",[[7,15,20]]]]],
     [2,1,[["tall",[[10,18,23]]],["base",[[10,18,21]]]]],
@@ -926,7 +1155,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
     [1,0,[["tall",[[7,15,86],[12,20,198]]],["base",[[7,15,32],[12,20,47]]]]],
     [1,0,[["tall",[[19,36,31]]],["base",[[11,19,99],[5,17,50]]]]],
     [3,1,[["tall",[[6,12,172],[9,12,45],[12,13,114]]],["base",[[6,12,7],[9,12,1],[12,13,128]]]]]
-  ], TAIL = [
+  ], TAIL2 = [
     [0,0,[["tall",[[18,36,74]]],["base",[[11,19,5],[5,17,89]]]]],
     [1,0,[["tall",[[8,15,74],[13,21,162]]],["base",[[8,15,106],[13,21,36]]]]],
     [1,0,[["tall",[[19,36,70]]],["base",[[11,19,60],[5,17,83]]]]],
@@ -949,66 +1178,68 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
     [3,1,[["tall",[[17,22,85]]],["base",[[4,10,34],[9,12,162]]]]]
   ];
   const POOL = [...Array.from({length: 17}, (_, i) => i), ...Array.from({length: FACES - 24}, (_, i) => 24 + i)];
-  const dealMap = ([sil, kinds, k], form, salt = '') => {
-    const name = 'm' + MAP_V + ':' + sil + ':' + form + ':' + kinds + ':' + k, deck = name + (salt ? ':' + salt : '');
+  const table = ver => (ver === 2 ? {first: 8, map: MAP2, tail: TAIL2} : {first: 3, map: MAP, tail: TAIL});
+  const dealMap = ([sil, kinds, k], form, salt = '', ver = MAP_V) => {
+    const name = 'm' + ver + ':' + sil + ':' + form + ':' + kinds + ':' + k, deck = name + (salt ? ':' + salt : '');
     const d = deal(SHAPE_POS[sil][form], kinds, hashStr(name), form);
     if (!d || kinds > POOL.length) throw new Error('раздача ' + deck + ' не получается');
     const r = rng(hashStr(deck + ':p')), bag = POOL.slice();
     for (let i = 0; i < kinds; i++) { const j = i + Math.floor(r() * (bag.length - i)); [bag[i], bag[j]] = [bag[j], bag[i]]; }
     return {deck, sil, form, faces: d.tiles.map(t => bag[t.face]), solution: d.solution};
   };
-  const mapLevel = (n, big = true) => {
-    const row = n < FIRST || !big ? null : n - FIRST < MAP.length ? MAP[n - FIRST] : TAIL.length ? TAIL[(n - FIRST - MAP.length) % TAIL.length] : null;
-    if (!row) return {n, cls: null, hard: false, old: true, variants: (hasTall(n) ? ['tall', 'base'] : ['base']).map(form => ({form, parts: 1}))};
-    return {n, cls: row[0], hard: !!row[1], old: false, variants: row[2].map(([form, parts]) => ({form, parts: parts.length, list: parts}))};
+  const mapLevel = (n, ver = MAP_V) => {
+    const {first, map, tail} = table(ver), i = n - first, row = i < 0 ? null : i < map.length ? map[i] : tail.length ? tail[(i - map.length) % tail.length] : null;
+    if (!row) return {n, cls: null, hard: false, old: true, cap: [2, 3], variants: (hasTall(n) ? ['tall', 'base'] : ['base']).map(form => ({form, parts: 1}))};
+    return {n, cls: row[0], hard: !!row[1], old: false, cap: row[3] || [2, 3], variants: row[2].map(([form, parts]) => ({form, parts: parts.length, list: parts}))};
   };
-  const pickVariant = (n, W, H, phone, big = true) => {
-    const L = mapLevel(n, big), v = L.variants;
+  const pickVariant = (n, W, H, phone, ver = MAP_V) => {
+    const L = mapLevel(n, ver), v = L.variants;
     if (v.length < 2) return v[0].form;
     if (L.old || new Set(v.map(q => q.list.map(p => p[0]).join())).size === 1) return pickForm(W, H, true, phone, !L.old);
     return (v.find(q => fitShape(W, H, SHAPES[q.form], phone).T >= TILE.min) || v[v.length - 1]).form;
   };
-  const isHard = c => !!c && c.mode === 'main' && !c.cut && /^m\d/.test(c.deck) && mapLevel(c.lvl).hard;
-  const dealParts = (n, form, {pilot = false, big = true} = {}) => {
-    const L = mapLevel(n, big);
+  const isHard = c => !!c && (c.mode === 'main' || c.mode === 'again') && !c.cut && /^m\d/.test(c.deck) && mapLevel(c.lvl, +c.deck[1]).hard;
+  const dealParts = (n, form, {pilot = false, ver = MAP_V} = {}) => {
+    const L = mapLevel(n, ver), {first, map} = table(ver);
     if (L.old) { const d = dealMain(n, form, pilot); return [{sil: level(n).sil, form: d.form, deck: mainDeck(n, pilot), faces: d.tiles.map(t => t.face)}]; }
-    const v = L.variants.find(q => q.form === form) || L.variants[L.variants.length - 1], salt = n - FIRST < MAP.length ? '' : String(n);
-    return v.list.map(p => { const {solution, ...q} = dealMap(p, v.form, salt); return q; });
+    const v = L.variants.find(q => q.form === form) || L.variants[L.variants.length - 1], salt = n - first < map.length ? '' : String(n);
+    return v.list.map(p => { const {solution, ...q} = dealMap(p, v.form, salt, ver); return q; });
   };
-  const startPart = q => start({form: q.form, tiles: SHAPE_POS[q.sil][q.form].map((p, id) => ({id, x: p.x, y: p.y, z: p.z, face: q.faces[id]}))});
+  const startPart = (q, cap = 2) => start({form: q.form, tiles: SHAPE_POS[q.sil][q.form].map((p, id) => ({id, x: p.x, y: p.y, z: p.z, face: q.faces[id]}))}, cap);
   const goodPart = q => {
     const pos = q && typeof q === 'object' && SHAPE_POS[q.sil] && (q.form === 'base' || q.form === 'tall') ? SHAPE_POS[q.sil][q.form] : null, f = q && q.faces;
     if (!pos || typeof q.deck !== 'string' || !q.deck || !Array.isArray(f) || f.length !== pos.length || !f.every(v => Number.isInteger(v) && v >= 0 && v < FACES)) return false;
     const n = new Map(); for (const v of f) n.set(v, (n.get(v) || 0) + 1);
     return [...n.values()].every(v => v % 2 === 0);
   };
-  const partResult = (s, c = {}) => ({s: s.shelved, f: s.shuffles, c: +(s.cap > 2 && !(c.multi && c.multi.res.some(r => r.c))), h: c.h || 0, u: c.u || 0, t: Math.round(c.ms || 0)});
+  const partResult = (s, c = {}) => ({e: c.ns ? 0 : s.ser, m: c.ns ? 0 : s.most, s: s.shelved, f: s.shuffles, c: +(s.cap > 2 && !(c.multi && c.multi.res.some(r => r.c))), h: c.h || 0, u: c.u || 0, t: Math.round(c.ms || 0)});
   const readMulti = (m, o) => {
-    if (m && Array.isArray(m.list) && o.map === MAP_V && !mapLevel(o.lvl).variants.some(v => v.parts === m.list.length)) return null;
+    if (m && Array.isArray(m.list) && (o.map === 2 || o.map === MAP_V) && !mapLevel(o.lvl, o.map).variants.some(v => v.parts === m.list.length)) return null;
     if (!m || typeof m !== 'object' || !Array.isArray(m.list) || m.list.length < 2 || m.list.length > 3 || !m.list.every(goodPart)) return null;
     if (!Number.isInteger(m.i) || m.i < 0 || m.i >= m.list.length || !Array.isArray(m.res) || m.res.length !== m.i || !m.res.every(r => r && typeof r === 'object')) return null;
     const q = m.list[m.i], num = v => (v > 0 ? Math.round(v) : 0);
     if (q.sil !== o.sil || q.form !== o.form || q.deck !== o.deck || q.faces.join() !== o.faces.join()) return null;
-    return {i: m.i, list: m.list.map(({sil, form, deck, faces}) => ({sil, form, deck, faces})), res: m.res.map(r => ({s: num(r.s), f: num(r.f), c: +!!r.c, h: num(r.h), u: num(r.u), t: num(r.t)}))};
+    return {i: m.i, list: m.list.map(({sil, form, deck, faces}) => ({sil, form, deck, faces})), res: m.res.map(r => ({e: num(r.e), m: num(r.m), s: num(r.s), f: num(r.f), c: +!!r.c, h: num(r.h), u: num(r.u), t: num(r.t)}))};
   };
   const isDate = d => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d) && (new Date(d + 'T00:00:00Z').toJSON() || '').slice(0, 10) === d;
+  const verOf = deck => (/^m\d/.test(deck) ? +deck[1] : MAP_V);
   const packGame = (c, s) => {
     let root = s; while (root.prev) root = root.prev;
     return {v: 2, gen: GEN, mode: c.mode, id: c.id, deck: c.deck, sil: c.sil, ...(c.mode === 'day' ? {date: c.date, m: c.m} : {lvl: c.lvl}),
-      form: s.form, faces: root.tiles.map(t => t.face), moves: moves(s), cap: s.cap, ms: Math.round(c.ms || 0), ...(c.h ? {h: c.h} : {}), ...(c.u ? {u: c.u} : {}), ...(c.multi ? {map: MAP_V, multi: c.multi} : {}), ...(c.cut ? {cut: 1} : {})};
+      form: s.form, faces: root.tiles.map(t => t.face), moves: moves(s), cap: s.cap, ms: Math.round(c.ms || 0), ...(c.h ? {h: c.h} : {}), ...(c.u ? {u: c.u} : {}), ...(c.multi ? {map: verOf(c.deck), multi: c.multi} : {}), ...(c.cut ? {cut: 1} : {}), ...(c.ns ? {} : {sc: 1}), ...(s.cut ? {x: 1} : {})};
   };
   const restoreGame = o => {
     if (!o || typeof o !== 'object' || o.v !== 2 || !Number.isSafeInteger(o.gen) || o.gen < 1) return null;
-    if (typeof o.id !== 'string' || !o.id || o.id.length > 64 || typeof o.deck !== 'string' || !o.deck || (o.cap !== 2 && o.cap !== 3)) return null;
-    if (o.mode === 'main' ? !Number.isSafeInteger(o.lvl) || o.lvl < 1 : o.mode !== 'day' || !isDate(o.date) || !Number.isInteger(o.m) || o.m < 0 || o.m >= 24) return null;
+    if (typeof o.id !== 'string' || !o.id || o.id.length > 64 || typeof o.deck !== 'string' || !o.deck || ![1, 2, 3].includes(o.cap)) return null;
+    if (o.mode === 'main' || o.mode === 'again' ? !Number.isSafeInteger(o.lvl) || o.lvl < 1 : o.mode !== 'day' || !isDate(o.date) || !Number.isInteger(o.m) || o.m < 0 || o.m >= 24) return null;
     if (!goodPart(o)) return null;
-    const state = run({...startPart(o), cap: o.cap}, o.moves), multi = o.mode === 'main' ? readMulti(o.multi, o) : null;
-    return state ? {c: {mode: o.mode, id: o.id, deck: o.deck, sil: o.sil, ...(o.mode === 'day' ? {date: o.date, m: o.m} : {lvl: o.lvl}), ms: o.ms > 0 ? o.ms : 0, ...(o.h > 0 ? {h: Math.round(o.h)} : {}), ...(o.u > 0 ? {u: Math.round(o.u)} : {}), ...(multi ? {multi} : o.cut || (o.mode === 'main' && (o.multi != null || o.map != null)) ? {cut: true} : {})}, state} : null;
+    const back = run({...startPart(o), cap: o.cap}, o.moves), state = back && o.x ? snap(back) : back, multi = o.mode !== 'day' ? readMulti(o.multi, o) : null;
+    return state ? {c: {mode: o.mode, id: o.id, deck: o.deck, sil: o.sil, ...(o.mode === 'day' ? {date: o.date, m: o.m} : {lvl: o.lvl}), ms: o.ms > 0 ? o.ms : 0, ...(o.h > 0 ? {h: Math.round(o.h)} : {}), ...(o.u > 0 ? {u: Math.round(o.u)} : {}), ...(multi ? {multi} : o.cut || (o.mode !== 'day' && (o.multi != null || o.map != null)) ? {cut: true} : {}), ...(!o.sc && (o.moves.length || (multi && multi.i)) ? {ns: true} : {})}, state} : null;
   };
   const migrate = (o, id) => {
     const back = unpack(o);
     if (!back) return null;
-    const rec = packGame({mode: 'main', id, deck: mainDeck(back.lvl), sil: level(back.lvl).sil, lvl: back.lvl}, back.state), again = restoreGame(JSON.parse(JSON.stringify(rec)));
+    const rec = packGame({mode: 'main', id, ns: true, deck: mainDeck(back.lvl), sil: level(back.lvl).sil, lvl: back.lvl}, back.state), again = restoreGame(JSON.parse(JSON.stringify(rec)));
     const key = s => JSON.stringify([s.form, s.cap, s.shelf, s.gone, s.shelved, s.shuffles, s.tiles, moves(s)]);
     return again && key(again.state) === key(back.state) ? rec : null;
   };
@@ -1063,10 +1294,57 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
   };
   const dayStatus = (p, today, progress = false) => (!p.got.length ? (progress ? 'gift' : 'none') : p.got.some(g => g.date === today) ? 'got' : p.got.length < ORDER.length ? 'open' : 'full');
   const dayMotif = (p, today) => (p.got.length < ORDER.length ? ORDER[p.got.length] : ORDER[(dayNo(today) % 7 + 7) % 7]);
+  const dayWins = p => Object.keys(p.days).filter(d => !p.got[0] || p.got[0].date !== d).length;
   const week = (p, today) => Array.from({length: 7}, (_, i) => { const date = shiftDay(today, i - 6), r = p.days[date]; return {date, win: !!r, clean: !!(r && r.c)}; });
+  const CHAPTERS = [{from: 1, to: 10, star: [130, 170]}, {from: 11, to: 25, star: [140, 180]}, {from: 26, to: 40, star: [145, 185]}, {from: 41, to: 60, star: [150, 190]}], LAST = 60;
+  const chapterOf = n => { const i = CHAPTERS.findIndex(c => n <= c.to); return i < 0 ? CHAPTERS.length : i; };
+  const NORM = 6, TIMES = [1, 1, 1.5, 2];
+  const score = q => {
+    const base = 10 * q.pairs, sec = Math.floor((q.ms || 0) / 1000), norm = (q.norm || NORM) * q.pairs, k = TIMES[q.cls || 0];
+    const r = {pairs: q.pairs, base, ser: q.ser, series: 10 * q.ser, hint: q.h ? 0 : 2 * q.pairs, shelf: q.s ? 0 : 2 * q.pairs, mix: q.f ? 0 : q.pairs, pace: Math.min(2 * q.pairs, 2 * Math.max(0, norm - sec)), sec, norm, k};
+    const raw = r.base + r.series + r.hint + r.shelf + r.mix + r.pace, need = CHAPTERS[Math.min(CHAPTERS.length - 1, chapterOf(q.n))].star.map(p => Math.ceil(p * base / 100));
+    const stars = q.n === 1 || q.n === 2 ? 3 : 1 + need.filter(v => raw >= v).length;
+    return {...r, total: Math.round(raw * k), ratio: raw / base, stars, toNext: stars < 3 ? Math.ceil((need[stars - 1] - raw) * k) : 0};
+  };
+  const RANKS = [0, 1500, 6000, 14000, 26000, 46000];
+  const newProgress = () => ({v: 2, hard: {}, best: {}, pts: 0, day: null, days: 0, marks: {}, fresh: 0, last: {}});
+  const readProgress = o => {
+    if (!o || typeof o !== 'object' || (o.v !== 1 && o.v !== 2) || !o.hard || typeof o.hard !== 'object') return null;
+    const obj = v => (v && typeof v === 'object' && !Array.isArray(v) ? v : {}), num = v => (v > 0 && Number.isFinite(+v) ? Math.floor(v) : 0), lvl = n => /^[1-9]\d{0,5}$/.test(n), pick = (v, f) => Object.fromEntries(Object.entries(obj(v)).flatMap(([k, r]) => { const q = f(k, r); return q == null ? [] : [[k, q]]; }));
+    return {...newProgress(), ...o, v: 2, hard: pick(o.hard, (n, d) => (lvl(n) && isDate(d) ? d : null)),
+      best: pick(o.best, (n, r) => (lvl(n) && r && typeof r === 'object' ? {p: num(r.p), s: Math.min(3, Math.max(1, num(r.s))), t: num(r.t), d: isDate(r.d) ? r.d : '', h: +!!r.h} : null)),
+      pts: num(o.pts), day: o.day && isDate(o.day.d) ? {d: o.day.d, p: num(o.day.p)} : null, marks: pick(o.marks, (k, d) => (MARKS.includes(k) && isDate(d) ? d : null)), fresh: +!!o.fresh, days: num(o.days),
+      last: pick(o.last, (k, q) => (['main', 'again', 'day'].includes(k) && q && typeof q.id === 'string' && q.sc && Number.isFinite(q.sc.total) && Array.isArray(q.marks) ? q : null))};
+  };
+  const passUpTo = (pr, n) => { const best = {...pr.best}; for (let i = 1; i < n; i++) if (!best[i]) best[i] = {p: 0, s: 1, t: 0, d: '', h: 0}; return {...pr, best}; };
+  const points = pr => Object.values(pr.best).reduce((a, r) => a + r.p, 0) + pr.pts;
+  const rankOf = p => RANKS.filter(v => p >= v).length - 1;
+  const starsOf = (pr, i = null) => Object.entries(pr.best).reduce((a, [n, r]) => a + (i == null || chapterOf(+n) === i ? r.s : 0), 0);
+  const MARKS = ['first', 'clean', 'own', 'five', 'three', 'seals', 'fast', 'week', 'panno', 'chapOwn', 'chapStars', 'way'];
+  const markDone = (pr, w = {}) => {
+    const real = w.mode === 'day' || w.n > 2, full = f => CHAPTERS.some(c => { for (let n = c.from; n <= c.to; n++) if (!pr.best[n] || !f(pr.best[n])) return false; return true; });
+    return {first: Object.keys(pr.best).length > 0, clean: real && !w.s && !w.f && w.pairs > 0, own: Object.values(pr.best).filter(r => r.h).length >= 10, five: w.most >= 5, three: Object.entries(pr.best).some(([n, r]) => +n > 2 && r.s === 3),
+      seals: Object.keys(pr.hard).length >= 10, fast: real && w.pairs > 0 && w.sec <= .8 * w.norm, week: pr.days >= 7, panno: w.panno >= ORDER.length, chapOwn: full(r => r.h), chapStars: full(r => r.s === 3), way: !!pr.best[LAST]};
+  };
+  const recordWin = (pr, w) => {
+    const was = rankOf(points(pr)), old = w.mode === 'day' ? null : pr.best[w.n], res = {up: false, quick: false, star: false, had: !!(old && old.p), prev: old ? {...old} : null};
+    let q = pr;
+    if (w.mode === 'day') { const dd = w.deal || w.date, now = pr.day && pr.day.d === dd ? pr.day.p : 0, add = Math.max(0, w.p - now); q = {...pr, pts: pr.pts + add, day: {d: dd, p: now + add}, days: pr.days + !(pr.day && pr.day.d === dd)}; }
+    else {
+      const o = old || {p: 0, s: 0, t: 0, d: '', h: 0};
+      res.up = w.p > o.p; res.quick = !o.t || w.sec < o.t; res.star = w.stars > o.s;
+      q = {...pr, best: {...pr.best, [w.n]: {p: Math.max(o.p, w.p), s: Math.max(o.s, w.stars), t: res.quick ? w.sec : o.t, d: res.up ? w.date : o.d, h: o.h || +!w.h}}};
+    }
+    if (w.days != null) q = {...q, days: Math.max(pr.days, w.days)};
+    const done = markDone(q, w), marks = MARKS.filter(k => done[k] && !q.marks[k]), now = rankOf(points(q));
+    if (marks.length) q = {...q, marks: {...q.marks, ...Object.fromEntries(marks.map(k => [k, w.date]))}};
+    if (marks.length || now > was) q = {...q, fresh: 1};
+    return {pr: q, ...res, marks, rank: now > was ? now : null};
+  };
   return {hashStr, rng, GRID, LIMIT, parse, bounds, check, free, blockers, deal, start, open, canPair, pair, shelve, undo, widen, pairs, cleared, stuck, run, reshuffle,
     solve, judge, hint, retreat, leftPairs, why, fresh, shelfPairs, shelfPlan, coverTwin, where,
-    GEN, FACES, POOL, MAP_V, FIRST, mapSize: () => [MAP.length, TAIL.length], dealMap, mapLevel, isHard, pickVariant, dealParts, startPart, partResult, mainDeck, dealMain, isDate, packGame, restoreGame, migrate, ORDER, shiftDay, dayDeal, ease, scheme, newPanno, readPanno, mendPanno, award, dayStatus, dayMotif, week, WORDS, SAY, say,
+    FAMILY, snap, CHAPTERS, LAST, chapterOf, NORM, score, RANKS, MARKS, newProgress, readProgress, passUpTo, points, rankOf, starsOf, recordWin, verOf,
+    GEN, FACES, POOL, MAP_V, mapSize: (ver = MAP_V) => { const q = table(ver); return [q.map.length, q.tail.length, q.first]; }, dealMap, mapLevel, isHard, pickVariant, dealParts, startPart, partResult, mainDeck, dealMain, isDate, packGame, restoreGame, migrate, ORDER, shiftDay, dayDeal, ease, scheme, newPanno, readPanno, mendPanno, award, dayStatus, dayMotif, dayWins, week, WORDS, SAY, say,
     TILE, BOXES: SHAPES, supported, fitShape, fit, clamp, lerp, tileH, pickForm, virtual,
     SILHOUETTES, level, hasTall, dealLevel, TXT, plural, moves, pack, unpack};
 })();
@@ -1076,6 +1354,21 @@ const P = PURE, {clamp} = P, TH = P.tileH;
 const r1 = n => Math.round(n * 10) / 10;
 const qs = new URLSearchParams(location.search);
 const root = document.documentElement, stage = document.getElementById('stage');
+const LS = (() => {
+  const mem = {};
+  let ok = true;
+  try { localStorage.setItem('tiles-probe', '1'); localStorage.removeItem('tiles-probe'); } catch (e) { ok = false; }
+  return {
+    ok: () => ok,
+    get(k) { if (k in mem) return mem[k]; try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { v = String(v); try { localStorage.setItem(k, v); delete mem[k]; return true; } catch (e) { mem[k] = v; return false; } },
+  };
+})();
+const parse = raw => { try { return JSON.parse(raw); } catch (e) { return null; } };
+const FLAGS = { v3: '1', send: '1' };
+for (const q of (qs.get('flags') || '').split(',')) { const [k, v] = q.split(':'); if (k in FLAGS && v) FLAGS[k] = v; }
+if (FLAGS.v3 === 'half' && !/^[ab]$/.test(LS.get('tiles-v3') || '')) LS.set('tiles-v3', crypto.getRandomValues(new Uint8Array(1))[0] % 2 ? 'b' : 'a');
+const V3 = FLAGS.v3 === 'half' ? LS.get('tiles-v3') === 'b' : FLAGS.v3 !== '0', VER = V3 ? 3 : 2, SEND = FLAGS.send !== '0';
 const LANG = qs.get('lang') === 'en' ? 'en' : 'ru';
 root.lang = LANG;
 document.title = P.TXT[LANG].game; stage.setAttribute('aria-label', P.TXT[LANG].game);
@@ -1086,7 +1379,19 @@ function t(key, vars = {}) {
 }
 const say = (key, vars) => P.say(LANG, key, vars);
 const silName = sil => { const q = P.SILHOUETTES[sil]; return LANG === 'ru' ? q.name : q.en; };
+const STAR = 'M12 2.600l2.900 6.200 6.800.8-5 4.600 1.300 6.700-6-3.300-6 3.300 1.300-6.700-5-4.600 6.800-.8z';
+const FAM_INK = [4, 2, 1, 3, 6, 5];
 const ICONS = {
+  star: `<path class="icf" d="${STAR}"/>`,
+  path: '<circle class="ic" cx="5" cy="19.500" r="2.200"/><path class="ic" d="M8 19.500h8.500a3.500 3.500 0 000-7H12a3.500 3.500 0 01-3.500-3.500V3"/><path class="icf" d="M8.500 2l9 3.300-9 3.300z"/>',
+  menu: '<path class="ic" d="M4.500 7h15M4.500 12h15M4.500 17h15"/>',
+  flag: '<path class="ic" d="M6 21V4M6 4.500h11.500L15 8.500l2.500 4H6"/>', clock: '<circle class="ic" cx="12" cy="12.500" r="8.500"/><path class="ic" d="M12 7.500v5l3.300 2.200M9.500 2.500h5"/>',
+  row5: '<path class="ic" d="M3.500 12h17"/><g class="icf"><circle cx="4" cy="12" r="2.400"/><circle cx="12" cy="12" r="3.400"/><circle cx="20" cy="12" r="2.400"/></g>',
+  week: '<rect class="ic" x="3.500" y="5" width="17" height="15.500" rx="2.500"/><path class="ic" d="M3.500 10h17M8 2.800V6M16 2.800V6M9 15.300l2.200 2.200 4-4.200"/>',
+  book: '<path class="ic" d="M12 6.500C10 5 7 4.500 3.500 4.800v13.500c3.500-.3 6.500.2 8.500 1.700 2-1.500 5-2 8.500-1.700V4.800C17 4.500 14 5 12 6.500zM12 6.500V20"/>',
+  stars: `<path class="icf" transform="translate(5.400 .5) scale(.55)" d="${STAR}"/><path class="icf" transform="translate(-.2 11) scale(.5)" d="${STAR}"/><path class="icf" transform="translate(12.200 11) scale(.5)" d="${STAR}"/>`,
+  way: '<path class="ic" d="M4 20.500h16M6 20.500V11l6-6 6 6v9.500M10 20.500V15h4v5.500"/>',
+  medal: '<circle class="ic" cx="12" cy="14.500" r="6.500"/><path class="ic" d="M8 9.300L5 2.800h5l2 4 2-4h5l-3 6.500"/><path class="icf" transform="translate(7.200 9.600) scale(.4)" d="' + STAR + '"/>',
   rules: '<circle class="ic" cx="12" cy="12" r="9"/><path class="ic" d="M9.200 9.400a2.900 2.900 0 115 2c-.9.900-2.100 1.400-2.100 3M12.100 17.500v.2"/>',
   gear: '<circle class="ic" cx="12" cy="12" r="5.800"/><circle class="ic" cx="12" cy="12" r="1.800"/>' + Array.from({ length: 8 }, (_, i) => `<path class="ic" stroke-width="2.600" d="M12 2.300v2.200" transform="rotate(${i * 45} 12 12)"/>`).join(''),
   undo: '<path class="ic" d="M8.500 5.500L4 10l4.500 4.500M4 10h10a5.500 5.500 0 010 11h-3"/>',
@@ -1171,6 +1476,7 @@ const MOTIFS = [
   { n: 'Часы', g: 5, h: 4, k: 3, s: '<circle class="ms" stroke-width="5.800" cx="24" cy="35" r="16.500"/>' + ln('M24 24.500V35l6.500 4.500', 3.6) + mir('<path class="c2" transform="rotate(-37 24 35)" d="M15.300 13.300a8.700 8.700 0 0117.400 0z"/>') + '<rect class="c3" x="21.800" y="4.500" width="4.400" height="9" rx="2.200"/>' + mir(ln('M11 52.500l-3.500 5', 4.6)) },
   { n: 'Ножницы', g: 1, h: 2, s: mir('<path d="M9 3C17 8 23 16 27.500 24.500L34 37.500c-1 1.800-3 3-5 3.200L20.500 28C15 20 10.500 12 9 3z"/>') + mir('<circle class="ms s2" stroke-width="5" cx="11.800" cy="49" r="7"/>') + dot('cut', 24, 26.500, 2.200) }
 ];
+if (V3) MOTIFS.forEach((m, i) => { const ink = FAM_INK[P.FAMILY[i]], was = m.g; if (m.h === ink) m.h = was; if (m.k === ink) m.k = was; m.g = ink; if ([5, 13, 15, 26, 42].includes(i)) m.h = ink; });
 stage.innerHTML = '<defs>'
   + '<linearGradient id="gf" x1="0" y1="0" x2="1" y2="1"><stop class="gf0" offset="0"/><stop class="gf1" offset="1"/></linearGradient>'
   + '<linearGradient id="gg" x1="0" y1="0" x2=".62" y2=".62"><stop class="gg0" offset="0"/><stop class="gg1" offset="1"/></linearGradient>'
@@ -1298,8 +1604,16 @@ const helpBtns = () => [
   { act: 'shuffle', icon: 'shuffle', label: t('shuffle') }
 ];
 const HD = '<g class="hd">';
-const MENU = [['rules', 'rules', 'rules'], ['gear', 'settings', 'settings']];
+const MENU = () => V3 ? [['path', 'path', 'path'], ['menu', 'menu', 'menu']] : [['rules', 'rules', 'rules'], ['gear', 'settings', 'settings']];
+const news = act => (V3 && act === 'menu' && !!prog.fresh);
+const dotAt = (cx, cy, r, on) => (on ? `<circle class="bdg" cx="${r1(cx + r * .72)}" cy="${r1(cy - r * .72)}" r="5" stroke-width="1.5"/>` : '');
 const leftSVG = (C, x, y, fs, room) => { const f = headFit(C.left, fs, room, 600); return `<text class="tx2 w6 left" data-fs="${fs}" data-room="${r1(room)}" x="${r1(x)}" y="${r1(y)}" font-size="${f.fs}"${f.tl ? ` textLength="${f.tl}" lengthAdjust="spacingAndGlyphs"` : ''}>${C.left}</text>`; };
+function headSVG(C, x, y1, tfs, y2, cfs, room, shrink) {
+  const hw0 = hardW(C, tfs), cw = C.clock ? Math.ceil(tw('00:00', cfs, 700)) + 12 : 0, fit = tw(C.long, tfs, 700) * (shrink ? 14 / tfs : 1) <= room - hw0 - cw, text = fit ? C.long : C.short, f = headFit(text, tfs, room - hw0 - cw);
+  return hardSVG(C, x, y1, tfs) + titleSVG(text, x + hw0, y1, tfs, room - hw0 - cw)
+    + (cw ? `<text class="tx2 w7 clock" x="${r1(x + hw0 + Math.min(tw(text, f.fs, 700), room - hw0 - cw) + 12)}" y="${r1(y1)}" font-size="${cfs}">${clockText(secNow())}</text>` : '')
+    + (C.stat ? (s => `<g class="stat" role="img" aria-label="${statLabel()}" data-x="${r1(x)}" data-y="${r1(y2)}" data-fs="${cfs}" data-room="${r1(room)}">${s}</g>`)(statBody(x, y2, cfs, room)) : leftSVG(C, x, y2, cfs, room));
+}
 const titleSVG = (text, x, y, fs, room) => { const f = headFit(text, fs, room); return `<text class="tx w7" x="${r1(x)}" y="${r1(y)}" font-size="${f.fs}"${f.tl ? ` textLength="${f.tl}" lengthAdjust="spacingAndGlyphs"` : ''}>${text}</text>`; };
 const hardW = (C, fs) => (C.hard ? fs + 5 : 0), hardSVG = (C, x, y, fs) => (C.hard ? `<g role="img" aria-label="${t('hard')}"><title>${t('hard')}</title>${icon('master', x, y - fs * .87, fs, 'hard-i')}</g>` : '');
 function dayIcon(cx, cy, k, D, low) {
@@ -1333,11 +1647,12 @@ function portrait(F, W, H, C) {
   G.strip = { x: sx, y: z.y, w: sw, h: Math.floor(by - z.y - v(6)), k }; G.over = { x: 6, y: 4, w: W - 12, h: Math.floor(by - 10), k, all: true };
   const hfs = v(15), lt = v(14) + Math.max(9, Math.round(v(14) * .55)) + 2, hg = v(16);
   const used = lt + G.SH + hg + 2 * hr + 3 + hfs + 4 + Math.round(hfs * .3), air = clamp(Math.floor((F.tools.h - used) / 2), 0, v(14));
-  G.sx = low ? (W - lw) / 2 : (W - 3 * G.SW - 2 * sg) / 2; G.sy = low ? Math.round(y0 + 54 - G.SH / 2) : y0 + air + lt;
+  const vis = Math.max(C.cap, C.most || 3);
+  G.sx = low ? (W - lw) / 2 : (W - vis * G.SW - (vis - 1) * sg) / 2; G.sy = low ? Math.round(y0 + 54 - G.SH / 2) : y0 + air + lt;
   G.slots = slotRow(C.cap, G.sx, G.sy, G.SW + sg);
   G.bg = { c: v(75), cx: W / 2, cy: by + bb.h / 2, rx: bb.w * .84, ry: bb.h * .8 };
-  const cy = low ? 26 : r1(top * .54), tfs = low || W < 375 ? 19 : v(21), cfs = v(14), icons = [...(C.day && (!row || C.day.idle) ? ['day'] : []), ...MENU], gaps = icons.length - 1;
-  const hw0 = hardW(C, tfs), need = Math.max(tw(C.short, tfs, 700) + hw0, tw(C.left, cfs)), right = W - v(16) - v(44) - v(12);
+  const cy = low ? 26 : r1(top * .54), tfs = low || W < 375 ? 19 : v(21), cfs = v(14), icons = [...(C.day && (!row || C.day.idle) ? ['day'] : []), ...MENU()], gaps = icons.length - 1;
+  const hw0 = hardW(C, tfs), need = Math.max(tw(C.short, tfs, 700) + hw0 + (C.clock ? tw('00:00', cfs, 700) + 12 : 0), C.stat ? 150 * cfs / 14 : tw(C.left, cfs)), right = W - v(16) - v(44) - v(12);
   let s = '', x = v(16);
   if (C.exit) {
     const w = q => Math.ceil(tw(q, cfs)) + v(46), room = right - gaps * v(52) - v(12) - v(10) - need, label = [C.exit.long, C.exit.short].find(q => w(q) <= room), ew = label ? w(label) : v(44);
@@ -1345,12 +1660,12 @@ function portrait(F, W, H, C) {
     x = v(12) + ew + v(10);
   }
   const least = right - gaps * v(52) - x, name = tw(C.long, tfs, 700) + hw0 <= least ? C.long : C.short, y1 = r1(cy + (low ? 1 : 0) - (tfs * .72 + v(8) + cfs * .72) / 2 + tfs * .72);
-  const ms = clamp(Math.floor((right - x - Math.max(tw(name, tfs, 700) + hw0, tw(C.left, cfs))) / gaps), v(52), v(60)), hroom = right - gaps * ms - x;
-  s += hardSVG(C, x, y1, tfs) + titleSVG(name, x + hw0, y1, tfs, hroom - hw0) + leftSVG(C, x, y1 + v(8) + cfs * .72, cfs, hroom);
-  s = HD + s; icons.forEach((q, i) => { const cx = W - v(38) - (gaps - i) * ms; s += q === 'day' ? dayIcon(cx, cy, low ? 1 : Math.min(k, top / 54), C.day, low) : rbtn(cx, cy, v(22), { cls: 'chip', icon: q[0], label: t(q[1]), is: v(24), act: q[2] }); });
+  const ms = clamp(Math.floor((right - x - Math.max(tw(name, tfs, 700) + hw0, C.stat ? 210 * cfs / 14 : tw(C.left, cfs))) / gaps), v(52), v(60)), hroom = right - gaps * ms - x;
+  s += headSVG(C, x, y1, tfs, y1 + v(8) + cfs * .72, cfs, hroom);
+  s = HD + s; icons.forEach((q, i) => { const cx = W - v(38) - (gaps - i) * ms; s += q === 'day' ? dayIcon(cx, cy, low ? 1 : Math.min(k, top / 54), C.day, low) : rbtn(cx, cy, v(22), { cls: 'chip', icon: q[0], label: t(q[1]), is: v(24), act: q[2] }) + dotAt(cx, cy, v(22), news(q[2])); });
   s += '</g>';
   if (C.day && row && !C.day.idle) s += dayRow(sx, z.y + Math.min(v(6), Math.floor((G.strip.h - rh) / 2)), sw, rh, k, C.day, 2);
-  s += shelfSVG(C.shelf, G) + (C.cap < 3 ? slot3(G.sx + 2 * (G.SW + sg), G.sy, G) : '');
+  s += shelfSVG(C.shelf, G) + (C.cap < vis ? slot3(G.sx + 2 * (G.SW + sg), G.sy, G) : '');
   if (low) {
     helpBtns().forEach((b, i) => { s += rbtn(r1((W + lw) / 2 - hr - (2 - i) * (2 * hr + hs)), r1(G.sy + G.SH / 2), hr, { ...b, is: 25 }); });
     return { s, G };
@@ -1381,14 +1696,14 @@ function wide(F, W, H, C) {
     if (need() > H - 16) { g1 = 4; hg = 6; bg = 4; }
     const y = Math.round((H - need()) / 2);
     Object.assign(G, { TS: shelfT(T, tw3, sh), SW: tw3, SH: sh, sr: sz(8, 12), lfs, lab: lab > 0, sx: rx, sy: y + lab });
-    G.slots = slotRow(C.cap, rx, G.sy, tw3 + tg);
-    const cfs = Math.max(14, sz(14, 16)), my = y + tfs + cfs + sz(16, 24), D = C.day, dh = Math.max(74, sz(80, 102)), menu = MENU.map(([ic, key, act]) => ({ ic, act, label: t(key) }));
+    const vis = Math.max(C.cap, C.most || 3);
+    G.slots = slotRow(C.cap, C.cap === 1 ? rx + (cw - tw3) / 2 : rx, G.sy, tw3 + tg);
+    const cfs = Math.max(14, sz(14, 16)), my = y + tfs + cfs + sz(16, 24), D = C.day, dh = Math.max(74, sz(80, 102)), menu = MENU().map(([ic, key, act]) => ({ ic, act, label: t(key), dot: news(act) }));
     if (C.exit) menu.unshift({ ic: 'exit', act: 'exit', label: C.exit.long });
     if (D) menu.push({ ic: 'panno', act: 'panno', label: t('panno') });
     const low = my + menu.length * mh + dh > H - 8;
     if (D && low) Object.assign(menu[menu.length - 1], { label: D.ratio, aria: D.aria, dot: D.wait });
-    const hw0 = hardW(C, tfs);
-    s += hardSVG(C, lx, y + tfs * .9, tfs) + titleSVG(tw(C.long, tfs, 700) * 14 / tfs <= cw - hw0 ? C.long : C.short, lx + hw0, y + tfs * .9, tfs, cw - hw0) + leftSVG(C, lx, y + tfs + cfs + 4, cfs, cw);
+    s += headSVG(C, lx, y + tfs * .9, tfs, y + tfs + cfs + 4, cfs, cw, true);
     const mf = rowFit(menu, cw, is, fs, br);
     s += HD; menu.forEach((m, i) => { const yy = my + i * mh; s += btn(lx, yy, cw, mh - 6, { cls: 'chip', lay: 'h', icon: m.ic, label: m.label, aria: m.aria, is, fs: mf.fs, tl: mf.tl[i], r, act: m.act }) + (m.dot ? `<circle class="bdg" cx="${lx + cw - 16}" cy="${yy + (mh - 6) / 2}" r="5" stroke-width="1.5"/>` : ''); }); s += '</g>';
     const ty = my + menu.length * mh + 4, kk = Math.max(1, fs / 15);
@@ -1396,19 +1711,19 @@ function wide(F, W, H, C) {
     G.strip = { x: lx, y: ty, w: cw, h: H - 8 - ty, k: kk }; G.over = { x: lx, y: my, w: cw, h: H - 8 - my, k: kk, all: true };
     const ey = G.sy + sh + g1, hb = [{ cls: 'chip dash', icon: 'plus', label: t('more'), act: 'more' }, ...helpBtns()], hf = rowFit(hb, cw, is, fs, br);
     s += shelfSVG(C.shelf, G);
-    hb.forEach((b, i) => { if (i || C.cap < 3) s += btn(rx, i ? ey + bh + hg + (i - 1) * (bh + bg) : ey, cw, bh, { ...b, lay: 'h', gap: i > 1 ? bg : i ? hg : g1, is, fs: hf.fs, tl: hf.tl[i], br, r }); });
+    hb.forEach((b, i) => { if (i || C.cap < vis) s += btn(rx, i ? ey + bh + hg + (i - 1) * (bh + bg) : ey, cw, bh, { ...b, lay: 'h', gap: i > 1 ? bg : i ? hg : g1, is, fs: hf.fs, tl: hf.tl[i], br, r }); });
   } else {
     const q = Math.max(1, Math.min(k / .74, F.tools.w / 180, F.nav.w / 60, (H - 16) / 264)), v = px => Math.round(px * q);
     const cw = Math.round(F.tools.w - v(16)), rx = Math.round(F.tools.x + Math.min((F.tools.w - cw) / 2, F.tools.w - cw - 12)), cxm = Math.round(F.nav.x + F.nav.w / 2);
     const sw = v(50), sh = v(62), sg = Math.min(v(8), Math.floor((cw - 3 * sw) / 2)), tfs = v(20), bh = v(44), bg = v(6);
     const need = tfs + v(18) + v(10) + sh + v(10) + 3 * bh + 2 * bg, y = Math.round((H - need) / 2);
     Object.assign(G, { TS: shelfT(T, sw, sh), SW: sw, SH: sh, sr: v(8), lfs: 14, lab: false, pi: v(22), pb: v(12), sx: rx, sy: y + tfs + v(28) });
-    G.slots = slotRow(C.cap, rx, G.sy, sw + sg);
-    const hw0 = hardW(C, tfs);
-    s += hardSVG(C, rx, y + tfs * .8, tfs) + titleSVG(tw(C.long, tfs, 700) <= cw - hw0 ? C.long : C.short, rx + hw0, y + tfs * .8, tfs, cw - hw0) + leftSVG(C, rx, y + tfs + v(13), v(14), cw);
-    const icons = [...(C.exit ? ['exit'] : C.day ? ['day'] : []), ...MENU], ms = Math.min(v(64), Math.floor((H - 16 - v(44)) / 3));
-    icons.forEach((q, i) => { const yy = Math.round(H / 2 + (i - (icons.length - 1) / 2) * ms); s += q === 'day' ? dayIcon(cxm, yy, v(100) / 100, C.day) : rbtn(cxm, yy, v(22), q === 'exit' ? { cls: 'chip', icon: 'exit', label: C.exit.long, is: v(24), act: 'exit' } : { cls: 'chip', icon: q[0], label: t(q[1]), is: v(24), act: q[2] }); });
-    s += shelfSVG(C.shelf, G) + (C.cap < 3 ? slot3(rx + 2 * (sw + sg), G.sy, G) : '');
+    const vis = Math.max(C.cap, C.most || 3), sx0 = rx + (vis < 3 ? (cw - vis * sw - (vis - 1) * sg) / 2 : 0);
+    G.slots = slotRow(C.cap, sx0, G.sy, sw + sg);
+    s += headSVG(C, rx, y + tfs * .8, tfs, y + tfs + v(13), v(14), cw);
+    const icons = [...(C.exit ? ['exit'] : C.day ? ['day'] : []), ...MENU()], ms = Math.min(v(64), Math.floor((H - 16 - v(44)) / 3));
+    icons.forEach((q, i) => { const yy = Math.round(H / 2 + (i - (icons.length - 1) / 2) * ms); s += q === 'day' ? dayIcon(cxm, yy, v(100) / 100, C.day) : rbtn(cxm, yy, v(22), q === 'exit' ? { cls: 'chip', icon: 'exit', label: C.exit.long, is: v(24), act: 'exit' } : { cls: 'chip', icon: q[0], label: t(q[1]), is: v(24), act: q[2] }) + dotAt(cxm, yy, v(22), news(q[2])); });
+    s += shelfSVG(C.shelf, G) + (C.cap < vis ? slot3(rx + 2 * (sw + sg), G.sy, G) : '');
     const hb = helpBtns(), hf = rowFit(hb, cw, v(24), v(15), 12);
     hb.forEach((b, i) => { if (i === 1) s += HD; s += btn(rx, G.sy + sh + v(10) + i * (bh + bg), cw, bh, { ...b, lay: 'h', gap: i ? bg : v(10), is: v(24), fs: hf.fs, tl: hf.tl[i], r: v(12) }); }); s += '</g>';
     const ty = G.sy + sh + v(10) + bh + bg, free = z.h - bb.h; G.strip = G.over = { x: rx, y: ty, w: cw, h: 2 * bh + bg + 3, k: q, all: true };
@@ -1475,12 +1790,12 @@ const LEVELS = [
   { over: 0, top: 10, tfs: 19, fs: 14, lh: 16, gap: 3, bh: 44, bg: 6, pad: 10, T: 25, seal: 24, rows: 1 },
 ];
 function sheet(w, h, scr, enter, q) {
-  const low = h < 430, cw = Math.max(0, Math.min(low ? 536 : 340, w - 32)), cx = r1((w - cw) / 2), side = low || cw < 300 ? 20 : 24, room = cw - 2 * side, cols = low ? Math.max(1, Math.min(3, q.acts.length)) : 1, mid = w / 2;
+  const low = h < 430, cw = Math.max(0, Math.min(low ? 536 : 340, w - 32)), cx = r1((w - cw) / 2), side = low || cw < 300 ? 20 : 24, room = cw - 2 * side, cols = low ? Math.max(1, Math.min(3, q.acts.length)) : q.row ? Math.min(2, q.acts.length) : 1, mid = w / 2;
   const text = (str, fs, lh, cls) => { const l = str.split('\n').flatMap(a => even(a, fs, room)); return { h: l.length * lh, draw: y => l.map((a, i) => `<text class="${cls}" x="${mid}" y="${r1(y + i * lh + lh * .5 + fs * .35)}" font-size="${fs}" text-anchor="middle">${a}</text>`).join('') }; };
   const kinds = {
     text: (b, L) => text(b.s, L.fs, L.lh, 'card-tx w6'),
     big: (b, L) => text(b.s, L.fs + 2, L.lh + 3, 'card-tx w6'),
-    note: (b, L) => text(b.s, 14, L.lh > 20 ? 18 : 17, 'card-tx2'),
+    note: (b, L) => text(low && b.row ? b.s.replace(/\n/g, ' · ') : b.s, 14, L.lh > 20 ? 18 : 17, 'card-tx2'),
     panno: (b, L) => {
       const rows = low ? 1 : L.rows, per = rows === 2 ? 4 : 7, g = rows === 2 ? 10 : 6, T = Math.min(low ? L.T : rows === 2 ? L.T + 4 : 60, Math.floor((room - (per - 1) * g) / per / 1.13)), tw1 = T * 1.13, th1 = TH(T) + .13 * T;
       return { h: rows * th1 + (rows - 1) * g, draw: y => Array.from({ length: 7 }, (_, i) => {
@@ -1488,6 +1803,17 @@ function sheet(w, h, scr, enter, q) {
         return m == null ? `<rect class="slot" x="${r1(x + 1)}" y="${r1(yy + 1)}" width="${r1(tw1 - 2)}" height="${r1(th1 - 2)}" rx="${r1(T * .13)}" stroke-width="1.2" stroke-dasharray="3 5"/>` : tileSVG(T, m, 'free' + (b.fresh === m ? ' ring' : ''), `role="img" aria-label="${say('name', { a: m })}" transform="translate(${r1(x)} ${r1(yy)})"`);
       }).join('') };
     },
+    stars: (b, L) => { const z = L.fs > 16 ? 42 : L.fs > 15 ? 38 : L.fs > 14 ? 33 : low ? 23 : 27, g = z * .3; return { h: z, draw: y => `<g role="img" aria-label="${say('stars', { n: b.n })}">` + [0, 1, 2].map(i => `<g transform="translate(${r1(mid - (3 * z + 2 * g) / 2 + i * (z + g))} ${r1(y)}) scale(${r1(z / 24 * 100) / 100})"><path class="star ${i < b.n ? 'on' : ''}" style="--i:${i}" d="${STAR}"/></g>`).join('') + '</g>' }; },
+    lines: (b, L) => {
+      const fs = Math.max(14, L.fs - 1), lh = Math.max(17, L.lh - 2), n = b.rows.length, c = low ? 2 : 1, rows = Math.ceil(n / c), w1 = (room - (c - 1) * 28) / c, big = fs + 3, h = rows * lh + 9 + big + 5 + (b.next && !low ? lh : 0);
+      const pair = (l, v, x, w, y, z, cls) => { const vw1 = tw(v, z, 700), f = headFit(l, z, w - vw1 - 8, cls === 'w7' ? 700 : 600); return `<text class="card-tx${cls === 'w7' ? ' w7' : '2 w6'}" x="${r1(x)}" y="${r1(y)}" font-size="${f.fs}"${f.tl ? ` textLength="${f.tl}" lengthAdjust="spacingAndGlyphs"` : ''}>${l}</text><text class="card-tx w7" x="${r1(x + w)}" y="${r1(y)}" font-size="${z}" text-anchor="end">${v}</text>`; };
+      return { h, draw: y => { const y2 = y + rows * lh + 4, yt = y2 + big + 4, half = low && b.next ? w1 : room;
+        return `<g role="img" aria-label="${[...b.rows, b.total, b.next].filter(Boolean).map(q => q.join(' ')).join('. ')}">` + b.rows.map(([l, v], i) => pair(l, v, cx + side + Math.floor(i / rows) * (w1 + 28), w1, y + (i % rows) * lh + lh * .5 + fs * .35, fs)).join('')
+          + `<path class="card-in" stroke-width="1.500" d="M${cx + side} ${r1(y2)}h${room}"/>` + pair(b.total[0], b.total[1], cx + side, half, yt, big, 'w7') + (b.next ? (low ? pair(b.next[0], b.next[1], cx + side + w1 + 28, w1, yt, fs) : pair(b.next[0], b.next[1], cx + side, room, yt + lh - 1, fs)) : '') + '</g>'; } };
+    },
+    news: (b, L) => { const h = L.fs > 15 ? 38 : 28, g = 5, r = h / 2 - 3, list = low && b.list.length > 1 ? [['medal', say('newAwards', { n: b.list.length })]] : b.list; return { h: list.length * h + (list.length - 1) * g, draw: y => list.map(([i, q], k) => {
+      const f = headFit(q, L.fs, room - h - 20), w = Math.min(tw(q, f.fs, 700), room - h - 20), x0 = mid - (2 * r + 8 + w) / 2, yy = y + k * (h + g);
+      return `<rect class="card-well" x="${cx + side}" y="${r1(yy)}" width="${room}" height="${h}" rx="8"/><circle class="card-seal" cx="${r1(x0 + r)}" cy="${r1(yy + h / 2)}" r="${r1(r)}"/>${icon(i, x0 + r * .35, yy + h / 2 - r * .65, r1(r * 1.3), 'card-seal-i')}<text class="card-tx w7 seal-tx" x="${r1(x0 + 2 * r + 8)}" y="${r1(yy + h / 2 + f.fs * .36)}" font-size="${f.fs}"${f.tl ? ` textLength="${f.tl}" lengthAdjust="spacingAndGlyphs"` : ''}>${q}</text>`; }).join('') }; },
     seal: (b, L) => ({ h: L.seal, draw: y => {
       const r = Math.min(21, L.seal * .36), big = L.seal >= 50, fs = big ? 17 : 15, max = room - 2 * r - 34, l = wrap(b.s, fs, max, 700), f = big && l.length < 3 ? { ls: l, fs, tl: 0 } : (e => ({ ls: [b.s], fs: e.fs, tl: e.tl }))(headFit(b.s, fs, max)), wide = Math.max(...f.ls.map(a => tw(a, f.fs, 700))), x0 = mid - (2 * r + 11 + Math.min(wide, max)) / 2;
       return `<rect class="card-well" x="${cx + side}" y="${r1(y)}" width="${room}" height="${L.seal}" rx="${big ? 12 : 8}"/><circle class="card-seal" cx="${r1(x0 + r)}" cy="${r1(y + L.seal / 2)}" r="${r1(r)}"/>${icon(b.i || 'spark', x0 + r - r * .62, y + L.seal / 2 - r * .62, r1(r * 1.24), 'card-seal-i')}`
@@ -1499,10 +1825,10 @@ function sheet(w, h, scr, enter, q) {
     }).join(''); } }; },
   };
   const bot = L => Math.ceil(q.acts.length / cols) * (L.bh + L.bg) - L.bg;
-  const made = LEVELS.map(L => {
-    const over = L.over && q.top && !low ? L.over : 0, blocks = q.blocks.filter(Boolean).map(b => kinds[b.k](b, L)), head = q.title ? L.tfs : 0;
+  const made = [0, 1, 2].flatMap(cut => LEVELS.map(L => {
+    const over = L.over && q.top && !low ? L.over : 0, blocks = q.blocks.filter(b => b && !(b.opt <= cut)).map(b => kinds[b.k](b, L)), head = q.title ? L.tfs : 0;
     return { L, over, blocks, head, ch: Math.round((over ? 46 : L.top) + head + blocks.reduce((a, b, i) => a + b.h + (i || head ? L.gap : 0), 0) + L.gap * 1.3 + bot(L) + L.pad) };
-  });
+  }));
   const { L, over, blocks, head, ch } = made.find(m => m.over + m.ch + 5 <= h - 16) || made[made.length - 1], cy = Math.round((h - ch - 5 + over) / 2);
   let s = cardBox(cx, cy, cw, ch, scr, q.title || q.blocks.filter(Boolean)[0].s, enter), y = cy + (over ? 46 : L.top);
   if (over) q.top.forEach((m, i, a) => { const T = 54; s += tileSVG(T, m, 'free', `transform="translate(${r1(mid - T / 2 - 3 + (i - (a.length - 1) / 2) * (T + 14))} ${cy - 46 + (a.length > 1 && i === 1 ? -8 : 0)})"`); });
@@ -1523,11 +1849,12 @@ function howPic(i, x, y, T) {
   if (i === 3) return slot(-2) + tileSVG(T, 1, 'free ring', at(0, 0)) + tileSVG(T, 1, 'free ring', at(W1 + 8, 0));
   if (i === 4) return slot(-2) + slot(W1 + 6, true) + icon('plus', x + W1 * 1.5 + 8 - T * .3, y + H / 2 - T * .3, r1(T * .6), 'slot-i');
   if (i === 5) return `<circle class="card-well" cx="${r1(x + W1)}" cy="${r1(y + H / 2)}" r="${r1(T * .72)}"/>` + icon('shuffle', x + W1 - T * .45, y + H / 2 - T * .45, r1(T * .9), 'how-i');
+  if (i === 7) return [0, 1, 2].map(k => `<path class="star on" d="${STAR}" transform="translate(${r1(x + k * T * .74)} ${r1(y + H / 2 - T * .4 - (k === 1 ? T * .16 : 0))}) scale(${r1(T * .8 / 2.4) / 10})"/>`).join('');
   return tileSVG(T, 6, 'lock', at(T * .45, 0)) + tileSVG(T, 6, 'free ring', at(T * .28, -T * .16));
 }
 let howPage = 0;
 function howSVG(w, h, scr, enter) {
-  const low = h < 430, cw = Math.max(0, Math.min(low ? 560 : w > 700 ? 520 : 400, w - 32)), cx = r1((w - cw) / 2), side = low || cw < 300 ? 18 : 24, room = cw - 2 * side, n = 7;
+  const low = h < 430, cw = Math.max(0, Math.min(low ? 560 : w > 700 ? 520 : 400, w - 32)), cx = r1((w - cw) / 2), side = low || cw < 300 ? 18 : 24, room = cw - 2 * side, n = V3 ? 8 : 7;
   const made = [
     { T: 34, fs: 17, lh: 22, gap: 18, top: 28, tfs: 27, bh: 54, pad: 24 },
     { T: 30, fs: 16, lh: 20, gap: 13, top: 22, tfs: 25, bh: 50, pad: 20 },
@@ -1535,7 +1862,7 @@ function howSVG(w, h, scr, enter) {
     { T: 20, fs: 14, lh: 17, gap: 7, top: 14, tfs: 19, bh: 44, pad: 10 },
   ].map(L => {
     const pw = Math.ceil(L.T * 2.26 + 10), ph = TH(L.T) + L.T * .13 + 4, tr = room - pw - 12, foot = low ? L.bh : 44 + 8 + 2 * L.bh + 8, avail = h - 21 - L.top - L.tfs - L.gap * 2 - foot - L.pad;
-    const items = Array.from({ length: n }, (_, i) => { const rows = wrap(t('how' + (i + 1)), L.fs, tr); return { i, rows, h: Math.max(ph, L.lh + 2 + rows.length * L.lh) }; }), pages = [[]];
+    const items = Array.from({ length: n }, (_, i) => { const rows = wrap(t('how' + (i + 1) + (V3 && i === 4 ? 'v' : '')), L.fs, tr); return { i, rows, h: Math.max(ph, L.lh + 2 + rows.length * L.lh) }; }), pages = [[]];
     let used = 0;
     for (const it of items) { const q = pages[pages.length - 1], add = it.h + (q.length ? L.gap : 0); if (q.length && used + add > avail) { pages.push([it]); used = it.h; } else { q.push(it); used += add; } }
     const body = Math.max(...pages.map(q => q.reduce((a, it) => a + it.h, 0) + (q.length - 1) * L.gap));
@@ -1564,36 +1891,41 @@ function howSVG(w, h, scr, enter) {
 }
 const pbtn = (x, y, dir, on) => (on ? head({ act: dir === 'prev' ? 'pgPrev' : 'pgNext', label: t(dir === 'prev' ? 'pageBack' : 'pageNext'), cls: 'sec' }) : '<g class="btn sec dim">') + `<g class="b-in"><rect class="b-face" x="${x}" y="${y}" width="44" height="44" rx="12" stroke-width="1.2"/>${icon(dir, x + 10, y + 10, 24, 'how-i')}</g></g>`;
 const BUILD = (document.querySelector('meta[name="tiles-build"]') || { content: '' }).content.split(' ')[0];
-function settingsSVG(w, h, scr, enter) {
-  const two = h < 430, cw = Math.max(0, Math.min(two ? 536 : 340, w - 32)), cx = r1((w - cw) / 2), bg = 10, cols = two ? 2 : 1, bw = Math.floor((cw - 48 - (cols - 1) * bg) / cols), later = !!(cur && cur.multi && cur.multi.i), bh = two ? (later ? 44 : 48) : 54;
-  const list = [[t(SND.on() ? 'soundOn' : 'soundOff'), 'sound', 'sec'], LOG.on ? [t(copied ? 'copied' : 'copyLog'), 'copyLog', 'sec'] : [t(look === 'meet' ? 'pairMeet' : 'pairSpark'), 'look', 'sec'], ...(later ? [[t(sure && !sureAll ? 'sure' : 'againPart'), 'restart', 'sec'], [t(sure && sureAll ? 'sureFirst' : 'againAll'), 'restartAll', 'sec']] : [[t(sure ? 'sure' : 'again'), 'restart', 'sec']]), [t('close'), 'close', 'pri']];
-  const top = two ? 44 : 56, hd = two ? 20 : 24, rows = Math.ceil(list.length / cols), ch = top + hd + rows * bh + (rows - 1) * bg + 28 + 20, cy = Math.round((h - ch - 5) / 2);
+function settingsSVG(w, h, scr, enter, kind = card) {
+  const two = h < 430, cw = Math.max(0, Math.min(two ? 536 : 340, w - 32)), cx = r1((w - cw) / 2), bg = 10, cols = two ? 2 : 1, bw = Math.floor((cw - 48 - (cols - 1) * bg) / cols), later = !!(cur && cur.multi && cur.multi.i), low = later || V3 ? 44 : 48, menu = kind === 'menu', name = t(menu ? 'menu' : 'settings');
+  const again = later ? [[t(sure && !sureAll ? 'sure' : 'againPart'), 'restart', 'sec'], [t(sure && sureAll ? 'sureFirst' : 'againAll'), 'restartAll', 'sec']] : [[t(sure ? 'sure' : 'again'), 'restart', 'sec']], pairLook = [t(look === 'meet' ? 'pairMeet' : 'pairSpark'), 'look', 'sec'], logBtn = [t(copied ? 'copied' : 'copyLog'), 'copyLog', 'sec'];
+  const list = menu ? [[t('awards'), 'awards', 'sec'], [t('how'), 'rules', 'sec'], [t('settings'), 'settings', 'sec'], ...(mode === 'again' ? [again[again.length - 1], [say('toDeal', { n: home }), 'exit', 'sec'], [t('goAgain'), 'close', 'pri']] : [...again, [t('toGame'), 'close', 'pri']])]
+    : V3 ? [[t(SND.on() ? 'soundOn' : 'soundOff'), 'sound', 'sec'], [t(showTime ? 'timeOn' : 'timeOff'), 'time', 'sec'], pairLook, ...(LOG.on ? [logBtn] : []), [t('close'), 'close', 'pri']]
+    : [[t(SND.on() ? 'soundOn' : 'soundOff'), 'sound', 'sec'], LOG.on ? logBtn : pairLook, ...again, [t('close'), 'close', 'pri']];
+  const rows = Math.ceil(list.length / cols), top = two ? 44 : 56, hd = two ? 20 : 24, bh = two ? low : clamp(Math.floor((h - 26 - top - hd - 48 - (rows - 1) * bg) / rows), 44, 54), ch = top + hd + rows * bh + (rows - 1) * bg + 28 + 20, cy = Math.round((h - ch - 5) / 2);
   const fs = Math.min(...list.map(([q]) => headFit(q, 18, bw - 24).fs));
-  let s = cardBox(cx, cy, cw, ch, scr, t('settings'), enter) + cardTitle(t('settings'), w / 2, cy + top, two ? 24 : 27, cw - 32);
-  list.forEach(([label, act, cls], i) => { s += btn(cx + 24 + (i % cols) * (bw + bg), cy + top + hd + Math.floor(i / cols) * (bh + bg), cols === 2 && i === list.length - 1 && i % 2 === 0 ? bw * 2 + bg : bw, bh, { cls, lay: 't', label, fs, tl: headFit(label, fs, bw - 24).tl, r: 14, act }); });
-  return s + `<text class="card-tx2" x="${w / 2}" y="${cy + ch - 21}" font-size="14" text-anchor="middle">${[t('trial') + (BUILD ? ' ' + BUILD : ''), towers() && towers().toUpperCase()].filter(Boolean).join(' · ')}</text></g>`;
+  let s = cardBox(cx, cy, cw, ch, scr, name, enter) + cardTitle(name, w / 2, cy + top, two ? 24 : 27, cw - 32);
+  list.forEach(([label, act, cls], i) => { s += btn(cx + 24 + (i % cols) * (bw + bg), cy + top + hd + Math.floor(i / cols) * (bh + bg), cols === 2 && i === list.length - 1 && i % 2 === 0 ? bw * 2 + bg : bw, bh, { cls, lay: 't', label, fs, tl: headFit(label, fs, bw - 24).tl, r: 14, act });
+    if (act === 'awards' && prog.fresh) s += `<circle class="bdg" cx="${cx + 24 + bw - 22}" cy="${cy + top + hd + bh / 2}" r="5.500" stroke-width="1.5"/>`; });
+  return s + `<text class="card-tx2" x="${w / 2}" y="${cy + ch - 21}" font-size="14" text-anchor="middle">${[t('trial') + (BUILD ? ' ' + BUILD : ''), !V3 && towers() && towers().toUpperCase()].filter(Boolean).join(' · ')}</text></g>`;
 }
 let thirdOf = null;
-function third(st) { if (st.cap > 2) return false; if (!thirdOf || thirdOf.st !== st) thirdOf = { st, ok: !!P.solve(P.widen(st), 20000, 150).moves }; return thirdOf.ok; }
+function third(st) { if (st.cap > 2 || !canMore()) return false; if (!thirdOf || thirdOf.st !== st) thirdOf = { st, ok: !!P.solve(P.widen(st), 20000, 150).moves }; return thirdOf.ok; }
 function cardSpec(kind, st, res) {
   const A = (key, act, cls) => ({ label: t(key), act, cls }), T1 = s => ({ k: 'text', s }), got = panno.got.map(g => g.m);
-  if (kind === 'stuck') return { title: t('stuck'), blocks: [T1(t('stuckWhy'))], acts: [...(st.prev ? [A('stuckUndo', 'undo')] : []), ...(st.cap < 3 ? [A('more', 'moreDo')] : []), A('shuffle', 'shuffleDo'), ...(st.cap > 2 ? [A('restart', 'restart')] : [])].map(a => (a.act === 'restart' && sure ? { ...a, label: t('sure') } : a)) };
+  if (kind === 'stuck') return { title: t('stuck'), blocks: [T1(t('stuckWhy'))], acts: [...(st.prev ? [A('stuckUndo', 'undo')] : []), ...(canMore() ? [A('more', 'moreDo')] : []), A('shuffle', 'shuffleDo'), ...(!canMore() ? [A('restart', 'restart')] : [])].map(a => (a.act === 'restart' && sure ? { ...a, label: t('sure') } : a)) };
   if (kind === 'dead' && third(st)) { const n = P.retreat(st); return { blocks: [{ k: 'big', s: t('deadMore').replace(/([.?!]) /g, '$1\n') }], acts: [A('moreDo', 'moreDo'), ...(n ? [{ label: t('backN', { n }), act: 'back' }] : []), A('goOn', 'goon')] }; }
   if (kind === 'dead') { const n = P.retreat(st); return { blocks: [{ k: 'big', s: (n ? t('dead', { n }) : t('deadEnd')).replace(/([.?!]) /g, '$1\n') }], acts: n ? [A('back', 'back'), A('goOn', 'goon')] : [A('shuffle', 'shuffleDo'), { label: t(sure ? 'sure' : 'restart'), act: 'restart' }, A('goOn', 'goon')] }; }
-  if (kind === 'askMore') return { title: t('more'), blocks: [T1(t('how5'))], acts: [A('moreDo', 'moreDo'), A('notNow', 'close')] };
+  if (kind === 'askMore') return { title: t('more'), blocks: [T1(t(V3 ? 'how5v' : 'how5'))], acts: [A('moreDo', 'moreDo'), A('notNow', 'close')] };
   if (kind === 'askShuffle') return { title: t('shuffle'), blocks: [T1(t('how6'))], acts: [A('shuffle', 'shuffleDo'), A('notNow', 'close')] };
   if (kind === 'bad') return { blocks: [{ k: 'big', s: t('bad').replace(/([.?!]) /g, '$1\n') }], acts: [A('retry', 'retry'), A('fresh', 'fresh'), ...(held.mode === 'day' ? [{ label: say('toDeal', { n: lvl }), act: 'exit' }] : [])] };
   if (kind === 'panno') {
     const d = today(), s = P.dayStatus(panno, d, progress()), n = got.length, full = n === P.ORDER.length, done = !!panno.days[d], next = P.dayMotif(panno, d), open = mode === 'main' && dayOpen();
     const line = s === 'gift' ? say('giftTile', { a: P.ORDER[0] }) : s === 'open' ? say('gap', { a: got[n - 1], b: next }) : s === 'got' ? t('gotToday') + '.' + (full ? '' : ' ' + say('tomorrow', { b: next }) + '.') : full ? t(done ? 'dayDone' : 'full') + '.' : '';
     const play = s === 'gift' ? A('gift', 'claim') : mode !== 'main' || s === 'none' || (s === 'got' && !(done && n > 1)) ? null : open ? A('contDay', 'day') : A(done ? 'againDay' : 'openDay', 'day');
-    const after = game && P.cleared(game) ? (mode === 'main' ? A('next', 'next') : { label: mode === 'day' ? say('toDeal', { n: lvl }) : t('toGame'), act: 'exit' }) : A('toGame', 'close');
+    const after = game && P.cleared(game) ? (mode === 'main' ? A('next', 'next') : { label: mode === 'train' ? t('toGame') : say('toDeal', { n: mode === 'again' ? home : lvl }), act: 'exit' }) : A('toGame', 'close');
     return { title: t('panno'), blocks: [T1(say('have', { n })), { k: 'panno', got }, line && !full && T1(line), full && { k: 'week', s: t('week'), list: P.week(panno, d) }, { k: 'note', s: t(LS.ok() ? 'pannoNote' : 'noStore') }],
       acts: [play && !done ? play : after, play && (done ? play : after), full && { label: t(panno.edge ? 'edgeOn' : 'edgeOff'), act: 'edge' }].filter(Boolean) };
   }
   const lost = saveBad() || !LS.ok() ? { k: 'note', s: t('noStore') } : null, seal = tally().clean ? { k: 'seal', s: t('clean') } : null, multi = cur && cur.multi;
-  const master = P.isHard(cur) ? { k: 'seal', s: t('master'), i: 'master' } : null, ahead = mode === 'main' && P.mapLevel(lvl + 1, FLAGS.big).hard ? { k: 'note', s: t('hardNext') } : null;
+  const master = P.isHard(cur) ? { k: 'seal', s: t('master'), i: 'master' } : null, ahead = mode === 'main' && P.mapLevel(lvl + 1, VER).hard ? { k: 'note', opt: 1, s: t('hardNext') } : null;
   const retry = saveBad() ? [A('retry', 'resave')] : [];
+  if (V3 && mode !== 'train' && res && res.v3) return winSpec(res, { A, T1, got, lost, ahead, retry });
   if (mode === 'train') return { top: [3, 0, 16], title: t('done'), blocks: [T1(t('shelfWin'))], acts: [A('toGame', 'exit')] };
   if (mode === 'day') {
     const m = res && res.m, n = res ? res.n : got.length, more = n < P.ORDER.length ? { k: 'text', s: say('tomorrow', { b: P.ORDER[n] }) } : m != null ? T1(t('edgeTip')) : null;
@@ -1601,8 +1933,111 @@ function cardSpec(kind, st, res) {
   }
   const first = res && res.m != null;
   if (first) return { title: t('done'), blocks: [shelfWin && T1(t('shelfWin')), { k: 'panno', got, fresh: res.m }, T1(say('firstAward', { b: P.ORDER[1] })), master, lvl > 1 && seal, lost, ahead], acts: [A('next', 'next'), ...retry] };
-  return { top: [3, 0, 16], title: t('done'), blocks: [T1((multi ? t('dealShort', { n: lvl }) + ' · ' + say('allParts', { of: multi.list.length }) : t('deal', { n: lvl, name: silName(cur.sil) })) + (shelfWin ? '\n' + t('shelfWin') : '')), master, seal, lost, ahead], acts: [A('next', 'next'), ...retry] };
+  return { top: [3, 0, 16], title: t('done'), blocks: [T1((multi ? t('dealShort', { n: lvl }) + ' · ' + say('allParts', { of: multi.list.length }) : t('deal', { n: lvl, name: silName(cur.sil) })) + (shelfWin ? '\n' + t('shelfWin') : '')), master, seal, lost, ahead], acts: [mode === 'again' ? { label: say('toDeal', { n: home }), act: 'exit' } : A('next', 'next'), ...retry] };
 }
+function scoreRows(q) {
+  const plus = v => '+' + say('num', { n: v }), raw = q.base + q.series + q.hint + q.shelf + q.mix + q.pace;
+  return { k: 'lines', total: [t('total'), say('num', { n: q.total })], next: q.toNext > 0 ? [t(q.stars < 2 ? 'to2' : 'to3'), say('num', { n: q.toNext })] : null,
+    rows: [[say('lnPairs', { n: q.pairs }), say('num', { n: q.base })], q.series && [say('lnSeries', { n: q.ser }), plus(q.series)], ...(q.hint && q.shelf && q.mix ? [[t('noHelp'), plus(q.hint + q.shelf + q.mix)]] : [q.hint && [t('noHint'), plus(q.hint)], q.shelf && [t('noShelf'), plus(q.shelf)], q.mix && [t('noMix'), plus(q.mix)]]),
+      q.pace && [say('lnPace', { a: clockText(q.sec), b: clockText(q.norm) }), plus(q.pace)], q.k > 1 && [t(q.k > 1.5 ? 'kTrial' : 'kHard'), plus(q.total - raw)]].filter(Boolean) };
+}
+const partsName = n => { const v = look3(n); return v.sils.length > 1 ? say('fields', { n: v.sils.length }) : silName(v.sils[0]); };
+const chapName = i => (i < P.CHAPTERS.length ? say('chap', { i }) : t('free'));
+function winSpec(res, { A, T1, got, lost, ahead, retry }) {
+  const q = res.v3, sc = q.sc, day = mode === 'day', n = no(), multi = cur.multi, marks = q.marks || [];
+  const list = [!day && n > 2 && res.m != null && ['panno', t('firstPiece')], q.seal && ['master', t('master')], q.rank != null && ['medal', say('newRank', { r: q.rank })], marks.length === 1 ? [MARK_ICON[marks[0]], say('newMark', { k: marks[0] })] : marks.length > 1 ? ['medal', say('newMarks', { n: marks.length })] : null].filter(Boolean), news = list.length ? { k: 'news', list } : null;
+  if (day) {
+    const m = res.m, k = res.n, more = k < P.ORDER.length ? T1(say('tomorrow', { b: P.ORDER[k] })) : m != null ? T1(t('edgeTip')) : null;
+    return { top: m == null ? [cur.m] : null, title: m == null ? t('dayDone') : say('dayWin', { a: m, n: k }), blocks: [m == null ? (P.dayStatus(panno, today()) === 'got' ? T1(t('gotToday') + '.') : null) : { k: 'panno', got, fresh: m }, m == null ? null : more, { k: 'big', s: say('score', { n: sc.total }) + ' · ' + clockText(sc.sec) }, news, lost], acts: [{ label: say('toDeal', { n: lvl }), act: 'exit' }, A('seePanno', 'panno'), ...retry] };
+  }
+  const acts = [mode === 'again' ? { label: say('toDeal', { n: home }), act: 'exit' } : A('next', 'next'), A('repeat', 'repeat'), ...retry], stars = { k: 'stars', n: sc.stars };
+  if (res.m != null && n < 3) return { title: t('done'), row: true, blocks: [stars, { k: 'panno', got, fresh: res.m }, T1(say('firstAward', { b: P.ORDER[1] })), lost], acts };
+  const head = { opt: 2, k: 'text', s: [t('dealShort', { n }), multi ? say('fields', { n: multi.list.length }) : silName(cur.sil), n <= P.LAST && chapName(P.chapterOf(n))].filter(Boolean).join(' · ') };
+  if (n < 3) return { title: t('done'), row: true, blocks: [head, stars, { k: 'big', s: say('score', { n: sc.total }) }, news, lost], acts };
+  const best = q.best || { p: sc.total, t: sc.sec }, note = [!sc.pace && say('timeNorm', { a: clockText(sc.sec), b: clockText(sc.norm) }), q.had && (q.up ? say('beat', { n: q.was }) : q.quick ? say('beatT', { a: clockText(q.wasT) }) : say('best', { n: best.p, a: clockText(best.t) }))].filter(Boolean), recs = note.length ? { k: 'note', row: true, s: note.join('\n') } : null;
+  return { title: t('done'), row: true, blocks: [head, stars, scoreRows(sc), recs, news, lost, ahead], acts };
+}
+const MARK_ICON = { first: 'flag', clean: 'spark', own: 'hint', five: 'row5', three: 'star', seals: 'master', fast: 'clock', week: 'week', panno: 'panno', chapOwn: 'book', chapStars: 'stars', way: 'way' };
+const looks = new Map();
+function look3(n) {
+  if (!looks.has(n)) {
+    const L = P.mapLevel(n, VER), v = L.variants[0], list = L.old ? P.dealParts(n, v.form, { ver: VER }).map(q => q.sil) : v.list.map(p => p[0]), form = v.form;
+    looks.set(n, { sils: list, form, hard: L.hard, cls: L.cls, pairs: list.reduce((a, i) => a + shape(i, form).length, 0) / 2 });
+  }
+  return looks.get(n);
+}
+const shapes = new Map(), shape = (sil, form) => { const k = sil + form, q = P.SILHOUETTES[sil]; if (!shapes.has(k)) shapes.set(k, P.parse(q[form] || q.base || q.tall)); return shapes.get(k); };
+let used = null;
+function mini(sil, form) {
+  const id = 'mn' + sil + form[0], pos = shape(sil, form), at = pos.map(p => [p.x / 2 - .06 * p.z, p.y * .65 - .16 * p.z, p.z]), x0 = Math.min(...at.map(p => p[0])), y0 = Math.min(...at.map(p => p[1])), w = Math.max(...at.map(p => p[0])) + 1 - x0, h = Math.max(...at.map(p => p[1])) + 1.3 - y0;
+  if (used && !used.has(id)) used.set(id, `<symbol id="${id}" viewBox="0 0 ${r1(w * 10)} ${r1(h * 10)}">` + [0, 1, 2, 3, 4].map(z => { const d = at.filter(p => p[2] === z).map(([x, y]) => `M${r1((x - x0) * 10 + .5)} ${r1((y - y0) * 10 + .5)}h9v12h-9z`).join(''); return d && `<path d="${d}" fill="currentColor" fill-opacity="${[.38, .6, .8, .92, 1][z]}"/>`; }).join('') + '</symbol>');
+  return `<svg viewBox="0 0 ${r1(w * 10)} ${r1(h * 10)}" aria-hidden="true"><use href="#${id}"/></svg>`;
+}
+const ico = (k, z, cls = '') => `<svg class="${cls}" width="${z}" height="${z}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[k]}</svg>`;
+const star3 = (n, z) => `<span class="st3" aria-hidden="true">${[0, 1, 2].map(i => `<svg width="${z}" height="${z}" viewBox="0 0 24 24"><path class="${i < n ? 'on' : ''}" d="${STAR}"/></svg>`).join('')}</span>`;
+const goldSum = (n, of) => `<span class="scr-sum">${ico('star', 18, 's-gold')}${say('of', { n, of })}</span>`;
+const day2 = d => (d ? d.slice(8) + '.' + d.slice(5, 7) + '.' + d.slice(2, 4) : '');
+const scrHead = (name, sum = '') => `<header class="scr-h"><div><button class="scr-b" data-scr="close" aria-label="${t('toGame')}">${ico('exit', 24)}</button><h2 id="scr-t">${name}</h2>${sum}</div></header>`;
+const front = () => { const b = mode === 'main' ? null : mainDone(); return lvl + +(mode === 'main' ? !!game && P.cleared(game) : b); };
+function pathHTML() {
+  used = new Map();
+  const at = front(), end = at + 5, ch = [...P.CHAPTERS, { from: P.LAST + 1, to: Math.max(end, P.LAST + 1) }];
+  const node = n => {
+    const v = look3(n), b = prog.best[n], name = partsName(n), crown = v.hard ? ico('master', 18, 'crown') : '', pic = `<span class="nd-p">${v.sils.map(i => mini(i, v.form)).join('')}</span>`, top = `<span class="nd-t">${n}${crown}</span>`, title = `<span class="nd-n">${name}</span>`, cls = v.hard ? ' hard' : '', about = t('dealShort', { n }) + ', ' + name + (v.hard ? ', ' + t(v.cls === 3 ? 'trialT' : 'hard').toLowerCase() : '');
+    if (n === at) return `<li><button class="nd now${cls}" data-scr="now" aria-current="step" aria-label="${about}. ${t('now')}">${top}${pic}${title}<span class="nd-b" style="justify-content:center">${t('nowShort')}</span></button></li>`;
+    if (b) return `<li><button class="nd done${cls}" data-n="${n}" aria-label="${about}. ${say('stars', { n: b.s })}${b.t ? ', ' + say('time', { a: clockText(b.t) }).toLowerCase() : ''}. ${t('repeat')}">${top}${pic}${title}<span class="nd-b">${star3(b.s, 15)}<span>${b.t ? clockText(b.t) : ''}</span></span></button></li>`;
+    return `<li><div class="nd next${cls}" role="img" aria-label="${about}. ${t('later')}">${top}${pic}${title}</div></li>`;
+  };
+  const body = ch.map((c, i) => {
+    if (i === P.CHAPTERS.length && at <= P.LAST - 5) return '';
+    const open = c.from <= end, list = []; for (let n = c.from; n <= c.to && n <= end; n++) if (n <= at || n > at || prog.best[n]) list.push(node(n));
+    const got = P.starsOf(prog, i), range = i < P.CHAPTERS.length ? `<small>№${c.from}–${c.to}</small>` : '';
+    return `<section class="sec"><div class="sec-h"><h3>${chapName(i)} ${LANG === 'en' ? range.replace('№', 'No. ') : range}</h3>${got ? `<span>${ico('star', 16, 's-gold')}${i < P.CHAPTERS.length ? say('of', { n: got, of: 3 * (c.to - c.from + 1) }) : got}</span>` : ''}</div>${open ? `<ol class="way">${list.join('')}</ol>` : `<p class="dim-t">${say('opens', { n: c.from - 1 })}</p>`}</section>`;
+  }).join('');
+  const defs = `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${[...used.values()].join('')}</svg>`; used = null;
+  return scrHead(t('path'), goldSum(P.CHAPTERS.reduce((a, _, i) => a + P.starsOf(prog, i), 0), 3 * P.LAST)) + `<div class="scr-in">${body}${defs}</div>`;
+}
+function awardsHTML() {
+  const pts = P.points(prog), rk = P.rankOf(pts), next = P.RANKS[rk + 1], from = P.RANKS[rk], K = v => say('num', { n: v });
+  const sect = (name, sum, html) => `<section class="sec"><div class="sec-h"><h3>${name}</h3>${sum ? `<span>${sum}</span>` : ''}</div>${html}</section>`;
+  const rank = `<section class="sec"><div class="rank"><span class="med">${ico('medal', 32)}</span><b>${say('rank', { r: rk })}</b><span>${say('pts', { n: pts })}</span>` + (next ? `<div class="bar" aria-hidden="true"><i style="width:${Math.round(100 * (pts - from) / (next - from))}%"></i></div><span class="to">${say('toRank', { r: rk + 1, n: next - pts })}</span>` : '') + '</div></section>';
+  const all = P.CHAPTERS.reduce((a, _, i) => a + P.starsOf(prog, i), 0), free = P.starsOf(prog, P.CHAPTERS.length);
+  const stars = sect(t('starsT'), say('of', { n: all, of: 3 * P.LAST }), `<ul class="rows">${P.CHAPTERS.map((c, i) => `<li><span>${chapName(i)}</span><b>${say('of', { n: P.starsOf(prog, i), of: 3 * (c.to - c.from + 1) })}</b></li>`).join('')}${free ? `<li><span>${t('free')}</span><b>${free}</b></li>` : ''}</ul>`);
+  const hard = c => Array.from({ length: c.to - c.from + 1 }, (_, i) => c.from + i).filter(n => prog.hard[n] || P.mapLevel(n, VER).hard), places = P.CHAPTERS.map(hard), got = places.flat().filter(n => prog.hard[n]).length, extra = Object.keys(prog.hard).map(Number).filter(n => n > P.LAST);
+  const sealLi = n => `<li><span class="med${prog.hard[n] ? '' : ' off'}">${ico('master', 28)}</span><span>${t('dealShort', { n })}<small>${day2(prog.hard[n]) || '—'}</small></span></li>`;
+  const seals = sect(t('sealsT'), say('of', { n: got, of: places.flat().length }), places.map((l, i) => `<p class="sub">${chapName(i)}</p><ul class="seals">${l.map(sealLi).join('')}</ul>`).join('') + (extra.length ? `<p class="sub">${t('free')}</p><ul class="seals">${extra.map(sealLi).join('')}</ul>` : ''));
+  const near = { own: [Object.values(prog.best).filter(r => r.h).length, 10], seals: [Object.keys(prog.hard).length, 10], week: [Math.max(prog.days, pannoOn ? P.dayWins(panno) : 0), 7], panno: [panno.got.length, P.ORDER.length] };
+  const signs = sect(t('marksT'), say('of', { n: Object.keys(prog.marks).length, of: P.MARKS.length }), `<ul class="signs">${[...P.MARKS].sort((a, b) => !!prog.marks[b] - !!prog.marks[a]).map(k => `<li class="sg"><span class="med${prog.marks[k] ? '' : ' off'}">${ico(MARK_ICON[k], 28)}</span><span><b>${say('mark', { k })}</b><small>${say('markHow', { k })}</small></span><em>${prog.marks[k] ? day2(prog.marks[k]) : near[k] && near[k][0] ? say('of', { n: Math.min(near[k][0], near[k][1]), of: near[k][1] }) : ''}</em></li>`).join('')}</ul>`);
+  const pan = pannoOn ? sect(t('panno'), say('of', { n: panno.got.length, of: P.ORDER.length }), `<div class="pan" role="img" aria-label="${say('have', { n: panno.got.length })}">${P.ORDER.map((_, i) => { const g = panno.got[i]; return `<svg class="stage" viewBox="-1 -1 54 68">${g ? tileSVG(46, g.m, 'free') : '<rect class="slot" x="1" y="1" width="48" height="62" rx="6" stroke-width="1.4" stroke-dasharray="3 5"/>'}</svg>`; }).join('')}</div><button class="wide-b" data-scr="panno">${t('seePanno')}</button>`) : '';
+  const rec = Object.entries(prog.best).filter(([, r]) => r.p).map(([n, r]) => ({ n: +n, ...r, per: r.t / look3(+n).pairs })), li = (q, v) => `<li><span>${t('dealShort', { n: q.n })} · ${partsName(q.n)}</span><b>${v}</b></li>`;
+  const fast = rec.filter(q => q.t).sort((a, b) => a.per - b.per).slice(0, 5), rich = [...rec].sort((a, b) => b.p - a.p).slice(0, 5), list = Object.entries(prog.best).map(([n, r]) => ({ n: +n, ...r })).sort((a, b) => a.n - b.n);
+  const recs = sect(t('recsT'), '', !rec.length ? `<p class="dim-t">${t('noRecs')}</p>` : `<div class="top2"><div><p class="sub">${t('fastT')}</p><ol class="rows">${fast.map(q => li(q, say('perPair', { n: q.per }))).join('')}</ol></div><div><p class="sub">${t('richT')}</p><ol class="rows">${rich.map(q => li(q, K(q.p))).join('')}</ol></div></div>`
+    + `<details><summary>${ico('next', 20)}${t('allRecs')}</summary><table class="rec"><thead><tr><th>№</th><th>${t('starsT')}</th><th>${t('total')}</th><th>${t('timeT')}</th></tr></thead><tbody>${list.map(q => `<tr><td>${q.n}</td><td>${star3(q.s, 15)}<span class="sr">${say('stars', { n: q.s })}</span></td>${q.p ? `<td>${K(q.p)}</td><td>${clockText(q.t)}</td>` : `<td colspan="2" class="dim-t">${t('noRec')}</td>`}</tr>`).join('')}</tbody></table></details>`);
+  return scrHead(t('awards')) + `<div class="scr-in">${rank}${signs}${seals}${stars}${pan}${recs}</div>`;
+}
+const $scr = $('scr');
+let scrAt = 0;
+function openScreen(kind) {
+  tick(); lastAct = 0; clearTimeout(idleT); clearTimeout(coverT); readProg(); panno = loadPanno();
+  scr = kind; scrAt = performance.now(); $scr.innerHTML = kind === 'path' ? pathHTML() : awardsHTML(); $scr.hidden = false; $scr.scrollTop = 0; stage.setAttribute('inert', '');
+  if (kind === 'path') { const e = $scr.querySelector('.now'); if (e) $scr.scrollTop = e.getBoundingClientRect().top + $scr.scrollTop - innerHeight / 2 + 40; LOG.add('path_open'); }
+  else { LOG.add('awards_open', { fresh: prog.fresh, marks: Object.keys(prog.marks).length }); if (prog.fresh) { prog = { ...prog, fresh: 0 }; saveProg(); relayoutFrame(); } }
+  (kb ? $scr.querySelector('.scr-b') : $scr).focus({ preventScroll: true });
+}
+function closeScreen() {
+  const was = scr; scr = null; $scr.hidden = true; $scr.innerHTML = ''; stage.removeAttribute('inert'); lastAct = Date.now();
+  if (kb) { const b = $frame.querySelector(`[data-act="${was === 'path' ? 'path' : 'menu'}"]`); if (b) b.focus({ preventScroll: true }); }
+  think();
+}
+$scr.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || (!kb && performance.now() - scrAt < 350)) return;
+  SND.wake(true);
+  const n = +b.dataset.n, a = b.dataset.scr;
+  if (!n && !a) return;
+  closeScreen();
+  if (n) replay(n); else if (a === 'now') { if (mode !== 'main') goMain(); else if (P.cleared(game)) newLevel(lvl + 1); } else if (a === 'panno') act('panno');
+});
+$scr.addEventListener('pointerdown', () => { kb = false; });
 let phone = matchMedia('(pointer: coarse)').matches;
 let form = 'base';
 let lvl = 1;
@@ -1616,12 +2051,13 @@ let vw = { w: 0, h: 0, s: 1, x: 0, y: 0 };
 let full = { w: 0, h: 0 }, inset = { l: 0, t: 0, r: 0, b: 0 };
 let game = null;
 let sel = null;
+let scr = null;
 let card = null;
 let sureAll = false;
 let passing = null;
 let dealt = -1e4;
 let sure = 0;
-const menuCard = () => ['rules', 'settings', 'panno', 'askMore', 'askShuffle'].includes(card);
+const menuCard = () => ['rules', 'settings', 'menu', 'panno', 'askMore', 'askShuffle'].includes(card);
 let skipDead = false;
 let limit = 3000;
 const THINK = 30;
@@ -1653,24 +2089,13 @@ let hold = null;
 let shown = [];
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const KEEP = new Set(['gone', 'shake', 'blk', 'fly', 'in', 'hint', 'new']);
-const LS = (() => {
-  const mem = {};
-  let ok = true;
-  try { localStorage.setItem('tiles-probe', '1'); localStorage.removeItem('tiles-probe'); } catch (e) { ok = false; }
-  return {
-    ok: () => ok,
-    get(k) { if (k in mem) return mem[k]; try { return localStorage.getItem(k); } catch (e) { return null; } },
-    set(k, v) { v = String(v); try { localStorage.setItem(k, v); delete mem[k]; return true; } catch (e) { mem[k] = v; return false; } },
-  };
-})();
-const parse = raw => { try { return JSON.parse(raw); } catch (e) { return null; } };
 const pad2 = n => String(n).padStart(2, '0');
 const today = () => { const d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); };
 const newId = () => 'p' + Array.from(crypto.getRandomValues(new Uint8Array(8)), v => v.toString(16).padStart(2, '0')).join('');
 const learn = Object.assign({}, parse(LS.get('tiles-learn')));
 let inTrain = null;
 const knew = k => !!(inTrain || learn)[k];
-function meld() { const o = parse(LS.get('tiles-learn')); if (o && typeof o === 'object') for (const k in o) if (!(k in learn) || (k === 'level' && o[k] > learn[k]) || k === 'won') learn[k] = o[k]; }
+function meld() { const o = parse(LS.get('tiles-learn')); if (o && typeof o === 'object') for (const k in o) if (!(k in learn) || (k === 'level' && o[k] > learn[k]) || /^won/.test(k)) learn[k] = o[k]; }
 function learnt(k, v = 1) {
   if (inTrain) { inTrain[k] = v; return; }
   if (learn[k] === v) return;
@@ -1690,14 +2115,12 @@ function loadPanno() {
   return p;
 }
 let panno = loadPanno();
-const FLAGS = { big: true, send: true };
-for (const q of (qs.get('flags') || '').split(',')) { const [k, v] = q.split(':'); if (k in FLAGS) FLAGS[k] = v !== '0'; }
 let SINK = '';
 const OUT = (() => {
   let going = false;
   const read = () => { const o = parse(LS.get('tiles-outbox')); return Array.isArray(o) ? o.filter(e => e && typeof e === 'object' && e.id) : []; }, write = l => LS.set('tiles-outbox', JSON.stringify(l.slice(-2000)));
   async function send() {
-    if (!SINK || !FLAGS.send || going) return;
+    if (!SINK || !SEND || going) return;
     const list = read().slice(0, 100);
     if (!list.length) return;
     going = true;
@@ -1711,7 +2134,7 @@ const OUT = (() => {
     if (left.length) send();
   }
   setInterval(() => { if (Date.now() - lastAct < 30000) { LOG.flush(); send(); } }, 30000);
-  return { send, add: l => { if (SINK && FLAGS.send) write([...read(), ...l]); } };
+  return { send, add: l => { if (SINK && SEND) write([...read(), ...l]); } };
 })();
 const LOG = (() => {
   let pend = [], timer = 0;
@@ -1735,7 +2158,7 @@ const LOG = (() => {
     add(e, x = {}) {
       if (mode === 'train' && e !== 'session_start' && e !== 'first_open') return;
       if (!LS.get('tiles-uid')) { LS.set('tiles-uid', newId()); this.add('first_open', { lang: LANG }); }
-      pend.push({ e, id: newId(), u: LS.get('tiles-uid'), d: today(), t: Date.now(), v: BUILD || 'dev', g: towers() + (pannoOn ? '+panno' : ''), mode, n: cur ? (mode === 'day' ? cur.date : cur.lvl) : null, form: game ? game.form : null, run: cur ? cur.id : null, map: P.MAP_V, ...(cur ? { deck: cur.deck, size: game.tiles.length, ...(cur.multi ? { part: cur.multi.i + 1, of: cur.multi.list.length } : {}) } : {}), ...x });
+      pend.push({ e, id: newId(), u: LS.get('tiles-uid'), d: today(), t: Date.now(), v: BUILD || 'dev', g: (V3 ? 'v3' : 'v2' + towers()) + (pannoOn ? '+panno' : ''), mode, n: cur ? (mode === 'day' ? cur.date : cur.lvl) : null, form: game ? game.form : null, run: cur ? cur.id : null, map: !cur ? VER : /^level:/.test(cur.deck) ? (cur.lvl > 2 ? 2 : VER) : /^m\d/.test(cur.deck) ? P.verOf(cur.deck) : VER, ...(cur ? { ...(mode === 'main' || mode === 'again' ? { ch: P.chapterOf(cur.lvl) + 1 } : {}),  deck: cur.deck, size: game.tiles.length, ...(cur.multi ? { part: cur.multi.i + 1, of: cur.multi.list.length } : {}) } : {}), ...x });
       if (e === 'board_win') { flush(); OUT.send(); } else if (!timer) timer = setTimeout(flush, 1500);
     },
   };
@@ -1780,7 +2203,7 @@ const SND = (() => {
   };
 })();
 let look = LS.get('tiles-look') === 'spark' ? 'spark' : 'meet';
-const KEY = { main: 'tiles-main', day: 'tiles-day' }, OLD_KEY = 'tiles-save', known = {};
+const KEY = { main: 'tiles-main', day: 'tiles-day', again: 'tiles-again' }, OLD_KEY = 'tiles-save', known = {};
 let crossed = '';
 const partWin = r => LOG.add('part_win', { ms: r.t, shelf: r.s, shuffles: r.f, slot: r.c, hints: r.h, undos: r.u });
 function save() {
@@ -1800,26 +2223,39 @@ function save() {
   wrote(LS.set(key, JSON.stringify({ ...(more ? P.packGame(more, partStart(more)) : P.packGame(cur, game)), rev })), 'game');
 }
 const rest = () => { const m = cur && cur.multi; return m && m.i < m.list.length - 1 ? m : null; };
-const partStart = c => { const m = c.multi, s = P.startPart(m.list[m.i]); return m.res.some(r => r.c) ? P.widen(s) : s; };
+const no = () => (mode === 'again' && cur ? cur.lvl : lvl);
+const slotsOf = c => (c && (c.mode === 'main' || c.mode === 'again') && /^m\d/.test(c.deck) ? P.mapLevel(c.lvl, P.verOf(c.deck)).cap : [2, 3]);
+const canMore = () => !!game && game.cap < slotsOf(cur)[1];
+const partStart = c => { const m = c.multi, s = P.startPart(m.list[m.i], slotsOf(c)[0]); return m.res.some(r => r.c) ? P.widen(s) : s; };
 function nextCtx() {
   const m = cur.multi, i = m.i + 1, { deck, sil } = m.list[i], { h, u, ...c } = cur;
   return { ...c, deck, sil, multi: { i, list: m.list, res: [...m.res, P.partResult(game, cur)] } };
 }
 function tally() {
-  const r = [...(cur && cur.multi ? cur.multi.res : []), P.partResult(game, cur || {})], sum = k => r.reduce((a, q) => a + q[k], 0);
-  return { s: sum('s'), f: sum('f'), c: sum('c'), h: sum('h'), u: sum('u'), clean: !sum('s') && !sum('f') };
+  const r = [...(cur && cur.multi ? cur.multi.res : []), P.partResult(game, cur || {})], sum = k => r.reduce((a, q) => a + (q[k] || 0), 0);
+  return { s: sum('s'), f: sum('f'), c: sum('c'), h: sum('h'), u: sum('u'), e: sum('e'), m: Math.max(...r.map(q => q.m || 0)), clean: !sum('s') && !sum('f') };
 }
+const allPairs = () => (cur.multi ? cur.multi.list.reduce((a, q) => a + q.faces.length, 0) : game.tiles.length) / 2;
+const points = () => { const m = cur.multi, was = m ? m.list.slice(0, m.i).reduce((a, q) => a + q.faces.length / 2, 0) : 0, ser = m ? m.res.reduce((a, r) => a + (r.e || 0), 0) : 0; return 10 * (was + game.tiles.length / 2 - P.leftPairs(game) + ser + (cur.ns ? 0 : game.ser)); };
 let oddSeals = null;
 const dueSeals = {};
 const copySeals = () => { if (oddSeals != null && LS.set('tiles-bad-progress', oddSeals)) oddSeals = null; return oddSeals == null; };
 function progressRec() {
-  const raw = LS.get('tiles-progress'), o = parse(raw);
-  if (o && o.v === 1 && o.hard && typeof o.hard === 'object') return o;
+  const raw = LS.get('tiles-progress'), o = parse(raw), good = P.readProgress(o);
+  if (good && o.v === 1) {
+    const kept = parse(LS.get('tiles-bad-progress')), k = kept && kept.v === 2 && P.readProgress(kept);
+    return k ? { ...k, hard: { ...good.hard, ...k.hard } } : good;
+  }
+  if (good) return good;
   if (raw != null) { oddSeals = raw; copySeals(); }
-  return { v: 1, hard: {} };
+  return (o && typeof o === 'object' && P.readProgress({ ...o, v: 2, hard: o.hard && typeof o.hard === 'object' ? o.hard : {} })) || P.newProgress();
 }
-progressRec();
+let prog = progressRec();
+function readProg() { if (!fails.seal) prog = progressRec(); }
+function passed() { readProg(); const q = P.passUpTo(prog, lvl); if (Object.keys(q.best).length > Object.keys(prog.best).length) { prog = q; saveProg(); } }
+const saveProg = () => wrote(copySeals() && LS.set('tiles-progress', JSON.stringify(prog)), 'seal');
 function saveSeals() {
+  if (V3) return saveProg();
   const o = progressRec();
   for (const n in dueSeals) o.hard[n] = o.hard[n] || dueSeals[n];
   const ok = copySeals() && LS.set('tiles-progress', JSON.stringify(o));
@@ -1837,17 +2273,36 @@ function wrote(ok, what) {
 function credit() {
   if (!cur || mode === 'train' || (result && result.id === cur.id)) return;
   meld();
-  const all = tally(), clean = all.clean, fresh = learn.won !== cur.id;
+  const all = tally(), clean = all.clean, wonAs = { main: 'won', again: 'wonAgain', day: 'wonDay' }[mode], fresh = learn[wonAs] !== cur.id && learn.won !== cur.id;
   let r = null;
-  if (pannoOn) {
+  if (pannoOn && mode !== 'again') {
     panno = loadPanno();
     r = P.award(panno, { id: cur.id, mode, m: cur.m, date: today(), clean });
     if (r.p !== panno) { panno = r.p; savePanno(); if (r.m != null) LOG.add('piece_awarded', { m: r.m, k: r.n }); }
   }
-  if (P.isHard(cur) && !progressRec().hard[lvl]) { dueSeals[lvl] = today(); saveSeals(); if (fresh) LOG.add('reward_granted', { kind: 'master' }); }
-  result = { m: null, n: panno.got.length, ...r, id: cur.id, fresh };
-  if (fresh) learnt('won', cur.id);
-  if (fresh && !(r && r.again)) { if (cur.multi) partWin(P.partResult(game, cur)); LOG.add('board_win', { clean, ms: Math.round(cur.ms || 0), pairs: (cur.multi ? cur.multi.list.reduce((a, q) => a + q.faces.length, 0) : game.tiles.length) / 2, shelf: all.s, shuffles: all.f, slot: all.c, hints: all.h, undos: all.u, tries: tries() }); }
+  const v3 = V3 ? noteWin(all, fresh) : null;
+  if (!V3 && P.isHard(cur) && !progressRec().hard[lvl]) { dueSeals[lvl] = today(); saveSeals(); if (fresh) LOG.add('reward_granted', { kind: 'master' }); }
+  result = { m: null, n: panno.got.length, ...r, id: cur.id, fresh, v3 };
+  if (fresh) learnt(wonAs, cur.id);
+  if (fresh && !(r && r.again)) { if (cur.multi) partWin(P.partResult(game, cur)); LOG.add('board_win', { clean, ms: Math.round(cur.ms || 0), pairs: allPairs(), shelf: all.s, shuffles: all.f, slot: all.c, hints: all.h, undos: all.u, tries: tries(), ...(v3 ? { score: v3.sc.total, stars: v3.sc.stars, sec: v3.sc.sec, norm: v3.sc.norm, series: v3.sc.ser, most: all.m, pace: v3.sc.pace } : {}) }); }
+}
+const scoreOf = all => P.score({ n: mode === 'day' ? 0 : no(), pairs: allPairs(), ser: all.e, h: all.h, s: all.s, f: all.f, ms: cur.ms, cls: P.isHard(cur) ? P.mapLevel(no(), P.verOf(cur.deck)).cls : 0 });
+function noteWin(all, fresh) {
+  readProg();
+  const was = prog.last[mode];
+  if (was && was.id === cur.id) return was;
+  if (cur.cut) { if (mode === 'main') { prog = P.passUpTo(prog, lvl + 1); saveProg(); } return null; }
+  const n = mode === 'day' ? 0 : no(), sc = scoreOf(all), seal = P.isHard(cur) && !prog.hard[n];
+  if (seal) prog = { ...prog, hard: { ...prog.hard, [n]: today() }, fresh: 1 };
+  const r = P.recordWin(prog, { mode, n, p: sc.total, stars: sc.stars, s: all.s, f: all.f, h: all.h, sec: sc.sec, norm: sc.norm, pairs: sc.pairs, most: all.m, date: today(), panno: panno.got.length, ...(mode === 'day' ? { deal: cur.date } : {}), ...(pannoOn ? { days: P.dayWins(panno) } : {}) }), b = r.pr.best[n];
+  const q = { id: cur.id, n, sc, up: r.up, quick: r.quick, had: r.had, was: r.prev ? r.prev.p : 0, wasT: r.prev ? r.prev.t : 0, best: b ? { p: b.p, t: b.t } : null, marks: r.marks, rank: r.rank, seal: !!seal };
+  prog = { ...r.pr, last: { ...r.pr.last, [mode]: q } };
+  saveProg();
+  if (!fresh) return q;
+  LOG.add('score', { base: sc.base, series: sc.series, hint: sc.hint, shelf: sc.shelf, mix: sc.mix, pace: sc.pace, k: sc.k, score: sc.total, stars: sc.stars, sec: sc.sec, norm: sc.norm, up: r.up });
+  if (r.star && r.prev) LOG.add('star_up', { from: r.prev.s, to: sc.stars });
+  for (const kind of [seal && 'master', ...r.marks.map(k => 'mark:' + k), r.rank != null && 'rank:' + r.rank].filter(Boolean)) LOG.add('reward_granted', { kind });
+  return q;
 }
 function load(which) {
   const key = KEY[which], raw = LS.get(key);
@@ -1899,9 +2354,32 @@ function dayInfo() {
   return { ...q, ratio: say('ratio', { n }), aria: q.l1 + '. ' + q.l2 };
 }
 const leftText = () => { if (passing) return passing.left; const n = game ? P.leftPairs(game) : 0, m = cur && cur.multi; return m ? say('part', { i: m.i + 1, of: m.list.length, n }) : say('left', { n }); };
+const clockText = sec => Math.floor(sec / 60) + ':' + pad2(sec % 60);
+let statMock = null;
+function statBody(x, y, fs, room) {
+  if (!game || !cur) return '';
+  const m = cur.multi, T = Math.round(fs * .95), [n, p, f, k, top] = statMock || [passing ? m.list[m.i + 1].faces.length / 2 : P.leftPairs(game), points(), game.fam == null ? null : game.face, no() > 2 || mode === 'day' ? game.run : 0, 160 * Math.round(allPairs() / 10)], max = Math.max(top, p);
+  const long = q => say('pts', { n: q }), short = q => say('num', { n: q }), fixed = fs * .95 + T * 1.13 + 3, words = (w, q) => tw(w(44), fs) + tw(q(max), fs, 700) + tw(k > 9 ? '×12' : '×9', fs, 700), fit = (w, q) => (room - fixed) / words(w, q);
+  const pick = [[n => say('left', { n }), long, 1], [n => say('pairs', { n }), long, .9], [n => say('pairs', { n }), short, 1], [String, short, 0]], [w, q] = pick.find(([w, q, c]) => fit(w, q) >= c), c = Math.min(1, fit(w, q));
+  let at = x, s = '';
+  const put = (cls, text, wt) => { const l = tw(text, fs, wt) * c; s += `<text class="${cls}" x="${r1(at)}" y="${r1(y)}" font-size="${fs}"${c < 1 ? ` textLength="${r1(l)}" lengthAdjust="spacingAndGlyphs"` : ''}>${text}</text>`; at += l; };
+  put('tx2 w6 left', w(n), 600);
+  s += `<circle class="dotsep" cx="${r1(at + fs * .3)}" cy="${r1(y - fs * .33)}" r="${r1(fs * .1)}"/>`; at += fs * .6;
+  put('tx w7 pts', q(p), 700); at += fs * .35;
+  if (f != null && k > 1) { s += tileSVG(T, f, 'free', `transform="translate(${r1(at)} ${r1(y - fs * .33 - T * .72)})"`); at += T * 1.13 + 3; put('tx w7', '×' + k, 700); }
+  return s;
+}
+const statLabel = () => leftText() + '. ' + say('stat', { n: points(), f: game.fam, k: game.run });
+let showTime = LS.get('tiles-time') === 'on';
+const secNow = () => Math.floor(((cur.ms || 0) + (lastAct && !document.hidden && !card && !scr && !P.cleared(game) ? Math.min(Date.now() - lastAct, 30000) : 0)) / 1000);
+setInterval(() => { if (!showTime || !cur || !game) return; const e = $frame.querySelector('.clock'); if (e) { const v = clockText(secNow()); if (e.textContent !== v) e.textContent = v; } }, 250);
+let home = 1;
+const mainDone = () => { const b = load('main'); return !!(b && !b.bad && P.cleared(b.state)); };
+const againName = () => { const m = cur.multi, i = m ? ' · ' + (m.i + 1 + !!passing) + '/' + m.list.length : '', q = t('dealShort', { n: no() }); return { long: t('againT') + ' · ' + q + i, short: t('againT') + ' ' + q + i }; };
 const frameCtx = () => ({
-  ...(mode === 'day' ? { long: say('name', { a: cur.m }), short: say('name', { a: cur.m }) } : mode === 'train' ? { long: t('sample'), short: t('sample') } : { long: cur && cur.multi ? t('dealShort', { n: lvl }) : t('deal', { n: lvl, name: silName(cur ? cur.sil : 0) }), short: t('dealShort', { n: lvl }) }),
-  exit: mode === 'main' ? null : mode === 'day' || trainBack === 'main' ? { long: mode === 'day' ? say('toDeal', { n: lvl }) : t('toGame'), short: t('dealShort', { n: lvl }) } : { long: t('toGame'), short: t('back') },
+  ...(mode === 'day' ? { long: say('name', { a: cur.m }), short: say('name', { a: cur.m }) } : mode === 'train' ? { long: t('sample'), short: t('sample') } : mode === 'again' ? againName() : { long: cur && cur.multi ? t('dealShort', { n: no() }) + (V3 ? ' · ' + say('of', { n: cur.multi.i + 1 + !!passing, of: cur.multi.list.length }) : '') : t('deal', { n: no(), name: silName(cur ? cur.sil : 0) }), short: t('dealShort', { n: no() }) + (V3 && cur && cur.multi ? ' · ' + (cur.multi.i + 1 + !!passing) + '/' + cur.multi.list.length : '') }),
+  ...(V3 && mode !== 'train' ? { stat: true, clock: showTime } : {}), most: slotsOf(cur)[1],
+  exit: mode === 'main' ? null : mode === 'again' ? { long: say('toDeal', { n: home }), short: t('dealShort', { n: home }) } : mode === 'day' || trainBack === 'main' ? { long: mode === 'day' ? say('toDeal', { n: lvl }) : t('toGame'), short: t('dealShort', { n: lvl }) } : { long: t('toGame'), short: t('back') },
   hard: P.isHard(cur), left: leftText(), day: dayInfo(), pos: game ? game.tiles : [], shelf: game ? game.shelf.length : 0, cap: game ? game.cap : 2 });
 const slotRect = i => ({ x: G.slots[i].x, y: G.slots[i].y, w: G.SW, h: G.SH });
 const quiet = fn => { stage.classList.add('still'); fn(); void stage.getBoundingClientRect(); stage.classList.remove('still'); };
@@ -1952,7 +2430,8 @@ function sync() {
 function marks() {
   if (!game) return;
   const k = game.shelf.length, text = leftText(), slot = !!(tip && tip.slot);
-  $frame.querySelectorAll('text.left').forEach(e => {
+  $frame.querySelectorAll('g.stat').forEach(e => { const s = statBody(+e.dataset.x, +e.dataset.y, +e.dataset.fs, +e.dataset.room); if (e.dataset.was !== s) { e.innerHTML = e.dataset.was = s; e.setAttribute('aria-label', statLabel()); } });
+  $frame.querySelectorAll('text.left[data-fs]').forEach(e => {
     if (e.textContent === text) return;
     const f = headFit(text, +e.dataset.fs, +e.dataset.room, 600);
     e.textContent = text; e.setAttribute('font-size', f.fs);
@@ -1970,7 +2449,7 @@ const judged = s => (s.alive == null ? P.judge(s, limit, THINK) : s);
 const judgedAll = s => { const line = [], end = Date.now() + 400; for (let p = s; p; p = p.prev) line.push(p); const v = line.map(p => p.alive || (Date.now() < end ? P.solve(p, limit, THINK).status : 'unknown')); return line.reduceRight((prev, p, i) => ({ ...p, prev, alive: v[i] }), null); };
 const live = $('live');
 function baseTip() {
-  if (saveBad() && !hushed) return { k: 'save', text: t(fails.game ? 'saveErr' : fails.panno ? 'saveErrP' : 'saveErrS'), act: 'resave' };
+  if (saveBad() && !hushed) return { k: 'save', text: t(fails.game ? 'saveErr' : fails.panno ? 'saveErrP' : V3 ? 'saveErrR' : 'saveErrS'), act: 'resave' };
   if (pannoTold) return { k: 'pannoBad', text: t('pannoBad'), act: 'told' };
   if (!LS.ok() && !warned && mode !== 'train') return { k: 'store', text: t('noStore') };
   return mode === 'main' && !knew('first') && game && !P.cleared(game) && !held ? { k: 'first', text: t('first') } : null;
@@ -1997,14 +2476,16 @@ function showHint() {
   if (!P.pairs(game).length) return lesson(true);
   const h = P.hint(game, limit, THINK), m = h.move, text = m.t === 'pair' ? say('hintPair', { a: face(m.a) }) : say('hintShelf', { a: face(m.a), at: P.where(game, m.a) });
   setTip({ k: 'hint', ids: m.t === 'pair' ? [m.a, m.b] : [m.a], slot: m.t === 'shelf', text: h.kind === 'mark' ? text : say(h.kind, { text }) });
-  cur.h = (cur.h || 0) + 1; save();
+  cur.h = (cur.h || 0) + 1; game = P.snap(game); save(); marks();
   LOG.add('hint_used', { kind: h.kind, move: m.t, left: P.leftPairs(game) });
+  if (m.t === 'shelf') LOG.add('advice_shown', { by: 'button', left: P.leftPairs(game) });
 }
 function lesson(asked) {
   if (!game || card || busy.size || leaving || fly || P.cleared(game) || P.stuck(game) || P.pairs(game).length || (tip && tip.k === 'shelf')) return;
   const p = P.shelfPlan(game, limit, THINK), a = p ? p.a : game.tiles.findIndex((q, i) => P.open(game, i) && !game.shelf.includes(i));
-  if (asked) { cur.h = (cur.h || 0) + 1; save(); LOG.add('hint_used', { kind: p && p.sure ? 'path' : 'maybe', move: 'shelf', left: P.leftPairs(game) }); }
+  if (asked) { cur.h = (cur.h || 0) + 1; game = P.snap(game); save(); marks(); LOG.add('hint_used', { kind: p && p.sure ? 'path' : 'maybe', move: 'shelf', left: P.leftPairs(game) }); }
   if (!p && !asked) return;
+  LOG.add('advice_shown', { by: asked ? 'button' : 'auto', left: P.leftPairs(game) });
   const text = p && p.pair ? say('shelf', { a: face(p.a), at: P.where(game, p.a), b: p.open == null ? null : face(p.open) }) : t('shelfAny');
   setTip({ k: 'shelf', ids: [a], slot: true, text: asked ? say(p && p.sure ? 'path' : 'maybe', { text }) : text });
 }
@@ -2020,7 +2501,7 @@ function think() {
   clearTimeout(idleT);
   if (!game || card || held || P.cleared(game) || P.stuck(game)) return;
   if (P.pairs(game).length) { if (!knew('idle')) idleT = setTimeout(showPair, 5000); return; }
-  if (game.alive !== 'dead') idleT = setTimeout(lesson, knew('back') ? 8000 : 2000);
+  if (game.alive !== 'dead' && !(V3 && mode !== 'train' && no() > 10)) idleT = setTimeout(lesson, knew('back') ? 8000 : 2000);
 }
 function follow() {
   const m = last;
@@ -2038,6 +2519,7 @@ function follow() {
     return setTip({ k: 'back', ids: own, text: say('back', { a: face(own[0]) }) });
   }
   if (m.t === 'shelf' && mode !== 'train' && !knew('put')) { learnt('put'); return setTip({ k: 'put', text: t('put') + (mode === 'day' && P.dayStatus(panno, today()) === 'open' && cur.m === P.dayMotif(panno, today()) ? ' ' + t('putDay') : '') }); }
+  if (V3 && mode !== 'train' && m.t === 'pair' && game.run === 2 && no() > 2 && !cur.ns && !knew('series')) { learnt('series'); return setTip({ k: 'series', text: t('series') }); }
   if (calm.matches && open.length) { const text = say('opened', { list: open.map(face) }); if (inStrip(text)) setTip({ k: 'open', text }); else live.textContent = text; }
 }
 function handFocus(id) {
@@ -2048,7 +2530,7 @@ function handFocus(id) {
 }
 function tick() {
   const now = Date.now();
-  if (cur && lastAct) cur.ms = (cur.ms || 0) + Math.min(now - lastAct, 30000);
+  if (cur && lastAct && !card && !scr) cur.ms = (cur.ms || 0) + Math.min(now - lastAct, 30000);
   lastAct = now;
 }
 function poke() {
@@ -2058,20 +2540,20 @@ function poke() {
 function closeCard() {
   if (!card) return;
   const f = $card.contains(document.activeElement);
-  card = null; $card.innerHTML = '';
+  card = null; $card.innerHTML = ''; lastAct = Date.now();
   for (const g of [$frame, $board, $shelf, $tip]) g.removeAttribute('aria-hidden');
   if (f && kb) focusTile(foc);
 }
 function drawCard(enter) {
   const k = clamp(view.k || 1, 1, 1.5), q = scrimRect(), w = vw.w / k, h = vw.h / k, scr = { x: q.x / k, y: q.y / k, w: q.w / k, h: q.h / k };
   const f = $card.contains(document.activeElement) ? document.activeElement.dataset.act : null;
-  $card.innerHTML = `<g transform="scale(${k})">${card === 'rules' ? howSVG(w, h, scr, enter) : card === 'settings' ? settingsSVG(w, h, scr, enter) : sheet(w, h, scr, enter, cardSpec(card, game, result))}</g>`;
+  $card.innerHTML = `<g transform="scale(${k})">${card === 'rules' ? howSVG(w, h, scr, enter) : card === 'settings' || card === 'menu' ? settingsSVG(w, h, scr, enter) : sheet(w, h, scr, enter, cardSpec(card, game, result))}</g>`;
   for (const g of [$frame, $board, $shelf, $tip]) g.setAttribute('aria-hidden', true);
   const b = f ? $card.querySelector(`[data-act="${f}"]`) || $card.querySelector('.btn.pri') : kb && enter ? $card.querySelector('.btn.pri') : null;
   if (b) b.focus({ preventScroll: true });
 }
 let cardAt = -1e4;
-function openCard(kind) { cardAt = performance.now(); clearTimeout(idleT); tip = null; drawTip(); card = kind; sure = 0; copied = false; drawCard(true); live.textContent = $card.querySelector('.card-g').getAttribute('aria-label') + '. ' + [...$card.querySelectorAll('.card-g > text.w6' + (kind === 'done' ? ', .card-g > .seal-tx' : ''))].map(e => e.textContent).join(' '); }
+function openCard(kind) { tick(); cardAt = performance.now(); clearTimeout(idleT); tip = null; drawTip(); card = kind; sure = 0; copied = false; drawCard(true); live.textContent = $card.querySelector('.card-g').getAttribute('aria-label') + '. ' + [...$card.querySelectorAll('.card-g > text.w6' + (kind === 'done' ? ', .card-g > .seal-tx' : ''))].map(e => e.textContent).join(' ') + (kind === 'done' && result && result.v3 ? ' ' + say('stars', { n: result.v3.sc.stars }) + '. ' + say('score', { n: result.v3.sc.total }) : ''); }
 function burst(el, T) {
   const m = /translate\(([-\d.]+) ([-\d.]+)\)/.exec(el.getAttribute('transform'));
   if (!m || calm.matches) return;
@@ -2225,15 +2707,18 @@ function askRestart(all = false) {
   if (first) { drawCard(false); live.textContent = t(all ? 'sureFirst' : 'sure'); }
 }
 function act(name) {
-  if (['rules', 'settings', 'panno'].includes(name) && !menuCard()) { if (!card || (name === 'panno' && card === 'done')) { closeCard(); if (name === 'rules') howPage = 0; panno = loadPanno(); openCard(name); } return; }
+  if (name === 'path' || name === 'awards') { if (!card || card === 'menu') { closeCard(); openScreen(name); } return; }
+  if (card === 'menu' && (name === 'rules' || name === 'settings')) closeCard();
+  if (['rules', 'settings', 'panno', 'menu'].includes(name) && !menuCard()) { if (!card || (name === 'panno' && card === 'done')) { closeCard(); if (name === 'rules') howPage = 0; panno = loadPanno(); openCard(name); } return; }
   if (menuCard()) {
     if (name !== 'restart' && name !== 'restartAll') sure = 0;
     if (name === 'pgPrev' || name === 'pgNext') { howPage += name === 'pgNext' ? 1 : -1; return drawCard(false); }
     if (name === 'sound') { SND.toggle(); return drawCard(false); }
+    if (name === 'time') { showTime = !showTime; LS.set('tiles-time', showTime ? 'on' : 'off'); relayoutFrame(); return drawCard(false); }
     if (name === 'look') { look = look === 'meet' ? 'spark' : 'meet'; LS.set('tiles-look', look); return drawCard(false); }
     if (name === 'edge') { panno = loadPanno(); panno.edge = +!panno.edge; savePanno(); return relayoutFrame(); }
     if (name === 'copyLog') { LOG.flush(); navigator.clipboard.writeText(LS.get('tiles-log') || '[]').then(() => { copied = true; if (card === 'settings') drawCard(false); }).catch(() => {}); return; }
-    if (name === 'restart' || name === 'restartAll') { if (card === 'settings') askRestart(name === 'restartAll' && !!cur.multi); return; }
+    if (name === 'restart' || name === 'restartAll') { if (card === (V3 ? 'menu' : 'settings')) askRestart(name === 'restartAll' && !!cur.multi); return; }
     if (['askMore', 'askShuffle'].includes(card)) learnt(card);
     closeCard();
     if (name === 'try') return train();
@@ -2243,7 +2728,8 @@ function act(name) {
   if (name === 'resave') { save(); if (pannoOn) savePanno(); if (fails.seal) saveSeals(); if (saveBad()) { hushed = true; if (!card) setTip({ k: 'saveNo', text: t('saveNo') }); } if (card) drawCard(false); return; }
   if (name === 'told') { pannoTold = false; return drawTip(); }
   if (name === 'exit') return leave();
-  if (name === 'next') { if (mode === 'main' && game && P.cleared(game)) newLevel(lvl + 1); return; }
+  if (name === 'next') { if (game && P.cleared(game)) { if (mode === 'main') newLevel(lvl + 1); else if (mode === 'again') leave(); } return; }
+  if (name === 'repeat') { if (game && P.cleared(game) && mode !== 'day') replay(no(), sameList()); return; }
   if (name === 'claim') return claim();
   if (name === 'day') return openDay();
   if (!game || card === 'done' || P.cleared(game)) return;
@@ -2252,20 +2738,20 @@ function act(name) {
     if (card !== 'dead') return;
     const n = P.retreat(game);
     let s = game;
-    for (let k = n; k > 0; k--) s = s.prev;
+    for (let k = n; k > 0; k--) s = P.undo(s);
     skipDead = false; cur.u = (cur.u || 0) + n; LOG.add('undo', { k: n, left: P.leftPairs(game) }); LOG.add('dead_back', { k: n });
     return apply(s);
   }
   if (name === 'restart') return card ? askRestart() : restart();
-  if (name === 'more') return card ? act('moreDo') : game.cap > 2 ? undefined : knew('askMore') ? act('moreDo') : openCard('askMore');
+  if (name === 'more') return card ? act('moreDo') : !canMore() ? undefined : knew('askMore') ? act('moreDo') : openCard('askMore');
   if (name === 'shuffle') return card ? act('shuffleDo') : knew('askShuffle') ? act('shuffleDo') : openCard('askShuffle');
   if (name === 'moreDo') {
-    if (game.cap > 2) return;
+    if (!canMore()) return;
     skipDead = false; game = judgedAll(P.widen(game));
     save(); closeCard(); clearTip(); relayout(); settle();
     return;
   }
-  if (name === 'undo') { if (game.prev) { skipDead = false; cur.u = (cur.u || 0) + 1; LOG.add('undo', { k: 1, left: P.leftPairs(game) }); apply(game.prev); } return; }
+  if (name === 'undo') { if (game.prev) { skipDead = false; cur.u = (cur.u || 0) + 1; LOG.add('undo', { k: 1, left: P.leftPairs(game) }); apply(P.undo(game)); } return; }
   if (name === 'shuffleDo') {
     skipDead = false; LOG.add('shuffle', { left: P.leftPairs(game) });
     return apply(P.reshuffle(game, P.hashStr(cur.deck + ':' + game.shuffles)).state, true);
@@ -2296,7 +2782,8 @@ const dealIn = () => popIn([...$board.children]);
 function begin(c, st, o = {}) {
   inTrain = c.mode === 'train' ? {} : null;
   if (passing) { clearTimeout(passing.timer); passing = null; }
-  cur = c; mode = c.mode; form = st.form; game = st; if (mode === 'main') lvl = c.lvl;
+  cur = c; mode = c.mode; form = st.form; game = st; if (mode === 'main') { lvl = c.lvl; if (V3) passed(); }
+  if (mode === 'again') home = lvl + mainDone();
   gen++; sel = null; fly = null; busy.clear(); leaving = 0; hold = null; last = null; tip = null; nope = false; foc = null; lift.clear(); shown = []; els.clear(); card = null; sure = 0; skipDead = false; shelfWin = false;
   $board.innerHTML = ''; $shelf.innerHTML = ''; $fx.innerHTML = ''; closeCard(); $card.innerHTML = '';
   for (const g of [$frame, $board, $shelf, $tip]) g.removeAttribute('aria-hidden');
@@ -2310,33 +2797,45 @@ function begin(c, st, o = {}) {
 function newLevel(n) {
   n = Number.isInteger(n) && n >= 1 ? n : 1;
   measure();
-  if (n === 4 && !towers()) LS.set('tiles-towers', crypto.getRandomValues(new Uint8Array(1))[0] % 2 ? 'b' : 'a');
-  const f = P.pickVariant(n, vw.w, vw.h, phone, FLAGS.big);
-  openParts(n, P.dealParts(n, f, { pilot: n === 4 && towers() === 'b', big: FLAGS.big }));
+  if (!V3 && n === 4 && !towers()) LS.set('tiles-towers', crypto.getRandomValues(new Uint8Array(1))[0] % 2 ? 'b' : 'a');
+  openParts(n, freshList(n));
   if (held) return;
   tried(n); LOG.add('board_start', { first: !(learn.level >= n), tries: tries() });
-  if (P.isHard(cur) && !card && !(tip && tip.text) && !(learn.hardSeen >= 3)) { learnt('hardSeen', (learn.hardSeen || 0) + 1); setTip({ k: 'hard', text: t('hardStart'), mark: 'master' }); }
+  const [one, max] = slotsOf(cur), key = one === 1 ? 'hardOne' : max === 2 ? 'hardTwo' : 'hardStart', seen = key === 'hardStart' ? 'hardSeen' : key;
+  if (P.isHard(cur) && !card && !(tip && tip.text) && !(learn[seen] >= (key === 'hardStart' ? 3 : 2))) { learnt(seen, (learn[seen] || 0) + 1); setTip({ k: 'hard', text: t(key), mark: 'master' }); }
   if (!(learn.level >= n)) learnt('level', n);
 }
-function openParts(n, list) {
-  begin({ mode: 'main', id: newId(), deck: list[0].deck, sil: list[0].sil, lvl: n, ms: 0, ...(list.length > 1 ? { multi: { i: 0, list, res: [] } } : {}) }, judged(P.startPart(list[0])));
+const freshList = n => P.dealParts(n, P.pickVariant(n, vw.w, vw.h, phone, VER), { pilot: !V3 && n === 4 && towers() === 'b', ver: VER });
+function openParts(n, list, m = 'main') {
+  const c = { mode: m, id: newId(), deck: list[0].deck, sil: list[0].sil, lvl: n, ms: 0, ...(list.length > 1 ? { multi: { i: 0, list, res: [] } } : {}) };
+  begin(c, judged(P.startPart(list[0], slotsOf(c)[0])));
 }
-const tries = () => { const [n, k] = String(learn[mode === 'day' ? 'triesDay' : 'tries'] || '').split(':'); return n === String(mode === 'day' ? cur.date : lvl) ? +k : 1; };
-function tried(n) { const key = mode === 'day' ? 'triesDay' : 'tries', [m, k] = String(learn[key] || '').split(':'); learnt(key, n + ':' + (m === String(n) ? +k + 1 : 1)); }
+function replay(n, list) {
+  if (held) return;
+  const b = list ? null : load('again'), on = b && !b.bad && b.c.lvl === n && (b.state.prev || (b.c.multi && b.c.multi.i)) && !P.cleared(b.state) ? b : null;
+  measure();
+  if (on) resume(on); else openParts(n, list || freshList(n), 'again');
+  if (!on) tried(n);
+  LOG.add('replay_start', { from: list ? 'win' : 'path', stars: prog.best[n] ? prog.best[n].s : 0, resume: !!on });
+}
+const sameList = () => { if (cur.multi) return cur.multi.list; let r = game; while (r.prev) r = r.prev; return [{ sil: cur.sil, form: r.form, deck: cur.deck, faces: r.tiles.map(q => q.face) }]; };
+const triesKey = () => ({ day: 'triesDay', again: 'triesAgain' })[mode] || 'tries';
+const tries = () => { const [n, k] = String(learn[triesKey()] || '').split(':'); return n === String(mode === 'day' ? cur.date : no()) ? +k : 1; };
+function tried(n) { const key = triesKey(), [m, k] = String(learn[key] || '').split(':'); learnt(key, n + ':' + (m === String(n) ? +k + 1 : 1)); }
 function restartAll() {
   LOG.add('restart', { all: true });
-  openParts(lvl, cur.multi.list);
-  tried(lvl); LOG.add('board_start', { first: false, tries: tries() });
+  openParts(no(), cur.multi.list, mode);
+  tried(no()); LOG.add('board_start', { first: false, tries: tries() });
 }
 function restart() {
   if (mode === 'train') return train();
   let r = game; while (r.prev) r = r.prev;
   LOG.add('restart', { left: P.leftPairs(game) });
-  if (cur.cut) return newLevel(lvl);
+  if (cur.cut) return mode === 'again' ? openParts(no(), freshList(no()), mode) : newLevel(lvl);
   const m = cur.multi, part = m && m.i;
-  begin({ ...cur, id: part ? cur.id : newId(), ms: part ? m.res[m.i - 1].t : 0, h: 0, u: 0 }, judged(part ? (game.cap > 2 ? P.widen(partStart(cur)) : partStart(cur)) : P.start({ form: r.form, tiles: r.tiles })));
+  begin({ ...cur, ...(part ? {} : { ns: undefined }), id: part ? cur.id : newId(), ms: part ? m.res[m.i - 1].t : 0, h: 0, u: 0 }, judged(part ? (game.cap > 2 ? P.widen(partStart(cur)) : partStart(cur)) : P.start({ form: r.form, tiles: r.tiles }, slotsOf(cur)[0])));
   if (part) return LOG.add('part_start', { again: true });
-  tried(mode === 'day' ? cur.date : lvl);
+  tried(mode === 'day' ? cur.date : no());
   LOG.add('board_start', { first: false, tries: tries() });
 }
 function resume(b) { begin(b.c, judgedAll(b.state), { keep: !!known[KEY[b.c.mode]] }); if (!P.cleared(b.state)) { const a = tally(); LOG.add('board_resume', { k: P.moves(b.state).length, left: P.leftPairs(game), tries: tries(), ms: Math.round(cur.ms || 0), shelf: a.s, shuffles: a.f, slot: a.c, hints: a.h, undos: a.u }); }
@@ -2356,7 +2855,7 @@ function mend(how) {
   if (which === 'day') return newDay();
   begin({ ...cur, id: newId() }, game);
 }
-function goMain() { const b = load('main'); if (b && b.bad) return broken('main', b.raw); if (b) resume(b); else newLevel(lvl); }
+function goMain() { const b = load('main'); if (b && b.bad) return broken('main', b.raw); if (b && mode === 'again' && P.cleared(b.state)) return newLevel(b.c.lvl + 1); if (b) resume(b); else newLevel(lvl); }
 function openDay() {
   const b = load('day');
   if (b && b.bad) return broken('day', b.raw);
@@ -2385,7 +2884,7 @@ function train() {
   begin({ mode: 'train', id: newId(), deck: 'level:2', sil: 1, ms: 0 }, judged({ ...st, prev: null }));
 }
 function leave() {
-  if (mode === 'train' && trainBack === 'day') { const b = load('day'); if (b && !b.bad) return resume(b); }
+  if (mode === 'train' && trainBack !== 'main') { const b = load(trainBack); if (b && !b.bad) return resume(b); }
   if (mode !== 'main') goMain();
 }
 stage.addEventListener('pointerdown', () => { kb = false; });
@@ -2430,6 +2929,13 @@ function walk([dx, dy]) {
 }
 addEventListener('keydown', e => {
   const k = e.key, arrow = ARROWS[k];
+  if (scr) {
+    kb = true;
+    if (k === 'Escape') { e.preventDefault(); closeScreen(); }
+    else if (e.repeat && (k === 'Enter' || k === ' ')) e.preventDefault();
+    else if (k === 'Tab') { const l = [...$scr.querySelectorAll('button:not([disabled]), summary')], a = document.activeElement, i = l.indexOf(a), to = e.shiftKey ? (i <= 0 ? l[l.length - 1] : null) : i === l.length - 1 ? l[0] : null; if (to) { e.preventDefault(); to.focus(); } }
+    return;
+  }
   if (SCROLL_KEYS.has(k) || k === 'Backspace') e.preventDefault();
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (k === 'Tab') {
@@ -2444,6 +2950,7 @@ addEventListener('keydown', e => {
   kb = true;
   SND.wake(true);
   if (stale()) return;
+  if (enter) e.preventDefault();
   const f = document.activeElement, on = f && stage.contains(f) && f !== stage && (!card || $card.contains(f)) ? f : null;
   if (passing) { if (enter) skipPass(); return; }
   if (enter && on) return press(on);
@@ -2458,7 +2965,7 @@ addEventListener('keydown', e => {
   if (k === 'Escape') return clearTip();
   if (undoKey) act('undo'); else if (hintKey) act('hint');
 });
-addEventListener('storage', e => { if (e.key === KEY[mode]) stale(); else if (e.key === 'tiles-learn') meld(); else if (e.key === 'tiles-panno' && !card) { panno = loadPanno(); relayoutFrame(); } });
+addEventListener('storage', e => { if (e.key === KEY[mode]) stale(); else if (e.key === 'tiles-learn') meld(); else if (e.key === 'tiles-progress') { readProg(); if (!card) relayoutFrame(); } else if (e.key === 'tiles-panno' && !card) { panno = loadPanno(); relayoutFrame(); } });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { tick(); lastAct = 0; } else { lastAct = Date.now(); if (!stale()) newDate(); } });
 function newDate() { if (shownDay && shownDay !== today() && game && !busy.size && !leaving && !fly) { panno = loadPanno(); relayoutFrame(); } }
 setInterval(newDate, 30000);
@@ -2502,12 +3009,14 @@ const ask = +qs.get('level'), asked = Number.isSafeInteger(ask) && ask > 0;
   const main = load('main');
   if (main && !main.bad) lvl = main.c.lvl;
   if (main && main.bad) return broken('main', main.raw);
+  if (V3) passed();
   owed();
   if (asked) return main && !main.bad && main.c.lvl === ask && !P.cleared(main.state) ? resume(main) : newLevel(ask);
   if (LS.get('tiles-mode') === 'day' && pannoOn) {
     const b = load('day'), won = b && b.c && panno.wins[b.c.id];
     if (b && !b.bad && (!P.cleared(b.state) || (won && won.date === today()))) return resume(b);
   }
+  if (V3 && LS.get('tiles-mode') === 'again') { const b = load('again'); if (b && !b.bad && !P.cleared(b.state)) return resume(b); }
   if (main) resume(main); else newLevel(1);
 })();
 LOG.visit();
@@ -2519,7 +3028,7 @@ if (asked || qs.has('example')) {
 })();
 </script>
 <script>(function(){
-var cur='7ff95e2';
+var cur='0e27658';
 function check(){
   fetch(location.pathname+'?build-check='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
     var m=t.match(/name="tiles-build" content="(\w+)/);if(!m||m[1]===cur)return;

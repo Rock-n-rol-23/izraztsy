@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Узорелло — найди пару</title>
-<meta name="tiles-build" content="8a49a53 2026-12-25T07:33:28Z">
+<meta name="tiles-build" content="bb809db 2026-12-25T14:45:18Z">
 <meta name="robots" content="noindex">
 <meta name="description" content="Спокойный пасьянс из расписных плиток. Пробная версия: откройте и играйте, устанавливать ничего не нужно.">
 <meta name="theme-color" content="#1F4034">
@@ -537,7 +537,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (v, v0, v1, a, b) => a + (b - a) * clamp((v - v0) / (v1 - v0), 0, 1);
 function frames(W, H, s = BASE, phone = true, slim = false) {
   const out = [];
-  if (slim) out.push({ frame: 'portrait', labels: false, k: 1, zone: { x: 8, y: 56, w: W - 16, h: H - 168 }, nav: { x: 0, y: 0, w: W, h: 56 }, tools: { x: 0, y: H - 112, w: W, h: 112 } });
+  if (slim) out.push({ frame: 'portrait', labels: false, k: 1, zone: { x: 8, y: 56, w: W - 16, h: H - 188 }, nav: { x: 0, y: 0, w: W, h: 56 }, tools: { x: 0, y: H - 132, w: W, h: 132 } });
   else {
     const k = clamp(Math.min(W / 375, H / 812), 1, 1.5);
     const top = Math.ceil(lerp(H, 560, 680, 52, 70) * k), bottom = Math.ceil(lerp(H, 560, 680, 164, 226) * k), side = 8;
@@ -2673,7 +2673,7 @@ function portrait(F, W, H, C) {
   const hfs = v(15), lt = v(14) + Math.max(9, Math.round(v(14) * .55)) + 2, hg = v(16);
   const used = lt + G.SH + hg + 2 * hr + 3 + hfs + 4 + Math.round(hfs * .3), air = clamp(Math.floor((F.tools.h - used) / 2), 0, v(14));
   const vis = Math.max(C.cap, C.most || 3);
-  G.sx = low ? (W - lw) / 2 : (W - vis * G.SW - (vis - 1) * sg) / 2; G.sy = low ? y0 + 1 : y0 + air + lt;
+  G.sx = low ? (W - lw) / 2 : (W - vis * G.SW - (vis - 1) * sg) / 2; G.sy = low ? y0 + 7 : y0 + air + lt;
   G.slots = slotRow(C.cap, G.sx, G.sy, G.SW + sg);
   G.lr = low ? { x: G.sx + vis * G.SW + (vis - 1) * sg + 10, w: lw - vis * G.SW - (vis - 1) * sg - 10, side: true } : { x: 8, w: W - 16 };
   G.bg = { c: v(75), cx: W / 2, cy: by + bb.h / 2, rx: bb.w * .84, ry: bb.h * .8 };
@@ -2699,7 +2699,7 @@ function portrait(F, W, H, C) {
     const hb = helpBtns(), g = W < 350 ? 6 : 8, fs2 = 14, is2 = 19, tws = hb.map(b => tw(b.label, fs2)), bqs = hb.map(b => (b.badge != null ? PILL_BDG : 0)), bq = bqs[0] + bqs[1] + bqs[2], room = lw - 2 * g, sum = q => tws.reduce((a, w) => a + w + q, bq);
     const ic = sum(is2 + 5 + 12) <= room, fixed = (ic ? is2 + 5 : 0) + (ic || sum(16) <= room ? (ic ? 12 : 16) : 10), sq = Math.min(1, (room - 3 * fixed - bq) / (sum(0) - bq)), extra = Math.max(0, (room - sum(fixed) ) / 3);
     let x = (W - lw) / 2;
-    hb.forEach((b, i) => { const w = tws[i] * sq + bqs[i] + fixed + extra; s += pillBtn(r1(x), y0 + 61, r1(w), 44, { ...b, fs: fs2, is: ic ? is2 : 0, tl: sq < 1 ? r1(tws[i] * sq) : 0 }); x += w + g; });
+    hb.forEach((b, i) => { const w = tws[i] * sq + bqs[i] + fixed + extra; s += pillBtn(r1(x), y0 + 73, r1(w), 44, { ...b, fs: fs2, is: ic ? is2 : 0, tl: sq < 1 ? r1(tws[i] * sq) : 0 }); x += w + g; });
     return { s, G };
   }
   const hb = helpBtns(), hw = hb.map(b => tw(b.label, hfs)), hy = G.sy + G.SH + hg + hr;
@@ -4738,7 +4738,7 @@ if (asked || qs.has('example')) {
 })();
 </script>
 <script>(function(){
-var cur='8a49a53';
+var cur='bb809db';
 function check(){
   fetch(location.pathname+'?build-check='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
     var m=t.match(/name="tiles-build" content="(\w+)/);if(!m||m[1]===cur)return;

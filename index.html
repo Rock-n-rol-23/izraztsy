@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Узорелло — найди пару</title>
-<meta name="tiles-build" content="67a5b7e 2026-12-25T17:50:23Z">
+<meta name="tiles-build" content="2b8fa6f 2026-12-25T19:42:41Z">
 <meta name="robots" content="noindex">
 <meta name="description" content="Спокойный пасьянс из расписных плиток. Пробная версия: откройте и играйте, устанавливать ничего не нужно.">
 <meta name="theme-color" content="#1F4034">
@@ -185,7 +185,7 @@ svg { display: block; }
 @keyframes glow { 0% { opacity: 0; } 25% { opacity: .95; } 60% { opacity: .95; } 100% { opacity: 0; } }
 @keyframes tip-in { from { opacity: 0; } }
 @keyframes scrim-in { from { opacity: 0; } }
-@keyframes card-in { from { transform: translateY(18px) scale(.96); opacity: 0; } }
+@keyframes card-in { from { transform: translateY(18px) scale(.96); opacity: 0; } 40% { opacity: 1; } }
 .scrim { fill: var(--scrim); opacity: .66; }
 .scrim.enter { animation: scrim-in var(--dur-short) linear both; }
 .card-g.enter { transform-box: fill-box; transform-origin: 50% 50%; animation: card-in var(--dur-long) var(--ease-out) both; }
@@ -204,9 +204,10 @@ svg { display: block; }
 .star.on { fill: var(--star); stroke: var(--gl3); stroke-width: 1.2; }
 .card-g.enter .star.on { transform-box: fill-box; transform-origin: 50% 50%; animation: star-in 320ms var(--ease-out) calc(180ms + var(--i) * 90ms) backwards; }
 @keyframes star-in { from { transform: scale(.4); opacity: 0; } }
-.scr { position: fixed; inset: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; touch-action: pan-y; -webkit-overflow-scrolling: touch; background: var(--g-bg); background: radial-gradient(120% 60% at 50% 0, color-mix(in srgb, var(--g-glow) 40%, var(--g-bg)), var(--g-bg) 70%) fixed var(--g-bg); color: var(--g-ink); font-family: var(--gf); font-size: 16px; line-height: 1.35; font-variant-numeric: tabular-nums; outline: none; -webkit-tap-highlight-color: transparent; animation: scr-in var(--dur-short) var(--ease-out) both; scrollbar-color: var(--chip-line) transparent; }
+.scr { position: fixed; inset: 0; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; touch-action: pan-y; -webkit-overflow-scrolling: touch; background: var(--g-bg); background: radial-gradient(120% 60% at 50% 0, color-mix(in srgb, var(--g-glow) 40%, var(--g-bg)), var(--g-bg) 70%) fixed var(--g-bg); color: var(--g-ink); font-family: var(--gf); font-size: 16px; line-height: 1.35; font-variant-numeric: tabular-nums; outline: none; -webkit-tap-highlight-color: transparent; scrollbar-color: var(--chip-line) transparent; }
 .scr[hidden] { display: none; }
-@keyframes scr-in { from { opacity: 0; } }
+.scr::before { content: ''; position: fixed; inset: 0; z-index: 3; pointer-events: none; background: inherit; opacity: 0; animation: scr-in var(--dur-short) var(--ease-out); }
+@keyframes scr-in { from { opacity: 1; } }
 .scr h2, .scr h3, .scr p, .scr ol, .scr ul { margin: 0; padding: 0; list-style: none; }
 .scr button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
 .scr button:focus-visible, .scr summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
@@ -366,7 +367,7 @@ svg { display: block; }
 .mv-t { width: 100%; border-collapse: collapse; margin-top: 12px; } .mv-t th { text-align: left; font-weight: 700; padding: 8px 10px 2px 0; } .mv-t td { padding: 0 0 8px; color: var(--g-ink2); line-height: 1.35; }
 .scr .mv-msg { margin-top: 12px; min-height: 20px; font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
-  .scr, .card-g.enter .star.on, .ws-in, .ws-sl { animation: none; }
+  .scr::before, .card-g.enter .star.on, .ws-in, .ws-sl { animation: none; }
   .scr .home-play:active { transform: none; }
   .nd.done, .scr summary svg { transition: none; } .nd.done:hover, .nd.done:active { transform: none; }
   .ti, .fly .ti, .b-in { transition-duration: 0.01ms; }
@@ -862,7 +863,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
       firstPanno: 'Первое панно', firstPannoNote: 'Узоры прежнего расклада дня. Панно сохранено как есть: новые узоры в него не добавляются.', share: 'Поделиться', shareText: 'Заказ дня в «Узорелло»: один расклад на всех.', linkCopied: 'Ссылка скопирована',
       ordLink: 'Ссылка вела на заказ от {d}. Он закрыт — вот сегодняшний.', ordLinkNew: 'Ссылка вела на заказ от {d}. Этот день ещё не наступил — вот сегодняшний заказ.', ordLocked: 'Заказ дня откроется после расклада №{n}.', ordScene: 'Рама панно в мастерской',
       home: 'Домой', workshop: 'Мастерская', resume: 'Продолжить', levels: 'Уровни', dayPlay: 'Узор дня', againShort: 'Заново', details: 'Счёт и повтор', backWin: 'К награде', later2: 'Выбрать позже',
-      how4v: 'Полка помогает открыть закрытые плитки. На звёзды она не влияет.', how8v4: 'Одна звезда — за победу. Вторая — без подсказок и перемешивания. Третья — ещё и без отмен и возвратов. Пара даёт 10 очков; пары одной краски подряд — серия, за каждую ещё 10.',
+      how4v: 'Полка помогает открыть закрытые плитки. На звёзды она не влияет.', how8v4: 'Одна звезда — за победу. Вторая — без подсказок и перемешивания. Третья — ещё и без отмен и возвратов. На №1 и №2 три звезды за любую победу. Пара даёт 10 очков; пары одной краски (цвета рисунка) подряд — серия, за каждую ещё 10. Бонусы — после победы.', lessonStars: 'Учебный расклад: три звезды — за любую победу.',
       brightOn: 'Яркие плитки: включены', brightOff: 'Яркие плитки: выключены', move: 'Перенос прогресса', moveOutT: 'Отсюда на другое устройство', moveOut: 'Скопируйте строку сохранения и вставьте её в игре на другом устройстве.', copy: 'Скопировать строку', copiedS: 'Строка скопирована', copyNo: 'Не получилось скопировать. Выделите строку и скопируйте её сами.',
       moveInT: 'С другого устройства сюда', moveIn: 'Вставьте строку сохранения. Сначала игра покажет, что изменится.', moveField: 'Строка сохранения', check: 'Проверить строку', moveBad: 'Строка повреждена или не от этой игры. Ничего не изменено.', moveNew: 'Строка записана более новой версией игры. Обновите страницу и попробуйте снова. Ничего не изменено.', moveEmpty: 'Вставьте строку сохранения в поле выше.',
       moveNow: 'Сейчас здесь', moveThen: 'В строке', moveAfter: 'Станет после переноса', moveDo: 'Перенести', cancel: 'Отмена', moveDone: 'Прогресс перенесён', moveMine: 'Начатая партия: оставить свою', moveTheirs: 'Начатая партия: взять из строки', moveSame: 'После переноса ничего не изменится: здесь уже есть всё, что в строке.', moveNoRoom: 'Не хватило места, чтобы записать перенос. Ничего не изменено.',
@@ -920,7 +921,7 @@ function fit(W, H, shapes = SHAPES, phone = true, slim = true) {
       firstPanno: 'First panel', firstPannoNote: 'Tiles from the earlier daily deal. The panel is kept as it is: no new tiles are added to it.', share: 'Share', shareText: 'Daily order in Uzorello: one deal for everyone.', linkCopied: 'Link copied',
       ordLink: 'The link led to the order of {d}. It is closed — here is today’s.', ordLinkNew: 'The link led to the order of {d}. That day hasn’t come yet — here is today’s order.', ordLocked: 'The daily order opens after deal {n}.', ordScene: 'The panel frame in the workshop',
       home: 'Home', workshop: 'Workshop', resume: 'Continue', levels: 'Levels', dayPlay: 'Tile of the day', againShort: 'Restart', details: 'Score and replay', backWin: 'Back to the reward', later2: 'Choose later',
-      how4v: 'The shelf helps you open blocked tiles. It does not affect your stars.', how8v4: 'One star for a win. The second: no hints and no shuffles. The third: also no undo or return. A pair gives 10 points; pairs of one colour in a row make a series, 10 more for each.',
+      how4v: 'The shelf helps you open blocked tiles. It does not affect your stars.', how8v4: 'One star for a win. The second: no hints and no shuffles. The third: also no undo or return. On deals 1 and 2 any win gives three stars. A pair gives 10 points; pairs of one colour (the drawing’s main colour) in a row make a series, 10 more for each. Bonuses are added after the win.', lessonStars: 'Practice deal: any win gives three stars.',
       brightOn: 'Bright tiles: on', brightOff: 'Bright tiles: off', move: 'Move progress', moveOutT: 'From here to another device', moveOut: 'Copy the save string and paste it into the game on the other device.', copy: 'Copy the string', copiedS: 'String copied', copyNo: 'Could not copy. Select the string and copy it yourself.',
       moveInT: 'From another device to here', moveIn: 'Paste the save string. The game will first show what changes.', moveField: 'Save string', check: 'Check the string', moveBad: 'The string is damaged or is not from this game. Nothing was changed.', moveNew: 'The string was written by a newer version of the game. Reload the page and try again. Nothing was changed.', moveEmpty: 'Paste the save string into the field above.',
       moveNow: 'Here now', moveThen: 'In the string', moveAfter: 'After the move', moveDo: 'Move', cancel: 'Cancel', moveDone: 'Progress moved', moveMine: 'Game in progress: keep mine', moveTheirs: 'Game in progress: take from the string', moveSame: 'Nothing will change: everything in the string is already here.', moveNoRoom: 'Not enough room to save the move. Nothing was changed.',
@@ -3069,17 +3070,16 @@ function winSpec(res, { A, T1, got, lost, ahead, retry }) {
   }
   const ordA = mode === 'main' && orderOn() && !orders.best[utcDay()] ? [A('order', 'order')] : [];
   const acts = [mode === 'again' ? { label: say('toDeal', { n: home }), act: 'exit' } : { label: say('playN', { n: nextN() }), act: 'next' }, ...(winView !== 'score' ? ordA : []), A('repeat', 'repeat'), ...retry], stars = { k: 'stars', n: sc.stars };
-  const goal = sc.rv >= 4 && q.goal ? { k: 'note', s: say('goal', q.goal) } : null;
+  const soft = q.soft ? { k: 'note', s: t('lessonStars') } : null, goal = soft || (sc.rv >= 4 && q.goal ? { k: 'note', s: say('goal', q.goal) } : null);
   if (B) {
     const i = P.chapterOf(n), pn = P.chapterPanno(prog, i), nx = wsAhead(n + 1), curt = q.step === 'walls', more = q.fin >= 0 && q.fin + 1 < P.CHAPTERS.length;
     const item = !q.step && q.item && WS.DECOR[q.item] ? q.item : null, far = i > 0 && n <= P.LAST, wall = q.step ? WS.WALL_AT[n] || 0 : item ? WS.WALL[WS.DECOR[item]] || 0 : far ? 2 : 0, look = q.step || (item ? WS.DECOR[item] : far ? 'cell' : '');
     const line = more ? say('chapOpen', { i: q.fin + 1 }) : curt ? t('curtAsk') : item ? t('itemGot', { a: t('it_' + item) }) : nx ? say('wsNext', nx) : q.goal && q.goal.goal !== 'star' ? say('goal', q.goal) : '';
     return { title: t('done'), row: true, home: true, blocks: [{ k: 'ws', n, at: n, pn, wall, look, item, step: q.step, cap: say('pannoOf', { i, n: pn.got, of: pn.of }), name: t('pannoCh'), val: say('of', { n: pn.got, of: pn.of }), line, curt, label: q.step ? say('wsStep', { step: q.step }) : item ? t('itemGot', { a: t('it_' + item) }) : t('wsScene'), alt: { k: 'text', s: say('pannoOf', { i, n: pn.got, of: pn.of }) + (line && !curt ? '\n' + line : '') }, opt: 3 },
-      stars, { k: 'big', s: say('score', { n: sc.total }), opt: 2 }, news && { ...news, opt: 1, alt: { k: 'note', s: (marks.length > 1 ? [...list.slice(0, list.length - marks.length).map(l => l[1]), say('newMarks', { n: marks.length })] : list.map(l => l[1])).join(' · ') } }, lost], acts: [{ label: say('playN', { n: nextN() }), act: 'next' }, ...ordA, A('details', 'details'), ...retry] };
+      stars, soft && { ...soft, opt: 2 }, { k: 'big', s: say('score', { n: sc.total }), opt: 2 }, news && { ...news, opt: 1, alt: { k: 'note', s: (marks.length > 1 ? [...list.slice(0, list.length - marks.length).map(l => l[1]), say('newMarks', { n: marks.length })] : list.map(l => l[1])).join(' · ') } }, lost], acts: [{ label: say('playN', { n: nextN() }), act: 'next' }, ...ordA, A('details', 'details'), ...retry] };
   }
   if (res.m != null && n < 3) return { title: t('done'), row: true, home: true, blocks: [stars, { k: 'panno', got, fresh: res.m }, T1(say('firstAward', { b: P.ORDER[1] })), lost], acts };
   const head = { opt: 2, k: 'text', s: [t('dealShort', { n }), multi ? say('fields', { n: multi.list.length }) : silName(cur.sil), n <= P.LAST && chapName(P.chapterOf(n))].filter(Boolean).join(' · ') };
-  if (n < 3) return { title: t('done'), row: true, home: true, blocks: [head, stars, { k: 'big', s: say('score', { n: sc.total }) }, news, lost], acts };
   const best = q.best || { p: sc.total, t: sc.sec }, note = [!sc.pace && say('timeNorm', { a: clockText(sc.sec), b: clockText(sc.norm) }), q.had && (q.up ? say('beat', { n: q.was }) : q.quick ? say('beatT', { a: clockText(q.wasT) }) : say('best', { n: best.p, a: clockText(best.t) })), RT.faster(res.id) != null && t('rateFast', { n: RT.faster(res.id) })].filter(Boolean), recs = note.length ? { k: 'note', row: true, opt: 3, s: note.join('\n') } : null;
   return { title: t('done'), row: true, home: true, blocks: [head, stars, goal, { ...scoreRows(sc), opt: 3, alt: { k: 'big', s: say('score', { n: sc.total }) } }, recs, news, lost, ahead], acts };
 }
@@ -3948,7 +3948,7 @@ function noteWin(all, fresh) {
   if (ORD && mode === 'day' && cur.ov) { orders = loadOrders(); ow = P.orderWin(orders, { id: cur.id, date: cur.date, p: sc.total, on: today() }); if (ow.o !== orders) { orders = ow.o; saveOrders(); } }
   const r = P.recordWin(prog, { mode, n, p: sc.total, stars: sc.stars, rv: sc.rv, ...(cur.easy ? { easy: 1 } : {}), r: all.rq ? null : all.r, s: all.s, f: all.f, h: all.h, sec: sc.sec, norm: sc.norm, pairs: sc.pairs, most: all.m, date: today(), panno: panno.got.length, ...(k4() ? { k4: 1 } : {}), ...(mode === 'day' ? { deal: cur.date } : {}), ...(ow ? { prev: ow.prev, newDay: ow.first } : {}), ...(ORD ? { gold: ordFrame().gold } : {}), ...(ORD ? { days: Math.max(orders.n, pannoOn ? P.dayWins(panno) : 0) } : pannoOn ? { days: P.dayWins(panno) } : {}) }), b = r.pr.best[n];
   const step = r.first ? P.wsStepOf(n) : null, fin = r.first ? P.CHAPTERS.findIndex(c => c.to === n) : -1;
-  const q = { id: cur.id, n, sc, up: r.up, quick: r.quick, had: r.had, first: r.first, was: r.prev ? r.prev.p : 0, wasT: r.prev ? r.prev.t : 0, best: b ? { p: b.p, t: b.t } : null, marks: r.marks, rank: r.rank, seal: !!seal,
+  const q = { id: cur.id, n, sc, ...(n && n < 3 && !cur.easy && (all.h || all.f || all.r || all.rq) ? { soft: 1 } : {}), up: r.up, quick: r.quick, had: r.had, first: r.first, was: r.prev ? r.prev.p : 0, wasT: r.prev ? r.prev.t : 0, best: b ? { p: b.p, t: b.t } : null, marks: r.marks, rank: r.rank, seal: !!seal,
     ...(mode === 'day' ? (ow ? { ord: { part: ow.part, done: ow.done, first: ow.first, prev: ow.prev, date: cur.date, on: today() } } : {}) : { goal: P.nearGoal(r.pr, n, sc), ...(step && step.st <= P.WS_STAGE ? { step: step.id } : {}), ...(fin >= 0 ? { fin } : {}) }) };
   const { owe: owed = [], ...pr1 } = P.giftTable(prog, r.pr), owe = ow && !ow.again ? (fails.orders ? [...owed, { id: cur.id, d: cur.date, p: sc.total, on: today() }].slice(-12) : []) : owed;
   const sg = P.starGrant({ ...pr1, ...(owe.length ? { owe } : {}) });
@@ -4019,7 +4019,7 @@ const clockText = sec => Math.floor(sec / 60) + ':' + pad2(sec % 60);
 let statMock = null;
 function statBody(x, y, fs, room) {
   if (!game || !cur) return '';
-  const m = cur.multi, T = Math.round(fs * .95), [n, p, f, k, top] = statMock || [passing ? m.list[m.i + 1].faces.length / 2 : P.leftPairs(game), points(), game.fam == null ? null : game.face, !cur.ns && (no() > 2 || mode === 'day') ? game.run : 0, 160 * Math.round(allPairs() / 10)], max = Math.max(top, p);
+  const m = cur.multi, T = Math.round(fs * .95), [n, p, f, k, top] = statMock || [passing ? m.list[m.i + 1].faces.length / 2 : P.leftPairs(game), points(), game.fam == null ? null : game.face, cur.ns ? 0 : game.run, 160 * Math.round(allPairs() / 10)], max = Math.max(top, p);
   const long = q => say('pts', { n: q }), short = q => say('num', { n: q }), fixed = fs * .95 + T * 1.13 + 3, words = (w, q) => tw(w(44), fs) + tw(q(max), fs, 700) + tw(k > 9 ? '12 +10' : '9 +10', fs, 700), fit = (w, q) => (room - fixed) / words(w, q);
   const pick = [[n => say('left', { n }), long, 1], [n => say('pairs', { n }), long, .9], [n => say('pairs', { n }), short, 1], [String, short, 0]], [w, q] = pick.find(([w, q, c]) => fit(w, q) >= c), c = Math.min(1, fit(w, q));
   let at = x, s = '';
@@ -4856,7 +4856,7 @@ if (asked || qs.has('example')) {
 })();
 </script>
 <script>(function(){
-var cur='67a5b7e';
+var cur='2b8fa6f';
 function check(){
   fetch(location.pathname+'?build-check='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
     var m=t.match(/name="tiles-build" content="(\w+)/);if(!m||m[1]===cur)return;
